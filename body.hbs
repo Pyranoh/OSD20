@@ -1,0 +1,39 @@
+<section class="logbook">
+{{#*inline "rows"}}
+  {{#each this}}
+    {{#if group}}
+      <details><summary>{{label}}</summary><div class="entries">{{> rows children}}</div></details>
+    {{else}}
+      <label class="{{#if long}}wide{{/if}}">{{label}}
+      {{#if long}}
+        {{#if json}} (JSON){{/if}}
+        <textarea name="{{name}}" {{#if json}}data-json{{/if}}>{{value}}</textarea>
+      {{else}}
+        <input name="{{name}}" value="{{value}}" {{#if number}}type="number" step="any" data-dtype="Number"{{else}}type="text"{{/if}}>
+      {{/if}}
+      </label>
+    {{/if}}
+  {{/each}}
+{{/inline}}
+<header><img src="{{doc.img}}" data-edit="img" data-action="editImage" alt=""><div><small>ONE PIECE D20 · {{doc.type}}</small><input name="name" value="{{doc.name}}" required></div></header>
+{{#if stats.length}}
+<div class="stats">
+{{#each stats}}
+<label>{{label}}<input type="number" data-dtype="Number" name="system.attributes.{{key}}.value" value="{{value}}">
+<button type="button" data-op="check" data-key="{{key}}">W20 {{numberFormat mod sign=true decimals=0}}</button></label>
+{{/each}}
+</div>
+{{/if}}
+{{#if damage}}<button type="button" data-op="damage">Schaden würfeln · {{doc.system.dmg}}</button>{{/if}}
+{{#if actorSheet}}
+<details open><summary>Ausrüstung und Fähigkeiten</summary>
+{{#each inventory}}
+<div class="line"><button type="button" data-op="open" data-key="{{id}}">{{name}} · {{type}}</button>
+{{#if ../editable}}<button type="button" data-op="delete" data-key="{{id}}">Löschen</button>{{/if}}</div>
+{{/each}}
+{{#if editable}}<div class="line"><select class="op-type">{{#each types}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
+<button type="button" data-op="create">Hinzufügen</button></div>{{/if}}
+</details>
+{{/if}}
+<div class="entries">{{> rows fields}}</div>
+</section>
