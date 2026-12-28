@@ -1,1 +1,42 @@
-{"id": "opd20", "title": "One Piece D20", "description": "Foundry 14 \u2022 Deutsche Testversion", "authors": [{"name": "Sylphir- (Original)"}], "version": "0.2.0", "compatibility": {"minimum": "14", "maximum": "14"}, "documentTypes": {"Actor": {"PC": {}, "NPC": {}, "Ship": {}}, "Item": {"weapon": {}, "armor": {}, "item": {}, "fruit": {}, "skill": {}, "feat": {}}}, "esmodules": ["main.mjs"], "styles": ["sheet.css"], "initiative": "1d20", "grid": {"distance": 5, "units": "ft"}, "primaryTokenAttribute": "hp", "download": "https://raw.githubusercontent.com/Pyranoh/opd20-v14/install/opd20.zip?token=BS3LGFYUPTNNKKOGE64C44LLGLXJ5AA"}
+{
+  "id": "opd20",
+  "title": "One Piece D20",
+  "description": "One Piece D20 für Foundry VTT 14 – deutsche Charakter-, NSC- und Schiffsbögen",
+  "authors": [
+    {
+      "name": "Sylphir- (Original)"
+    }
+  ],
+  "version": "0.3.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "documentTypes": {
+    "Actor": {
+      "PC": {},
+      "NPC": {},
+      "Ship": {}
+    },
+    "Item": {
+      "weapon": {},
+      "armor": {},
+      "item": {},
+      "fruit": {},
+      "skill": {},
+      "feat": {}
+    }
+  },
+  "esmodules": [
+    "main.mjs"
+  ],
+  "styles": [
+    "sheet.css"
+  ],
+  "initiative": "1d20 + @initiativeBonus",
+  "grid": {
+    "distance": 5,
+    "units": "ft"
+  },
+  "primaryTokenAttribute": "hp"
+}
