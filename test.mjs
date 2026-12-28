@@ -9,7 +9,7 @@ const manifest=JSON.parse(readFileSync("system.json"));
 const sheets={};
 class Actor {prepareDerivedData(){} getRollData(){return structuredClone(this.system)}}
 class Item {}
-class Base { _prepareContext(){return {}} }
+class Base { _onRender(){} _preRender(){} _processFormData(e,f,d){return d.object} _prepareContext(){return {}} }
 globalThis.CONFIG={Actor:{dataModels:{}},Item:{dataModels:{}}};
 globalThis.game={};
 globalThis.Hooks={once:(event,fn)=>fn()};
@@ -40,3 +40,54 @@ for(const [kind,types] of Object.entries(manifest.documentTypes)){
   console.log(type,names.length);
  }
 }
+const {JSDOM}=createRequire(import.meta.url)("jsdom");
+const messages=[];
+foundry.dice={Roll:class {
+  constructor(formula,data){this.formula=formula;this.data=data}
+  async evaluate(){this.evaluated=true}
+  async toMessage(options){assert(this.evaluated); messages.push({...options,formula:this.formula,data:this.data})}
+}};
+foundry.documents.ChatMessage={getSpeaker:({actor})=>actor?.name};
+const pc=Object.assign(new OPActor(),{system:structuredClone(defaults.Actor.PC),name:"Test"});
+pc.system.attributes.str.value=16;
+pc.system.skills.primary.watk.rank=4;
+pc.system.skills.primary.watk.extra=2;
+pc.system.initiativeBonus=5;
+pc.prepareDerivedData();
+Object.defineProperty(pc.system,"toObject",{value:()=>pc.system});
+const weapon={type:"weapon",name:"Säbel",id:"w1",system:{dmg:"2d6+1",attackBonus:5}};
+pc.items=[weapon];
+pc.items.get=id=>pc.items.find(i=>i.id===id);
+const sheet=Object.assign(new sheets.Actor(),{document:pc,isEditable:true});
+const context=await sheet._prepareContext({});
+const form=new JSDOM('<form>'+render(context)+'</form>').window.document.querySelector('form');
+sheet.element=form;
+sheet._onRender(context,{});
+const click=selector=>form.querySelector(selector).onclick();
+await click('[data-op=check][data-key=str]');
+await click('[data-op=training][data-key=watk]');
+await click('[data-op=initiative]');
+await click('[data-op=attack]');
+await click('[data-op=damage]');
+assert.deepEqual(messages.map(m=>m.formula),["1d20 + @str.mod","1d20 + (9)",manifest.initiative,"1d20 + (5)","2d6+1"]);
+assert(messages.every(m=>m.speaker==="Test"));
+assert.equal(messages[0].data.str.mod,3);
+assert.equal(messages[2].data.initiativeBonus,5);
+const list=form.querySelector("[data-json]");
+list.value="[";
+list.dispatchEvent(new form.ownerDocument.defaultView.Event("input"));
+assert(!list.checkValidity());
+list.value="[2]";
+list.dispatchEvent(new form.ownerDocument.defaultView.Event("input"));
+assert(list.checkValidity());
+assert.deepEqual(sheet._processFormData(null,form,{object:{[list.name]:list.value}})[list.name],[2]);
+form.querySelector("details").open=false;
+sheet._preRender(context,{});
+form.querySelector("details").open=true;
+sheet._onRender(context,{});
+assert(!form.querySelector("details").open);
+sheet.isEditable=false;
+await click('[data-op=damage]');
+assert.equal(messages.length,5);
+assert.equal(manifest.compatibility.verified,"14.371");
+console.log("DOM, roll dispatch, read-only mode, form data and manifest OK");

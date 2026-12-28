@@ -14,3 +14,13 @@
 .opd20 .logbook textarea {width:100%;min-height:75px}
 .opd20 .logbook input {width:100%;margin-top:4px}
 .opd20 .entries .entries {padding-left:12px;border-left:2px solid #b68b49}
+.opd20 .logbook .probe {display:grid;grid-template-columns:1.5fr .65fr 1.4fr .65fr 1fr;align-items:end;gap:7px;padding:7px 0;border-bottom:1px solid #b68b4966}
+.opd20 .probe strong {align-self:center}
+.opd20 .probe select {width:100%;margin-top:4px}
+.opd20 .vitals {align-items:end;grid-template-columns:repeat(4,1fr)}
+.opd20 .line {flex-wrap:wrap}
+.opd20 .line button {white-space:normal;height:auto;min-height:32px}
+@container (max-width:500px) {
+  .opd20 .logbook .probe,.opd20 .vitals {grid-template-columns:1fr 1fr}
+  .opd20 .probe strong {grid-column:1/-1}
+}

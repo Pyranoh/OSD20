@@ -123,7 +123,8 @@ export default {
               "primary": "str",
               "secondary": "dex"
             },
-            "favored": 0
+            "favored": 0,
+            "extra": 0
           },
           "uatk": {
             "label": "Unarmed Attack",
@@ -132,7 +133,8 @@ export default {
               "primary": "str",
               "secondary": "dex"
             },
-            "favored": 0
+            "favored": 0,
+            "extra": 0
           },
           "ratk": {
             "label": "Ranged Attack",
@@ -142,7 +144,8 @@ export default {
               "primary": "dex",
               "secondary": "wis"
             },
-            "favored": 0
+            "favored": 0,
+            "extra": 0
           },
           "def": {
             "label": "Defense",
@@ -150,7 +153,8 @@ export default {
             "attribute": {
               "primary": "dex",
               "secondary": "int"
-            }
+            },
+            "extra": 0
           },
           "initiative": {
             "label": "Initiative",
@@ -159,7 +163,8 @@ export default {
               "primary": "dex",
               "secondary": "int"
             },
-            "favored": 0
+            "favored": 0,
+            "extra": 0
           },
           "fsave": {
             "label": "Fortitude Save",
@@ -168,7 +173,8 @@ export default {
               "primary": "con",
               "secondary": ""
             },
-            "favored": 0
+            "favored": 0,
+            "extra": 0
           },
           "rsave": {
             "label": "Reflex Save",
@@ -177,7 +183,8 @@ export default {
               "primary": "dex",
               "secondary": ""
             },
-            "favored": 0
+            "favored": 0,
+            "extra": 0
           },
           "wsave": {
             "label": "Will Save",
@@ -186,7 +193,8 @@ export default {
               "primary": "wis",
               "secondary": ""
             },
-            "favored": 0
+            "favored": 0,
+            "extra": 0
           }
         },
         "secondary": []
@@ -195,7 +203,9 @@ export default {
       "disadvantages": [],
       "items": [],
       "capacity": 1,
-      "currency": 0
+      "currency": 0,
+      "initiativeBonus": 0,
+      "hpMax": 0
     },
     "NPC": {
       "name": "",
@@ -234,7 +244,9 @@ export default {
       "xp": 0,
       "currency": 0,
       "items": [],
-      "capacity": 1
+      "capacity": 1,
+      "initiativeBonus": 0,
+      "hpMax": 0
     },
     "Ship": {
       "hp": 0,
@@ -242,7 +254,9 @@ export default {
       "speed": 0,
       "crew": "",
       "cargo": "",
-      "notes": ""
+      "notes": "",
+      "initiativeBonus": 0,
+      "hpMax": 0
     }
   },
   "Item": {
@@ -260,7 +274,8 @@ export default {
       "price": 0,
       "damage": 5,
       "reload": 0,
-      "dial": {}
+      "dial": {},
+      "attackBonus": 0
     },
     "armor": {
       "name": "",
@@ -295,7 +310,8 @@ export default {
       "attribute": {
         "primary": "",
         "secondary": ""
-      }
+      },
+      "extra": 0
     },
     "feat": {
       "name": "",

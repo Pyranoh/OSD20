@@ -30,6 +30,9 @@ export class OPActor extends foundry.documents.Actor {
 }
 
 const names = {
+  initiativeBonus:"Initiative gesamt",hpMax:"Max. Trefferpunkte",extra:"Weitere Boni",attackBonus:"Angriffsbonus gesamt",
+  watk:"Waffenangriff",uatk:"Unbewaffnet",ratk:"Fernkampf",defense:"Verteidigung",initiative:"Initiative",
+  fsave:"Zähigkeit",rsave:"Reflex",wsave:"Wille",
   skinColor:"Hautfarbe",eyeColor:"Augenfarbe",hairColor:"Haarfarbe",size:"Größenklasse",height:"Größe",weight:"Gewicht",
   space:"Platzbedarf",reach:"Reichweite",fame:"Ruhm",land:"Land",water:"Wasser",air:"Luft",items:"Altes Inventar",
   abilities:"Fähigkeiten",feats:"Talente",disadvantages:"Nachteile",capacity:"Kapazität",xp:"Erfahrung",
@@ -52,6 +55,9 @@ function fields(source, path="system") {
   const priority = key => first.includes(key) ? first.indexOf(key) : 99;
   return Object.entries(source).sort(([a],[b])=>priority(a)-priority(b)).flatMap(([key,value]) => {
     const name = path+"."+key;
+    if (path==="system" && ["hp","hpMax","initiativeBonus"].includes(key)) return [];
+    if (path==="system.skills" && key==="primary") return [];
+    if (name==="system.name" && !value) return [];
     if (/^system\.attributes\.\w+\.(mod|value)$/.test(name)) return [];
     const json = Array.isArray(value) || key==="dial";
     if (!json && value && typeof value==="object")
@@ -61,6 +67,18 @@ function fields(source, path="system") {
       number:typeof value==="number"}];
   });
 }
+function training(data, attributes) {
+  const stat = data.attribute.primary;
+  return Number(data.rank) + Number(data.extra ?? 0) + (attributes?.[stat]?.mod ?? 0);
+}
+
+async function sendRoll(formula, source, flavor) {
+  const roll = new foundry.dice.Roll(formula, source?.getRollData() ?? {});
+  await roll.evaluate();
+  const speaker = foundry.documents.ChatMessage.getSpeaker(source ? {actor:source} : {});
+  await roll.toMessage({speaker, flavor});
+}
+
 function sheet(Base, actor) {
   return class extends HandlebarsApplicationMixin(Base) {
     static DEFAULT_OPTIONS = {
@@ -72,10 +90,16 @@ function sheet(Base, actor) {
       const context = await super._prepareContext(options);
       const doc = this.document;
       const data = doc.system.toObject(false);
-      return {...context,actorSheet:actor,doc,editable:this.isEditable,
+      return {...context,actorSheet:actor,doc:{name:doc.name,img:doc.img,type:doc.type,system:data},editable:this.isEditable,
+        weapon:doc.type==="weapon",skillItem:doc.type==="skill",
+        checks:Object.entries(data.skills?.primary ?? {}).map(([key,row])=>({
+          key,label:title(key),rank:row.rank,extra:row.extra,bonus:training(row,data.attributes),
+          options:Object.keys(data.attributes).map(stat=>({stat,label:title(stat),selected:row.attribute.primary===stat})),
+          category:row.category,hasCategory:Object.hasOwn(row,"category")
+        })),
         stats:Object.entries(data.attributes ?? {}).map(([key,s])=>({key,label:title(key),...s})),
         fields:fields(data),damage:!!data.dmg,
-        inventory:actor ? doc.items.map(i=>({id:i.id,name:i.name,type:title(i.type)})) : [],
+        inventory:actor ? doc.items.map(i=>({id:i.id,name:i.name,type:title(i.type),damage:!!i.system.dmg,weapon:i.type==="weapon",skill:i.type==="skill"})) : [],
         types:Object.keys(defaults.Item).map(key=>({key,label:title(key)}))};
     }
     _processFormData(event, form, formData) {
@@ -84,9 +108,17 @@ function sheet(Base, actor) {
       }
       return super._processFormData(event,form,formData);
     }
+    _preRender(context, options) {
+      this.openSections = this.element?.querySelectorAll
+        ? [...this.element.querySelectorAll("details")].map(el=>el.open) : [];
+      return super._preRender(context, options);
+    }
     _onRender(context, options) {
       super._onRender(context,options);
       const doc = this.document;
+      this.element.querySelectorAll("details").forEach((el,i)=>{
+        if (this.openSections?.[i] !== undefined) el.open=this.openSections[i];
+      });
       for (const el of this.element.querySelectorAll("[data-json]")) {
         el.addEventListener("input",()=>{
           try {
@@ -109,12 +141,17 @@ function sheet(Base, actor) {
           }
           if (op==="delete") return doc.items.get(key)?.deleteDialog();
           const source=actor ? doc : doc.actor;
-          const formula=op==="damage" ? doc.system.dmg : "1d20 + @"+key+".mod";
+          const target=actor && button.dataset.item ? doc.items.get(button.dataset.item) : doc;
           try {
-            const roll=new Roll(formula,source?.getRollData() ?? {});
-            await roll.evaluate();
-            await roll.toMessage({speaker:ChatMessage.getSpeaker({actor:source ?? undefined}),
-              flavor:op==="damage" ? "Schaden" : title(key)});
+            if (op==="damage") return await sendRoll(target.system.dmg,source,"Schaden");
+            if (op==="attack") return await sendRoll("1d20 + ("+target.system.attackBonus+")",source,"Waffenangriff");
+            if (op==="training") {
+              const row=key ? doc.system.skills.primary[key] : target.system;
+              const bonus=training(row,source?.system.attributes);
+              return await sendRoll("1d20 + ("+bonus+")",source,key ? title(key) : "Fertigkeit");
+            }
+            if (op==="initiative") return await sendRoll("1d20 + @initiativeBonus",source,"Initiative");
+            if (op==="check") return await sendRoll("1d20 + @"+key+".mod",source,title(key));
           } catch (error) { ui.notifications.error(error.message); }
         };
       }
@@ -123,7 +160,7 @@ function sheet(Base, actor) {
 }
 Hooks.once("init",()=>{
   CONFIG.Actor.documentClass=OPActor;
-  game.OP={OPActor,OPItem:foundry.documents.Item};
+  game.OP={OPActor,OPItem:foundry.documents.Item,check:async ()=>(await import("./check.mjs")).checkSystem()};
   for (const [kind,types] of Object.entries(defaults)) {
     for (const [type,source] of Object.entries(types)) {
       CONFIG[kind].dataModels[type]=class extends foundry.abstract.TypeDataModel {

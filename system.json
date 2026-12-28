@@ -1,16 +1,16 @@
 {
   "id": "opd20",
   "title": "One Piece D20",
-  "description": "Foundry 14 \u2022 Deutsche Testversion",
+  "description": "One Piece D20 für Foundry VTT 14 – deutsche Charakter-, NSC- und Schiffsbögen",
   "authors": [
     {
       "name": "Sylphir- (Original)"
     }
   ],
-  "version": "0.2.0",
+  "version": "0.3.0",
   "compatibility": {
     "minimum": "14",
-    "maximum": "14"
+    "verified": "14.371"
   },
   "documentTypes": {
     "Actor": {
@@ -33,7 +33,7 @@
   "styles": [
     "sheet.css"
   ],
-  "initiative": "1d20",
+  "initiative": "1d20 + @initiativeBonus",
   "grid": {
     "distance": 5,
     "units": "ft"
