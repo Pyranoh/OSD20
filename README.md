@@ -18,3 +18,6 @@ Keine eigene Weltmigration enthalten. Alte Welten ausschließlich als Kopie mit 
 
 ## Technische Prüfung
 Mit Node.js und lokal installiertem handlebars 4 im Systemordner node test.mjs ausführen. Der Test simuliert die Foundry-Schnittstellen. Er prüft die Feldnamen, das Rendern und zwei Modifikatoren. Speicherung, Chat, Berechtigungen und Systemstart benötigen noch einen Test in Foundry.
+
+## Privater Installationslink
+Mit Python 3 und der für dieses Repository angemeldeten GitHub CLI erzeugt `python install-link.py` einen kurz gültigen Link zur Version im Zweig `install`. Das Skript aktualisiert dort das Manifest. Den ausgegebenen Link sofort in Foundry unter Spielsysteme → System installieren → Manifest-URL einfügen. Wer den Link hat, kann das Paket während der Gültigkeit abrufen. Den Link vertraulich behandeln. Für spätere Installationen erneut ausführen. Kein automatischer Updatekanal.
