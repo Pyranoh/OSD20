@@ -1,0 +1,758 @@
+[
+  {
+    "name": "Bell-Ring Behemoth",
+    "tier": 5,
+    "level": 13,
+    "hp": 110,
+    "partyWin": 0.965,
+    "anyPcDown": 0.945,
+    "medianRounds": 10,
+    "capped": 0,
+    "wipe": 0.035,
+    "escorted": {
+      "partyWin": 0.3,
+      "anyPcDown": 1,
+      "medianRounds": 19,
+      "capped": 0,
+      "wipe": 0.7
+    }
+  },
+  {
+    "name": "Crown of Anchorlight",
+    "tier": 5,
+    "level": 13,
+    "hp": 110,
+    "partyWin": 0.985,
+    "anyPcDown": 0.98,
+    "medianRounds": 10,
+    "capped": 0,
+    "wipe": 0.015,
+    "escorted": {
+      "partyWin": 0.235,
+      "anyPcDown": 1,
+      "medianRounds": 19,
+      "capped": 0,
+      "wipe": 0.765
+    }
+  },
+  {
+    "name": "Salt Mosaic Monarch",
+    "tier": 5,
+    "level": 13,
+    "hp": 110,
+    "partyWin": 0.97,
+    "anyPcDown": 0.93,
+    "medianRounds": 10,
+    "capped": 0,
+    "wipe": 0.03,
+    "escorted": {
+      "partyWin": 0.36,
+      "anyPcDown": 1,
+      "medianRounds": 19,
+      "capped": 0,
+      "wipe": 0.64
+    }
+  },
+  {
+    "name": "Mist-Braided Coil",
+    "tier": 4,
+    "level": 9,
+    "hp": 65,
+    "partyWin": 1,
+    "anyPcDown": 0.335,
+    "medianRounds": 4,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.98,
+      "anyPcDown": 0.94,
+      "medianRounds": 9,
+      "capped": 0,
+      "wipe": 0.02
+    }
+  },
+  {
+    "name": "Hullflower Regent",
+    "tier": 4,
+    "level": 9,
+    "hp": 65,
+    "partyWin": 1,
+    "anyPcDown": 0.32,
+    "medianRounds": 4,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.985,
+      "anyPcDown": 0.95,
+      "medianRounds": 9,
+      "capped": 0,
+      "wipe": 0.015
+    }
+  },
+  {
+    "name": "Gutterwake Spirejaw",
+    "tier": 4,
+    "level": 9,
+    "hp": 65,
+    "partyWin": 1,
+    "anyPcDown": 0.355,
+    "medianRounds": 4,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.945,
+      "medianRounds": 8,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Waxmoon Ram",
+    "tier": 4,
+    "level": 9,
+    "hp": 65,
+    "partyWin": 1,
+    "anyPcDown": 0.315,
+    "medianRounds": 4,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.995,
+      "anyPcDown": 0.965,
+      "medianRounds": 9,
+      "capped": 0,
+      "wipe": 0.005
+    }
+  },
+  {
+    "name": "Glass-keel Ray",
+    "tier": 3,
+    "level": 6,
+    "hp": 44,
+    "partyWin": 1,
+    "anyPcDown": 0.015,
+    "medianRounds": 3,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.09,
+      "medianRounds": 4,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Harbor Drumback",
+    "tier": 3,
+    "level": 6,
+    "hp": 48,
+    "partyWin": 1,
+    "anyPcDown": 0.02,
+    "medianRounds": 3,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.105,
+      "medianRounds": 5,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Brassfin Kettle Eel",
+    "tier": 3,
+    "level": 6,
+    "hp": 48,
+    "partyWin": 1,
+    "anyPcDown": 0.185,
+    "medianRounds": 3,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.63,
+      "medianRounds": 5,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Hinge-Beak Skimmer",
+    "tier": 2,
+    "level": 3,
+    "hp": 29,
+    "partyWin": 1,
+    "anyPcDown": 0.015,
+    "medianRounds": 2,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.11,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Threadwake Squid",
+    "tier": 2,
+    "level": 3,
+    "hp": 29,
+    "partyWin": 1,
+    "anyPcDown": 0.15,
+    "medianRounds": 2,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.32,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Ledger-Shell Packcrab",
+    "tier": 2,
+    "level": 3,
+    "hp": 29,
+    "partyWin": 1,
+    "anyPcDown": 0.145,
+    "medianRounds": 2,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.34,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Blue-Lathe Skate",
+    "tier": 2,
+    "level": 3,
+    "hp": 29,
+    "partyWin": 1,
+    "anyPcDown": 0.155,
+    "medianRounds": 2,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.4,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Bitter Kelp Snail",
+    "tier": 1,
+    "level": 1,
+    "hp": 9,
+    "partyWin": 1,
+    "anyPcDown": 0.185,
+    "medianRounds": 1,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.885,
+      "anyPcDown": 0.8,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0.115
+    }
+  },
+  {
+    "name": "Salt Pocket Limpet",
+    "tier": 1,
+    "level": 1,
+    "hp": 9,
+    "partyWin": 1,
+    "anyPcDown": 0.19,
+    "medianRounds": 1,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.815,
+      "anyPcDown": 0.82,
+      "medianRounds": 4,
+      "capped": 0,
+      "wipe": 0.185
+    }
+  },
+  {
+    "name": "Cloud-Spool Heron",
+    "tier": 2,
+    "level": 3,
+    "hp": 29,
+    "partyWin": 1,
+    "anyPcDown": 0.02,
+    "medianRounds": 2,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.075,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Sail-Edge Manta",
+    "tier": 3,
+    "level": 6,
+    "hp": 44,
+    "partyWin": 1,
+    "anyPcDown": 0.01,
+    "medianRounds": 3,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.105,
+      "medianRounds": 5,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Pearl-Needle Wasp",
+    "tier": 1,
+    "level": 1,
+    "hp": 9,
+    "partyWin": 1,
+    "anyPcDown": 0.205,
+    "medianRounds": 1,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.815,
+      "anyPcDown": 0.775,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0.185
+    }
+  },
+  {
+    "name": "Reef-Knuckle Lizard",
+    "tier": 2,
+    "level": 3,
+    "hp": 29,
+    "partyWin": 1,
+    "anyPcDown": 0.115,
+    "medianRounds": 2,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.365,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Saffron Tidehound",
+    "tier": 2,
+    "level": 3,
+    "hp": 29,
+    "partyWin": 1,
+    "anyPcDown": 0.12,
+    "medianRounds": 2,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.445,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Seamstress Octopus",
+    "tier": 3,
+    "level": 6,
+    "hp": 44,
+    "partyWin": 1,
+    "anyPcDown": 0.005,
+    "medianRounds": 3,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.1,
+      "medianRounds": 5,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Brine-Clock Colony",
+    "tier": 3,
+    "level": 6,
+    "hp": 44,
+    "partyWin": 1,
+    "anyPcDown": 0.01,
+    "medianRounds": 3,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.135,
+      "medianRounds": 4,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Marl-Pearl Grazers",
+    "tier": 2,
+    "level": 3,
+    "hp": 29,
+    "partyWin": 1,
+    "anyPcDown": 0.01,
+    "medianRounds": 2,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.115,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Sundial Silt Crab",
+    "tier": 3,
+    "level": 6,
+    "hp": 44,
+    "partyWin": 1,
+    "anyPcDown": 0.01,
+    "medianRounds": 3,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.065,
+      "medianRounds": 4.5,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Rain-Cork Cormorant",
+    "tier": 1,
+    "level": 1,
+    "hp": 9,
+    "partyWin": 1,
+    "anyPcDown": 0.13,
+    "medianRounds": 1,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.775,
+      "anyPcDown": 0.81,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0.225
+    }
+  },
+  {
+    "name": "Matriarch Brinebell",
+    "tier": 5,
+    "level": 14,
+    "hp": 104,
+    "partyWin": 1,
+    "anyPcDown": 0.46,
+    "medianRounds": 9,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.98,
+      "anyPcDown": 0.955,
+      "medianRounds": 19,
+      "capped": 0,
+      "wipe": 0.02
+    }
+  },
+  {
+    "name": "Galehorn, the Mountain Admiral",
+    "tier": 5,
+    "level": 14,
+    "hp": 104,
+    "partyWin": 1,
+    "anyPcDown": 0.615,
+    "medianRounds": 7,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.875,
+      "anyPcDown": 0.99,
+      "medianRounds": 18,
+      "capped": 0,
+      "wipe": 0.125
+    }
+  },
+  {
+    "name": "Hushwake Marrow",
+    "tier": 5,
+    "level": 14,
+    "hp": 104,
+    "partyWin": 1,
+    "anyPcDown": 0.49,
+    "medianRounds": 9,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.975,
+      "medianRounds": 19,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "The Night Ferry Regent",
+    "tier": 5,
+    "level": 14,
+    "hp": 104,
+    "partyWin": 1,
+    "anyPcDown": 0.47,
+    "medianRounds": 9,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.995,
+      "anyPcDown": 0.975,
+      "medianRounds": 19,
+      "capped": 0,
+      "wipe": 0.005
+    }
+  },
+  {
+    "name": "Auntie Breakwater",
+    "tier": 5,
+    "level": 14,
+    "hp": 104,
+    "partyWin": 1,
+    "anyPcDown": 0.54,
+    "medianRounds": 9,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.995,
+      "anyPcDown": 0.97,
+      "medianRounds": 19,
+      "capped": 0,
+      "wipe": 0.005
+    }
+  },
+  {
+    "name": "Marshal Redflint",
+    "tier": 5,
+    "level": 14,
+    "hp": 104,
+    "partyWin": 0.975,
+    "anyPcDown": 0.96,
+    "medianRounds": 10.5,
+    "capped": 0,
+    "wipe": 0.025,
+    "escorted": {
+      "partyWin": 0.27,
+      "anyPcDown": 1,
+      "medianRounds": 21,
+      "capped": 0,
+      "wipe": 0.73
+    }
+  },
+  {
+    "name": "Lantern Commodore Iri",
+    "tier": 4,
+    "level": 10,
+    "hp": 60,
+    "partyWin": 1,
+    "anyPcDown": 0.45,
+    "medianRounds": 4,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.98,
+      "anyPcDown": 0.975,
+      "medianRounds": 9,
+      "capped": 0,
+      "wipe": 0.02
+    }
+  },
+  {
+    "name": "Mourning Tempest Sable",
+    "tier": 4,
+    "level": 10,
+    "hp": 64,
+    "partyWin": 1,
+    "anyPcDown": 0.335,
+    "medianRounds": 4,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.995,
+      "anyPcDown": 0.93,
+      "medianRounds": 9,
+      "capped": 0,
+      "wipe": 0.005
+    }
+  },
+  {
+    "name": "The Gilded Bailiff",
+    "tier": 4,
+    "level": 10,
+    "hp": 64,
+    "partyWin": 1,
+    "anyPcDown": 0.02,
+    "medianRounds": 4,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.11,
+      "medianRounds": 8,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Meridian Healer Vey",
+    "tier": 4,
+    "level": 10,
+    "hp": 64,
+    "partyWin": 1,
+    "anyPcDown": 0.02,
+    "medianRounds": 4,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.13,
+      "medianRounds": 8,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Iron Finch Tovar",
+    "tier": 4,
+    "level": 10,
+    "hp": 64,
+    "partyWin": 1,
+    "anyPcDown": 0.005,
+    "medianRounds": 4,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.16,
+      "medianRounds": 8,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Thunder Orchard Flint",
+    "tier": 4,
+    "level": 10,
+    "hp": 60,
+    "partyWin": 1,
+    "anyPcDown": 0.47,
+    "medianRounds": 4,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.98,
+      "anyPcDown": 0.925,
+      "medianRounds": 9,
+      "capped": 0,
+      "wipe": 0.02
+    }
+  },
+  {
+    "name": "Morrow, the Laughing Pilgrim",
+    "tier": 5,
+    "level": 14,
+    "hp": 104,
+    "partyWin": 1,
+    "anyPcDown": 0.48,
+    "medianRounds": 9,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 0.995,
+      "anyPcDown": 0.95,
+      "medianRounds": 19,
+      "capped": 0,
+      "wipe": 0.005
+    }
+  },
+  {
+    "name": "Captain Magpie Tern",
+    "tier": 3,
+    "level": 7,
+    "hp": 49,
+    "partyWin": 1,
+    "anyPcDown": 0,
+    "medianRounds": 3,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.055,
+      "medianRounds": 6,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Bluejay Pello",
+    "tier": 1,
+    "level": 2,
+    "hp": 8,
+    "partyWin": 1,
+    "anyPcDown": 0.025,
+    "medianRounds": 1,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.555,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0
+    }
+  },
+  {
+    "name": "Sawgrass Master Merin",
+    "tier": 2,
+    "level": 4,
+    "hp": 32,
+    "partyWin": 1,
+    "anyPcDown": 0.02,
+    "medianRounds": 2,
+    "capped": 0,
+    "wipe": 0,
+    "escorted": {
+      "partyWin": 1,
+      "anyPcDown": 0.06,
+      "medianRounds": 3,
+      "capped": 0,
+      "wipe": 0
+    }
+  }
+]

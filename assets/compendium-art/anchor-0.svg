@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs><linearGradient id="back" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#103044"/><stop offset="1" stop-color="#0a192d"/></linearGradient></defs>
+<rect x="2" y="2" width="124" height="124" rx="19" fill="url(#back)" stroke="#ffd380" stroke-width="2"/>
+<path d="M12 73Q18 20 62 14m40 26q18 48-26 68M12 105l14 11m78-92 14 13" fill="none" stroke="#83f3db" stroke-opacity=".33" stroke-width="1.5"/>
+<path d="m18 32 3-6 3 6-3 6zm89 63 3-6 3 6-3 6zM16 93l4 4-4 4-4-4zm97-56 4 4-4 4-4-4z" fill="#ffd380" opacity=".72"/>
+<g stroke="#0a1120" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="64" cy="28" r="11" fill="#d0fff2"/><circle cx="64" cy="28" r="5" fill="#288eaa"/><path fill="#83f3db" d="M59 36H69V85Q91 83 95 66L88 68l11-16 12 14-8 2Q98 99 64 104Q30 98 25 68L16 65l13-14 11 17-8-2Q37 83 59 85Z"/><rect x="43" y="50" width="42" height="9" rx="3" fill="#ffd380"/></g>
+<path d="M8 21Q8 8 23 8M105 8q15 0 15 13M8 106q0 12 15 13m82 0q15-1 15-13" fill="none" stroke="#d0fff2" stroke-opacity=".52"/>
+</svg>

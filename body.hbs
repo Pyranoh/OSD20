@@ -1,0 +1,244 @@
+<section class="logbook{{#if actorSheet}}{{#unless ship}} gl-character-sheet{{/unless}}{{/if}}">
+{{#*inline "rows"}}
+  {{#each this}}
+    {{#if group}}
+      <details data-section="{{section}}"><summary>{{label}}</summary><div class="entries">{{> rows children}}</div></details>
+    {{else}}
+      <label class="{{#if long}}wide{{/if}}">{{label}}
+      {{#if long}}
+        <textarea name="{{name}}">{{value}}</textarea>
+      {{else if choices}}
+        <select name="{{name}}">{{#each choices}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      {{else if flag}}
+        <input name="{{name}}" type="checkbox" {{#if value}}checked{{/if}}>
+      {{else}}
+        <input name="{{name}}" value="{{value}}" {{#if number}}type="number" step="any" data-dtype="Number"{{else}}type="text"{{/if}}>
+      {{/if}}
+      </label>
+    {{/if}}
+  {{/each}}
+{{/inline}}
+<header><img src="{{doc.img}}" data-edit="img" data-action="editImage" alt=""><div><small>Ocean Sovereigns D20 · {{sheetType}}</small><input name="name" value="{{doc.name}}" aria-label="Name" required>{{#if topline}}<p>{{topline}}</p>{{/if}}</div></header>
+{{#if actorSheet}}
+{{#*inline "itemRows"}}
+{{#each items}}
+<div class="line op-item{{#if @root.editable}}{{#unless ../quick}} draggable{{/unless}}{{/if}}" {{#unless ../quick}}draggable="{{@root.editable}}" data-item-id="{{id}}"{{/unless}}>
+  <img src="{{img}}" alt="" class="op-item-icon">
+  <button type="button" class="gl-item-name" data-op="open" data-key="{{id}}">{{name}}{{#unless ../quick}}{{#if quantity}} <small>×{{quantity}}</small>{{/if}}{{/unless}}</button>
+  {{#if equipped}}<span class="gl-equipped">Equipped</span>{{/if}}
+  {{#if ../attacks}}
+    {{#if weapon}}<button type="button" data-op="attack" data-item="{{id}}">Attack</button>{{/if}}
+    {{#if canThrow}}<button type="button" data-op="throw" data-item="{{id}}">Throw</button><button type="button" data-op="throwdamage" data-item="{{id}}">Thrown Damage</button>{{/if}}
+    {{#if damage}}<button type="button" data-op="damage" data-item="{{id}}">Damage</button>{{/if}}
+  {{else}}
+    {{#unless weapon}}{{#if damage}}<button type="button" data-op="damage" data-item="{{id}}">Damage</button>{{/if}}{{/unless}}
+  {{/if}}
+  {{#if skill}}<button type="button" data-op="training" data-item="{{id}}">Roll</button>{{/if}}
+  {{#unless ../quick}}{{#if @root.editable}}
+    {{#if equip}}<button type="button" data-op="equip" data-key="{{id}}" aria-pressed="{{equipped}}">{{#if equipped}}Unequip{{else}}Equip{{/if}}</button>{{/if}}
+    <button type="button" data-op="delete" data-key="{{id}}" aria-label="Delete {{name}}" title="Delete {{name}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+  {{/if}}{{/unless}}
+</div>
+{{/each}}
+{{/inline}}
+{{#*inline "compactChecks"}}
+  {{#each this}}
+  <div class="probe gl-check-row">
+    <strong>{{label}}{{#if favored}} ★{{/if}}</strong>
+    <label>Rank<input name="{{@root.skillPath}}.{{key}}.rank" type="number" data-dtype="Number" value="{{rank}}"></label>
+    {{#if hasAttribute}}
+      <label>Attribute<select name="{{@root.skillPath}}.{{key}}.attribute.primary">
+        {{#each options}}<option value="{{stat}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select></label>
+    {{else}}<span class="gl-attribute-note">{{fixedAttribute}}</span>{{/if}}
+    <label>Bonuses<input name="{{@root.skillPath}}.{{key}}.extra" type="number" data-dtype="Number" value="{{extra}}"></label>
+    <button type="button" data-op="training" data-key="{{key}}">d20 {{numberFormat bonus sign=true decimals=0}}</button>
+    {{#if hasCategory}}<label class="wide">Proficient Weapon<input name="{{@root.skillPath}}.{{key}}.category" value="{{category}}"></label>{{/if}}
+  </div>
+  {{/each}}
+{{/inline}}
+{{#*inline "addItem"}}
+{{#if @root.editable}}<div class="line gl-item-add"><label>{{label}} <select class="op-type">
+  {{#each types}}<option value="{{key}}">{{label}}</option>{{/each}}
+</select></label><button type="button" data-op="create">Add</button></div>{{/if}}
+{{/inline}}
+{{#if ship}}
+  <nav class="gl-tabs" aria-label="Vehicle Sheet Sections" role="tablist">
+    <button type="button" data-gl-tab="overview" role="tab" aria-selected="true">Overview</button>
+    <button type="button" data-gl-tab="inventory" role="tab" aria-selected="false">Weapons &amp; Equipment</button>
+    <button type="button" data-gl-tab="details" role="tab" aria-selected="false">Vehicle Details</button>
+  </nav>
+  <div data-gl-panel="overview" role="tabpanel">
+    <div class="entries vitals">
+      <label>Hull Points<input type="number" name="system.hp" data-dtype="Number" value="{{doc.system.hp}}"></label>
+      <label>Max. Hull Points<input type="number" name="system.hpMax" data-dtype="Number" value="{{doc.system.hpMax}}"></label>
+      <label>Damage Reduction<input type="number" name="system.dr" data-dtype="Number" value="{{doc.system.dr}}"></label>
+    </div>
+    <div class="entries">{{#each shipStats}}
+      <label>{{label}}
+      {{#if choices}}
+        <select name="system.{{key}}">{{#each choices}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      {{else if number}}
+        <input type="number" min="0" step="{{#if step}}{{step}}{{else}}1{{/if}}" name="system.{{key}}" data-dtype="Number" value="{{#unless unspecified}}{{value}}{{/unless}}" {{#if unspecified}}placeholder="Not specified"{{/if}}>
+      {{else}}<input type="text" name="system.{{key}}" value="{{value}}">{{/if}}
+      </label>
+    {{/each}}</div>
+    {{#if shipFlag.length}}<p>The DM can supply values not specified for this type in the rulebook.</p>{{/if}}
+  </div>
+  <div class="op-inventory" data-gl-panel="inventory" role="tabpanel" hidden>
+    <h3>Weapons, Modifications &amp; Equipment</h3>
+    <p class="op-drop-hint">Drag items from the sidebar or a compendium onto the sheet.</p>
+    {{> itemRows items=inventory attacks=true}}
+    {{> addItem label="Item Type" types=types}}
+    {{#if legacyNotes.length}}<details data-section="legacy"><summary>Entries from the Legacy Sheet</summary><ul>{{#each legacyNotes}}<li>{{this}}</li>{{/each}}</ul></details>{{/if}}
+  </div>
+  <div class="op-advanced" data-gl-panel="details" role="tabpanel" hidden><h3>Vehicle Details &amp; Settings</h3><div class="entries">{{> rows fields}}</div></div>
+{{else}}
+  <section class="gl-character-summary" aria-label="Character Vitals and Attributes">
+    <div class="gl-vitals-bar">
+      <div class="gl-vital-grid">
+        <label class="gl-health" title="Health Points"><span>HP</span><input aria-label="Health Points" type="number" name="system.hp" data-dtype="Number" value="{{doc.system.hp}}"></label>
+        <label class="gl-health" title="Maximum Health Points"><span>Max HP</span><input aria-label="Maximum Health Points" type="number" name="system.hpMax" data-dtype="Number" value="{{doc.system.hpMax}}"></label>
+        <label title="Non-Lethal Health Points"><span>N/L HP</span><input aria-label="Non-Lethal Health Points" type="number" name="system.hpNonlethal" data-dtype="Number" value="{{doc.system.hpNonlethal}}"></label>
+        <label title="Initiative Bonus"><span>Initiative</span><input aria-label="Initiative Bonus" type="number" {{#if generated}}readonly{{else}}name="system.initiativeBonus" data-dtype="Number"{{/if}} value="{{doc.system.initiativeBonus}}"></label>
+        <label title="Defense Bonus"><span>Defense</span><input aria-label="Defense Bonus" type="number" readonly value="{{doc.system.defenseBonus}}"></label>
+        <label title="Land Speed in feet per turn"><span>Land Speed</span><input aria-label="Land Speed in feet per turn" type="number" readonly value="{{movement}}"></label>
+      </div>
+      <div class="gl-summary-actions">
+        <button type="button" data-op="initiative" title="Roll Initiative" aria-label="Roll Initiative"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Initiative</button>
+        <button type="button" data-op="unarmed" title="Roll Unarmed Damage" aria-label="Roll Unarmed Damage"><i class="fa-solid fa-hand-fist" aria-hidden="true"></i> Unarmed Damage</button>
+        {{#if damage}}<button type="button" data-op="damage" title="Roll Damage">Damage</button>{{/if}}
+      </div>
+    </div>
+    {{#if stats.length}}
+    <div class="gl-attributes-grid">
+      {{#each stats}}<div><label>{{label}}<input type="number" data-dtype="Number" name="system.attributes.{{key}}.value" value="{{value}}"></label>
+        <button type="button" data-op="check" data-key="{{key}}" aria-label="Roll {{label}}">d20 {{numberFormat mod sign=true decimals=0}}</button>
+      </div>{{/each}}
+    </div>
+    {{/if}}
+  </section>
+  <nav class="gl-tabs gl-character-tabs" aria-label="Character Sheet Sections" role="tablist">
+    <button type="button" data-gl-tab="combat" role="tab" aria-selected="true">Combat</button>
+    <button type="button" data-gl-tab="skills" role="tab" aria-selected="false">Skills</button>
+    <button type="button" data-gl-tab="abilities" role="tab" aria-selected="false">Abilities</button>
+    <button type="button" data-gl-tab="inventory" role="tab" aria-selected="false">Equipment</button>
+    <button type="button" data-gl-tab="details" role="tab" aria-selected="false">Profile</button>
+  </nav>
+  <div data-gl-panel="combat" role="tabpanel">
+    <section class="gl-sheet-section op-inventory">
+      <h3>Weapon Attacks</h3>
+      {{#if combatWeapons.length}}{{> itemRows items=combatWeapons attacks=true quick=true}}{{else}}<p class="gl-empty">No weapons. Drop a weapon on the sheet or add one under Equipment.</p>{{/if}}
+    </section>
+    <section class="gl-sheet-section">
+      <div class="gl-section-heading"><h3>Primary Combat Skills</h3><label>Damage Reduction<input type="number" name="system.dr" data-dtype="Number" value="{{doc.system.dr}}"></label></div>
+      {{#if combatChecks.length}}{{> compactChecks combatChecks}}{{else}}<p class="gl-empty">No primary combat skills recorded.</p>{{/if}}
+    </section>
+  </div>
+  <div data-gl-panel="skills" role="tabpanel" hidden>
+    <section class="gl-sheet-section"><h3>Saving Throws</h3>
+      {{#if saveChecks.length}}{{> compactChecks saveChecks}}{{else}}<p class="gl-empty">No saving throws recorded.</p>{{/if}}
+    </section>
+    <section class="gl-sheet-section"><h3>Secondary Skills</h3>
+      {{#each secondary}}
+        <div class="probe gl-secondary-row"><strong>{{label}}{{#if favored}} ★{{/if}}</strong><span>Rank {{rank}}</span><button type="button" data-op="secondary" data-key="{{index}}">d20 {{numberFormat bonus sign=true decimals=0}}</button></div>
+      {{/each}}
+      {{#each embeddedSkills}}
+        <div class="probe gl-secondary-row{{#if @root.editable}} draggable{{/if}}" draggable="{{@root.editable}}" data-item-id="{{id}}">
+          <button type="button" class="gl-item-name" data-op="open" data-key="{{id}}">{{name}}{{#if favored}} ★{{/if}}</button>
+          <span>Rank {{rank}}</span><button type="button" data-op="training" data-item="{{id}}">d20 {{numberFormat bonus sign=true decimals=0}}</button>
+          {{#if @root.editable}}<button type="button" data-op="delete" data-key="{{id}}" aria-label="Delete {{name}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>{{/if}}
+        </div>
+      {{/each}}
+      {{#unless secondary.length}}{{#unless embeddedSkills.length}}<p class="gl-empty">No secondary skills. You can drop a skill onto the sheet.</p>{{/unless}}{{/unless}}
+      {{> addItem label="Skill Item" types=skillTypes}}
+    </section>
+  </div>
+  <div class="op-inventory" data-gl-panel="abilities" role="tabpanel" hidden>
+    <p class="op-drop-hint">Drop a feat, power, Power Fruit or disadvantage anywhere on the sheet to add it here.</p>
+    {{#each abilityGroups}}
+      <section class="gl-sheet-section" data-item-group="{{key}}"><h3>{{label}}</h3>
+        {{#if items.length}}{{> itemRows items=items}}{{else}}<p class="gl-empty">None recorded.</p>{{/if}}
+      </section>
+    {{/each}}
+    {{> addItem label="Ability Type" types=abilityTypes}}
+    {{#if legacyAbilities.length}}<details data-section="legacy-abilities"><summary>Legacy Ability Notes</summary><ul>{{#each legacyAbilities}}<li>{{this}}</li>{{/each}}</ul></details>{{/if}}
+  </div>
+  <div class="op-inventory" data-gl-panel="inventory" role="tabpanel" hidden>
+    <div class="gl-section-heading"><p class="op-drop-hint">Manage equipment here. Roll weapon attacks under Combat.</p>
+      {{#if hasCurrency}}<label>Beli<input name="system.currency" type="number" min="0" data-dtype="Number" value="{{doc.system.currency}}"></label>{{/if}}
+    </div>
+    {{#each equipmentGroups}}
+      <section class="gl-sheet-section" data-item-group="{{key}}"><h3>{{label}}</h3>
+        {{#if items.length}}{{> itemRows items=items}}{{else}}<p class="gl-empty">None recorded.</p>{{/if}}
+      </section>
+    {{/each}}
+    {{#if otherItems.length}}<section class="gl-sheet-section"><h3>Other Items</h3>{{> itemRows items=otherItems}}</section>{{/if}}
+    {{> addItem label="Equipment Type" types=equipmentTypes}}
+    {{#if legacyEquipment.length}}<details data-section="legacy-equipment"><summary>Legacy Equipment Notes</summary><ul>{{#each legacyEquipment}}<li>{{this}}</li>{{/each}}</ul></details>{{/if}}
+  </div>
+  <div class="op-advanced" data-gl-panel="details" role="tabpanel" hidden>
+    {{#each profileGroups}}
+      {{#if advanced}}<details class="gl-sheet-section" data-section="profile-other"><summary>{{label}}</summary><div class="entries">{{> rows rows}}</div></details>
+      {{else}}<section class="gl-sheet-section"><h3>{{label}}</h3><div class="entries">{{> rows rows}}</div></section>{{/if}}
+    {{/each}}
+  </div>
+{{/if}}
+{{else}}
+{{#if fruitCard}}
+<section class="gl-fruit-card" aria-label="Original Power Fruit">
+  <header class="gl-fruit-heading"><span>{{fruitCard.family}}</span><span>Original campaign option</span></header>
+  <p class="gl-fruit-look">{{fruitCard.look}}</p>
+  <div class="gl-fruit-technique">
+    <strong>{{fruitCard.starter}}</strong>
+    <p>{{fruitCard.starterRules}}</p>
+    <p><b>Counterplay:</b> {{fruitCard.counterplay}}</p>
+    <p><b>Use limits:</b> {{fruitCard.pool}}</p>
+    {{#if fruitCard.save}}<p><b>Saving Throw:</b> {{fruitCard.save}}</p>{{/if}}
+  </div>
+  <p>{{fruitCard.form}}</p>
+  {{#if fruitCard.featList.length}}
+  <details data-section="fruit-growth"><summary>Fruit Feats and Stances ({{fruitCard.featList.length}})</summary>
+    {{#each fruitCard.featList}}<div class="gl-fruit-growth" data-fruit-feat="{{id}}">
+      <strong>{{title}}</strong>
+      <p><small>{{acquisitionLabel}}{{#if minimumLevel}} · Campaign prerequisite: level {{minimumLevel}}{{/if}}{{#if prerequisiteLabel}} · Requires {{prerequisiteLabel}}{{/if}}</small></p>
+      <p>{{text}}</p>
+    </div>{{/each}}
+  </details>
+  {{else}}<details data-section="fruit-growth"><summary>Optional Advancement</summary>
+    {{#each fruitCard.growth}}<div class="gl-fruit-growth"><strong>{{title}}</strong><p>{{text}}</p></div>{{/each}}
+  </details>{{/if}}
+  {{#if fruitCard.progressionRules.length}}
+  <details data-section="fruit-progression"><summary>Rulebook Acquisition and Limits</summary>
+    {{#each fruitCard.progressionRules}}<p class="gl-fruit-growth">{{this}}</p>{{/each}}
+  </details>{{/if}}
+  <p class="gl-fruit-rule">{{fruitCard.common}}</p>
+</section>
+{{/if}}
+{{#if fruitRelic}}
+<section class="gl-fruit-card" aria-label="Living Beastform Item">
+ <header class="gl-fruit-heading"><span>{{fruitRelic.family}} · {{fruitRelic.model}}</span><span>{{fruitRelic.origin}}</span></header>
+ <p class="gl-fruit-look">{{fruitRelic.look}}</p>
+ <p><b>Uses:</b> {{fruitRelic.pool}}</p>
+ <div class="gl-fruit-technique">
+  {{#each fruitRelic.itemStances}}<p><b>{{name}}</b> · {{text}}</p>{{/each}}
+ </div>
+ <details data-section="fruit-relic-progression" open><summary>Wielder-Level Techniques</summary>
+  {{#each fruitRelic.progression}}<div class="gl-fruit-growth"><strong>Level {{level}} · {{name}}</strong><p>{{text}}</p></div>{{/each}}
+ </details>
+ <p class="gl-fruit-rule">{{fruitRelic.limits}}</p>
+</section>
+{{/if}}
+<div class="op-item-actions">
+{{#if weapon}}<button type="button" data-op="attack">Roll Attack</button>{{/if}}
+{{#if canThrow}}<button type="button" data-op="throw">Roll Thrown Attack</button><button type="button" data-op="throwdamage">Thrown Damage</button>{{/if}}
+{{#if skillItem}}<button type="button" data-op="training">Roll Skill Check</button>{{/if}}
+{{#if damage}}<button type="button" data-op="damage">Roll Damage</button>{{/if}}
+</div>
+{{#if priceUnknown}}<p>No purchase price is listed in the rulebook. Set a campaign price after importing this item.</p>{{/if}}
+<div class="op-rule-link">
+<label>Rulebook Page <input name="system.rulePage" type="number" data-dtype="Number" min="1" value="{{rulePage}}"></label>
+<button type="button" data-op="rulebook">Open PDF Rulebook</button></div>
+<div class="op-advanced"><h3>Item Details</h3><div class="entries">{{> rows fields}}</div></div>
+{{/if}}
+</section>

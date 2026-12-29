@@ -1,0 +1,43 @@
+{
+  "packs": 16,
+  "documents": 1097,
+  "actorItems": 566,
+  "pages": 36,
+  "results": 597,
+  "customImages": 0,
+  "changedPacks": [
+    [
+      "advanced-equipment",
+      28
+    ],
+    [
+      "feats",
+      21
+    ],
+    [
+      "creation-reference",
+      2
+    ],
+    [
+      "devil-fruits",
+      101
+    ],
+    [
+      "fruit-relics",
+      1
+    ],
+    [
+      "rolltables",
+      124
+    ],
+    [
+      "setting-journals",
+      25
+    ],
+    [
+      "faction-npcs",
+      40
+    ]
+  ],
+  "validatedLocalPaths": 352
+}

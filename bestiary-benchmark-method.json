@@ -1,0 +1,7 @@
+{
+  "trialsPerScene": 200,
+  "scenes": 84,
+  "diceFights": 16800,
+  "party": "Four generated NPC stat profiles at the same level with standard Ocean Sovereigns D20 gear, used as illustrative PCs.",
+  "model": "Isolated attack/damage simulation only. Escort Damage Reduction is capped as in the original encounter profiles. No movement, flight, scenery, ship combat or signature techniques."
+}

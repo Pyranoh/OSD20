@@ -1,0 +1,33 @@
+<section class="gl-wizard-body">
+  <nav class="gl-tabs gl-wizard-steps" aria-label="Creation steps">
+    {{#each titles}}<span {{#if active}}class="active" aria-current="step"{{/if}}>{{label}}</span>{{/each}}
+  </nav>
+  {{#if failures}}<p role="status">{{failures}} compendium pack(s) could not be read.</p>{{/if}}
+  {{#if errors.length}}<ul class="gl-wizard-errors" role="alert">{{#each errors}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  {{#if variantOpen}}
+    <section class="gl-wizard-scroll">
+      <h3>Variant {{variantNumber}} / 1,000</h3>
+      <p>Your selected options are kept. Nothing is created until you confirm on the review page.</p>
+      <div class="gl-wizard-tools">
+        <button type="button" data-action="variantPrevious">Previous Variant</button>
+        <label>Variant number <input data-variant-number type="number" min="1" max="1000" value="{{variantNumber}}"></label>
+        <button type="button" data-action="variantJump">Go</button>
+        <button type="button" data-action="variantNext">Next Variant</button>
+      </div>
+      {{#if variantRepeat}}<p role="status">These fixed choices produce the same result as variant {{variantRepeat}}. Clear some selections for more variety.</p>{{/if}}
+      {{{variantMarkup}}}
+    </section>
+    <footer class="gl-wizard-footer">
+      <button type="button" data-action="variantCancel">Back to Draft</button>
+      {{#if variantReady}}<button type="button" data-action="variantUse">Use This Variant</button>{{/if}}
+    </footer>
+  {{else}}
+    <div class="gl-wizard-scroll">{{{markup}}}</div>
+    <footer class="gl-wizard-footer">
+      <button type="button" data-action="variants">Generate Variants</button>
+      {{#if showFaction}}<button type="button" data-action="factionTemplate">Faction Template</button>{{/if}}
+      {{#if previous}}<button type="button" data-action="back">Back</button>{{/if}}
+      {{#if last}}<button type="button" data-action="finish">Create Actor</button>{{else}}<button type="button" data-action="next">Next</button>{{/if}}
+    </footer>
+  {{/if}}
+</section>

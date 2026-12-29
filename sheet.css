@@ -1,7 +1,7 @@
 /* OP D20 1.0 — Wanted poster meets ship's logbook.
    Palette: aged parchment #f3e5c3, deep sea ink #142c3a, compass brass #b68b49,
    wanted red #8e2f26, logbook teal #1d5c63. Type: Georgia serif display, system sans body. */
-.opd20 {
+.ocean-sovereigns-d20 {
   --op-parchment: #f3e5c3;
   --op-parchment-dark: #e8d5a8;
   --op-ink: #142c3a;
@@ -12,207 +12,483 @@
   font-family: "Segoe UI", system-ui, sans-serif;
   color: var(--op-ink);
 }
-.opd20 .window-content {
+.ocean-sovereigns-d20 .window-content {
   background:
     radial-gradient(ellipse at 20% 0%, rgba(182, 139, 73, 0.18), transparent 55%),
     linear-gradient(180deg, #f7ecd0 0%, var(--op-parchment) 45%, var(--op-parchment-dark) 100%);
   padding: 0;
 }
-.opd20 form { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-.opd20 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 14px 16px; }
+.ocean-sovereigns-d20 form { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ocean-sovereigns-d20 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 14px 16px; }
 
 /* ---------- Header: wanted poster ---------- */
-.opd20-header {
+.ocean-sovereigns-d20-header {
   display: flex; gap: 14px; align-items: stretch;
   padding: 14px 16px 10px;
   border-bottom: 3px double var(--op-brass);
   background: linear-gradient(180deg, rgba(255, 250, 235, 0.75), rgba(255, 250, 235, 0.25));
 }
-.opd20-wanted {
+.ocean-sovereigns-d20-wanted {
   flex: 0 0 118px; text-align: center;
   background: #fbf3da; border: 2px solid var(--op-ink);
   box-shadow: 3px 3px 0 rgba(20, 44, 58, 0.25);
   padding: 6px 6px 8px; transform: rotate(-1.2deg);
 }
-.opd20-wanted-label {
+.ocean-sovereigns-d20-wanted-label {
   font: 900 22px Georgia, serif; letter-spacing: 0.22em; color: var(--op-red);
   border-bottom: 2px solid var(--op-red); margin-bottom: 6px; padding-bottom: 2px;
 }
-.opd20-portrait {
+.ocean-sovereigns-d20-portrait {
   width: 104px; height: 104px; object-fit: cover; display: block; margin: 0 auto;
   border: 1px solid var(--op-ink); cursor: pointer; background: #d9c48f;
 }
-.opd20-wanted .opd20-type, .opd20-type {
+.ocean-sovereigns-d20-wanted .ocean-sovereigns-d20-type, .ocean-sovereigns-d20-type {
   display: inline-block; margin-top: 5px; font: 700 10px Georgia, serif;
   letter-spacing: 0.18em; text-transform: uppercase; color: var(--op-teal);
 }
-.opd20-header-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
-.opd20-name {
+.ocean-sovereigns-d20-header-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.ocean-sovereigns-d20-name {
   font: 700 26px Georgia, serif; color: var(--op-ink);
   background: transparent; border: none; border-bottom: 1px dashed var(--op-brass);
   padding: 2px 2px 4px; width: 100%;
 }
-.opd20-name:focus { outline: none; border-bottom-color: var(--op-teal); background: rgba(255,255,255,0.35); }
-.opd20-item-header { align-items: center; }
-.opd20-item-header .opd20-portrait { width: 64px; height: 64px; }
-.opd20-subgrid {
+.ocean-sovereigns-d20-name:focus { outline: none; border-bottom-color: var(--op-teal); background: rgba(255,255,255,0.35); }
+.ocean-sovereigns-d20-item-header { align-items: center; }
+.ocean-sovereigns-d20-item-header .ocean-sovereigns-d20-portrait { width: 64px; height: 64px; }
+.ocean-sovereigns-d20-subgrid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px 12px;
 }
-.opd20 label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: #3d4b55; display: flex; flex-direction: column; gap: 2px; }
-.opd20 input[type="text"], .opd20 input[type="number"], .opd20 select, .opd20 textarea {
+.ocean-sovereigns-d20 label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: #3d4b55; display: flex; flex-direction: column; gap: 2px; }
+.ocean-sovereigns-d20 input[type="text"], .ocean-sovereigns-d20 input[type="number"], .ocean-sovereigns-d20 select, .ocean-sovereigns-d20 textarea {
   background: rgba(255, 253, 245, 0.85);
   border: 1px solid rgba(20, 44, 58, 0.35); border-radius: 3px;
   padding: 3px 6px; font: 13px "Segoe UI", system-ui, sans-serif; color: var(--op-ink);
 }
-.opd20 input:focus, .opd20 select:focus, .opd20 textarea:focus { outline: 2px solid rgba(29, 92, 99, 0.55); outline-offset: 1px; }
-.opd20 .opd20-check { flex-direction: row; align-items: center; gap: 6px; font-weight: 600; }
+.ocean-sovereigns-d20 input:focus, .ocean-sovereigns-d20 select:focus, .ocean-sovereigns-d20 textarea:focus { outline: 2px solid rgba(29, 92, 99, 0.55); outline-offset: 1px; }
+.ocean-sovereigns-d20 .ocean-sovereigns-d20-check { flex-direction: row; align-items: center; gap: 6px; font-weight: 600; }
 
 /* ---------- Tabs ---------- */
-.opd20-tabs {
+.ocean-sovereigns-d20-tabs {
   display: flex; gap: 2px; padding: 8px 14px 0;
 }
-.opd20-tabs button {
+.ocean-sovereigns-d20-tabs button {
   flex: 1; font: 700 13px Georgia, serif; letter-spacing: 0.08em;
   background: rgba(20, 44, 58, 0.12); color: var(--op-ink);
   border: 1px solid rgba(20, 44, 58, 0.35); border-bottom: none;
   border-radius: 6px 6px 0 0; padding: 7px 4px; cursor: pointer;
 }
-.opd20-tabs button:hover { background: rgba(182, 139, 73, 0.35); }
-.opd20-tabs button.active { background: #fff8e6; color: var(--op-red); box-shadow: inset 0 -3px 0 var(--op-red); }
+.ocean-sovereigns-d20-tabs button:hover { background: rgba(182, 139, 73, 0.35); }
+.ocean-sovereigns-d20-tabs button.active { background: #fff8e6; color: var(--op-red); box-shadow: inset 0 -3px 0 var(--op-red); }
 .tab-panel { display: none; padding-top: 12px; }
-.tab-panel.active { display: block; animation: opd20-in 0.18s ease-out; }
-@keyframes opd20-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .opd20 .tab-panel.active { animation: none; } }
+.tab-panel.active { display: block; animation: ocean-sovereigns-d20-in 0.18s ease-out; }
+@keyframes ocean-sovereigns-d20-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ocean-sovereigns-d20 .tab-panel.active { animation: none; } }
 
 /* ---------- Shared layout ---------- */
-.opd20-parchment {
+.ocean-sovereigns-d20-parchment {
   background: rgba(255, 250, 235, 0.6); border: 1px solid var(--op-brass); border-radius: 6px;
   padding: 12px; box-shadow: inset 0 0 24px rgba(182, 139, 73, 0.25);
 }
-.opd20-vitals { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin-bottom: 12px; }
-.opd20-hp-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; align-content: start; }
-.opd20-hp-wrap small { grid-column: 1 / -1; color: #5a4632; }
-.opd20-vital-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; align-content: start; }
-.opd20-hpbar, .opd20-xp-track {
+.ocean-sovereigns-d20-vitals { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin-bottom: 12px; }
+.ocean-sovereigns-d20-hp-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; align-content: start; }
+.ocean-sovereigns-d20-hp-wrap small { grid-column: 1 / -1; color: #5a4632; }
+.ocean-sovereigns-d20-vital-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; align-content: start; }
+.ocean-sovereigns-d20-hpbar, .ocean-sovereigns-d20-xp-track {
   grid-column: 1 / -1; height: 12px; border: 1px solid var(--op-ink); border-radius: 6px;
   background: rgba(20, 44, 58, 0.18); overflow: hidden;
 }
-.opd20-hpbar-fill { height: 100%; background: linear-gradient(90deg, #7a1f18, #b03a2c); transition: width 0.25s; }
-.opd20-xp-track { flex: 1; }
-.opd20-xp-fill { height: 100%; background: linear-gradient(90deg, var(--op-teal), #3aa79b); transition: width 0.25s; }
-.opd20-xpbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.opd20-xpbar label { width: 170px; }
-.opd20-xpbar button { white-space: nowrap; }
-.opd20 button {
+.ocean-sovereigns-d20-hpbar-fill { height: 100%; background: linear-gradient(90deg, #7a1f18, #b03a2c); transition: width 0.25s; }
+.ocean-sovereigns-d20-xp-track { flex: 1; }
+.ocean-sovereigns-d20-xp-fill { height: 100%; background: linear-gradient(90deg, var(--op-teal), #3aa79b); transition: width 0.25s; }
+.ocean-sovereigns-d20-xpbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.ocean-sovereigns-d20-xpbar label { width: 170px; }
+.ocean-sovereigns-d20-xpbar button { white-space: nowrap; }
+.ocean-sovereigns-d20 button {
   font: 600 12px "Segoe UI", system-ui, sans-serif;
   background: linear-gradient(180deg, #fdf6df, #ecd9a8);
   border: 1px solid rgba(20, 44, 58, 0.5); border-radius: 4px;
   padding: 5px 10px; cursor: pointer; color: var(--op-ink);
 }
-.opd20 button:hover { background: linear-gradient(180deg, #fffbe9, #f4e3b4); border-color: var(--op-teal); }
-.opd20 button:focus-visible { outline: 2px solid var(--op-teal); outline-offset: 1px; }
-.opd20-h3 {
+.ocean-sovereigns-d20 button:hover { background: linear-gradient(180deg, #fffbe9, #f4e3b4); border-color: var(--op-teal); }
+.ocean-sovereigns-d20 button:focus-visible { outline: 2px solid var(--op-teal); outline-offset: 1px; }
+.ocean-sovereigns-d20-h3 {
   font: 700 17px Georgia, serif; color: var(--op-ink);
   border-bottom: 2px solid var(--op-brass); padding-bottom: 3px; margin: 18px 0 10px;
 }
-.opd20-h3 span { font: italic 400 11px Georgia, serif; color: #6b543a; letter-spacing: 0; }
-.opd20-hint { font-size: 12px; color: #5a4632; line-height: 1.45; }
-.opd20-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.opd20-panel { border: 1px solid var(--op-brass); border-radius: 6px; padding: 10px 12px 12px; margin: 0 0 12px; background: rgba(255, 250, 235, 0.45); }
-.opd20-panel legend { font: 700 13px Georgia, serif; color: var(--op-teal); padding: 0 6px; }
-.opd20-panel label { margin-bottom: 6px; }
-.opd20-wide { display: block; margin-bottom: 10px; }
-.opd20-wide-skill { grid-column: 1 / -1; }
-.opd20-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-.opd20-addline { display: flex; gap: 8px; align-items: end; margin: 12px 0; }
-.opd20-addline select { flex: 1; }
+.ocean-sovereigns-d20-h3 span { font: italic 400 11px Georgia, serif; color: #6b543a; letter-spacing: 0; }
+.ocean-sovereigns-d20-hint { font-size: 12px; color: #5a4632; line-height: 1.45; }
+.ocean-sovereigns-d20-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.ocean-sovereigns-d20-panel { border: 1px solid var(--op-brass); border-radius: 6px; padding: 10px 12px 12px; margin: 0 0 12px; background: rgba(255, 250, 235, 0.45); }
+.ocean-sovereigns-d20-panel legend { font: 700 13px Georgia, serif; color: var(--op-teal); padding: 0 6px; }
+.ocean-sovereigns-d20-panel label { margin-bottom: 6px; }
+.ocean-sovereigns-d20-wide { display: block; margin-bottom: 10px; }
+.ocean-sovereigns-d20-wide-skill { grid-column: 1 / -1; }
+.ocean-sovereigns-d20-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.ocean-sovereigns-d20-addline { display: flex; gap: 8px; align-items: end; margin: 12px 0; }
+.ocean-sovereigns-d20-addline select { flex: 1; }
 
 /* ---------- Attributes ---------- */
-.opd20-attributes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 6px; }
-.opd20-attr {
+.ocean-sovereigns-d20-attributes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 6px; }
+.ocean-sovereigns-d20-attr {
   background: rgba(255, 250, 235, 0.7); border: 1px solid var(--op-ink); border-radius: 8px;
   padding: 8px 10px; text-align: center; box-shadow: 2px 2px 0 rgba(20, 44, 58, 0.18);
 }
-.opd20-attr-abbr { display: block; font: 900 20px Georgia, serif; color: var(--op-red); letter-spacing: 0.06em; }
-.opd20-attr-name { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3d4b55; margin-bottom: 4px; }
-.opd20-attr input { width: 100%; text-align: center; font-size: 16px; font-weight: 700; }
-.opd20-attr small { font-size: 10px; color: #6b543a; text-transform: uppercase; letter-spacing: 0.06em; }
-.opd20-attr-mod {
+.ocean-sovereigns-d20-attr-abbr { display: block; font: 900 20px Georgia, serif; color: var(--op-red); letter-spacing: 0.06em; }
+.ocean-sovereigns-d20-attr-name { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3d4b55; margin-bottom: 4px; }
+.ocean-sovereigns-d20-attr input { width: 100%; text-align: center; font-size: 16px; font-weight: 700; }
+.ocean-sovereigns-d20-attr small { font-size: 10px; color: #6b543a; text-transform: uppercase; letter-spacing: 0.06em; }
+.ocean-sovereigns-d20-attr-mod {
   display: block; width: 100%; margin-top: 4px; font: 900 20px Georgia, serif;
   background: var(--op-ink); color: #ffe4ae; border-radius: 50%; aspect-ratio: 1; max-width: 52px; margin-inline: auto;
 }
-.opd20-attr-mod:hover { background: var(--op-teal); color: #fff; }
-.opd20-attr-val, .opd20-attr-bonus { margin-bottom: 0; }
-.opd20-resistances { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 8px; }
-.opd20-resistances label { width: 104px; }
-.opd20-derived { color: var(--op-teal); font-weight: 700; align-self: end; }
+.ocean-sovereigns-d20-attr-mod:hover { background: var(--op-teal); color: #fff; }
+.ocean-sovereigns-d20-attr-val, .ocean-sovereigns-d20-attr-bonus { margin-bottom: 0; }
+.ocean-sovereigns-d20-resistances { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 8px; }
+.ocean-sovereigns-d20-resistances label { width: 104px; }
+.ocean-sovereigns-d20-derived { color: var(--op-teal); font-weight: 700; align-self: end; }
 
 /* ---------- Combat ---------- */
-.opd20-combat-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
-.opd20-combat-tile {
+.ocean-sovereigns-d20-combat-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.ocean-sovereigns-d20-combat-tile {
   background: var(--op-ink); color: #f3e5c3; border-radius: 8px; padding: 10px; text-align: center;
   display: flex; flex-direction: column; gap: 4px; align-items: center;
 }
-.opd20-combat-tile small { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #b68b49; }
-.opd20-combat-tile strong { font: 900 28px Georgia, serif; }
-.opd20-combat-tile button { font-size: 11px; }
-.opd20-dmgbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
-.opd20-dmgbar label { width: 130px; }
-.opd20-table { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
-.opd20-row {
+.ocean-sovereigns-d20-combat-tile small { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #b68b49; }
+.ocean-sovereigns-d20-combat-tile strong { font: 900 28px Georgia, serif; }
+.ocean-sovereigns-d20-combat-tile button { font-size: 11px; }
+.ocean-sovereigns-d20-dmgbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.ocean-sovereigns-d20-dmgbar label { width: 130px; }
+.ocean-sovereigns-d20-table { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.ocean-sovereigns-d20-row {
   display: flex; align-items: center; gap: 8px;
   background: rgba(255, 250, 235, 0.65); border: 1px solid rgba(20, 44, 58, 0.3);
   border-radius: 5px; padding: 6px 8px;
 }
-.opd20-row-main { flex: 1; display: flex; align-items: center; gap: 8px; text-align: left; background: transparent; border: none; font-weight: 700; }
-.opd20-row-main:hover { background: rgba(182, 139, 73, 0.25); }
-.opd20-row-main img { width: 30px; height: 30px; border-radius: 3px; object-fit: cover; border: 1px solid rgba(20,44,58,0.4); }
-.opd20-row-main small { font-weight: 400; color: #5a4632; }
-.opd20-feat-cat { font-style: normal; font-weight: 800; padding: 1px 6px; border-radius: 8px; color: #fff; background: var(--op-teal); }
+.ocean-sovereigns-d20-row-main { flex: 1; display: flex; align-items: center; gap: 8px; text-align: left; background: transparent; border: none; font-weight: 700; }
+.ocean-sovereigns-d20-row-main:hover { background: rgba(182, 139, 73, 0.25); }
+.ocean-sovereigns-d20-row-main img { width: 30px; height: 30px; border-radius: 3px; object-fit: cover; border: 1px solid rgba(20,44,58,0.4); }
+.ocean-sovereigns-d20-row-main small { font-weight: 400; color: #5a4632; }
+.ocean-sovereigns-d20-feat-cat { font-style: normal; font-weight: 800; padding: 1px 6px; border-radius: 8px; color: #fff; background: var(--op-teal); }
 .cat-DAMAGE { background: var(--op-red); } .cat-DEBUFF { background: #5b3a6e; }
 .cat-CRAFTING { background: #8a5a1e; } .cat-STANCE { background: #27548a; }
 .cat-"SKILL BONUS" { background: #2e7d4f; } .cat-"STAT BONUS" { background: #946b00; }
 
 /* ---------- Skills ---------- */
-.opd20-skills { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
-.opd20-skill-row {
+.ocean-sovereigns-d20-skills { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+.ocean-sovereigns-d20-skill-row {
   display: grid; grid-template-columns: 46px 1.4fr 0.7fr 1fr 1fr 0.6fr auto auto;
   gap: 6px; align-items: end; padding: 6px 8px;
   background: rgba(255, 250, 235, 0.55); border: 1px solid var(--op-paper-line); border-radius: 5px;
 }
-.opd20-skill-row.opd20-save { border-left: 4px solid var(--op-red); }
-.opd20-save-tag { background: var(--op-red); color: #fff; font-size: 9px; padding: 1px 5px; border-radius: 6px; letter-spacing: 0.08em; }
-.opd20-skill-roll {
+.ocean-sovereigns-d20-skill-row.ocean-sovereigns-d20-save { border-left: 4px solid var(--op-red); }
+.ocean-sovereigns-d20-save-tag { background: var(--op-red); color: #fff; font-size: 9px; padding: 1px 5px; border-radius: 6px; letter-spacing: 0.08em; }
+.ocean-sovereigns-d20-skill-roll {
   font: 900 17px Georgia, serif; background: var(--op-ink); color: #ffe4ae;
   border-radius: 50%; width: 44px; height: 44px; padding: 0;
 }
-.opd20-skill-roll:hover { background: var(--op-teal); color: #fff; }
-.opd20-skill-name { font: 700 14px Georgia, serif; align-self: center; }
-.opd20-skill-row label { font-size: 10px; }
+.ocean-sovereigns-d20-skill-roll:hover { background: var(--op-teal); color: #fff; }
+.ocean-sovereigns-d20-skill-name { font: 700 14px Georgia, serif; align-self: center; }
+.ocean-sovereigns-d20-skill-row label { font-size: 10px; }
 
 /* ---------- Ship ---------- */
-.opd20-klabautermann { background: rgba(29, 92, 99, 0.12); border-color: var(--op-teal); }
-.opd20-ship-feats { list-style: none; margin: 4px 0 10px; padding: 0; font-size: 13px; }
-.opd20-ship-feats li { padding: 2px 0; border-bottom: 1px dotted rgba(20,44,58,0.3); }
-.opd20-fruit-panel { border-color: var(--op-red); }
+.ocean-sovereigns-d20-klabautermann { background: rgba(29, 92, 99, 0.12); border-color: var(--op-teal); }
+.ocean-sovereigns-d20-ship-feats { list-style: none; margin: 4px 0 10px; padding: 0; font-size: 13px; }
+.ocean-sovereigns-d20-ship-feats li { padding: 2px 0; border-bottom: 1px dotted rgba(20,44,58,0.3); }
+.ocean-sovereigns-d20-fruit-panel { border-color: var(--op-red); }
 
 /* ---------- Editors (prosemirror) ---------- */
-.opd20 .editor { min-height: 90px; background: rgba(255, 253, 245, 0.8); border: 1px solid rgba(20,44,58,0.35); border-radius: 4px; padding: 6px 8px; }
-.opd20 .prosemirror { min-height: 80px; }
+.ocean-sovereigns-d20 .editor { min-height: 90px; background: rgba(255, 253, 245, 0.8); border: 1px solid rgba(20,44,58,0.35); border-radius: 4px; padding: 6px 8px; }
+.ocean-sovereigns-d20 .prosemirror { min-height: 80px; }
 
 /* ---------- Responsive (sheet window can be narrow) ---------- */
 @container (max-width: 560px) {
-  .opd20-attributes { grid-template-columns: repeat(2, 1fr); }
-  .opd20-combat-stats { grid-template-columns: repeat(2, 1fr); }
-  .opd20-vitals, .opd20-grid2 { grid-template-columns: 1fr; }
-  .opd20-header { flex-direction: column; align-items: center; }
-  .opd20-skill-row { grid-template-columns: 46px 1fr 0.7fr; }
-  .opd20-skill-row .opd20-wide-skill { grid-column: auto; }
+  .ocean-sovereigns-d20-attributes { grid-template-columns: repeat(2, 1fr); }
+  .ocean-sovereigns-d20-combat-stats { grid-template-columns: repeat(2, 1fr); }
+  .ocean-sovereigns-d20-vitals, .ocean-sovereigns-d20-grid2 { grid-template-columns: 1fr; }
+  .ocean-sovereigns-d20-header { flex-direction: column; align-items: center; }
+  .ocean-sovereigns-d20-skill-row { grid-template-columns: 46px 1fr 0.7fr; }
+  .ocean-sovereigns-d20-skill-row .ocean-sovereigns-d20-wide-skill { grid-column: auto; }
 }
 @media (max-width: 640px) {
-  .opd20-attributes { grid-template-columns: repeat(2, 1fr); }
-  .opd20-combat-stats { grid-template-columns: repeat(2, 1fr); }
-  .opd20-vitals, .opd20-grid2 { grid-template-columns: 1fr; }
-  .opd20-header { flex-wrap: wrap; }
-  .opd20-skill-row { grid-template-columns: 46px 1fr 0.7fr; }
+  .ocean-sovereigns-d20-attributes { grid-template-columns: repeat(2, 1fr); }
+  .ocean-sovereigns-d20-combat-stats { grid-template-columns: repeat(2, 1fr); }
+  .ocean-sovereigns-d20-vitals, .ocean-sovereigns-d20-grid2 { grid-template-columns: 1fr; }
+  .ocean-sovereigns-d20-header { flex-wrap: wrap; }
+  .ocean-sovereigns-d20-skill-row { grid-template-columns: 46px 1fr 0.7fr; }
 }
+
+
+/* OSD20 — Azure Horizon UI, original interface artwork and modern responsive layout */
+.ocean-sovereigns-d20 {
+ --azure:#58c6e8;--azure-deep:#237dba;--navy:#0b182a;--navy2:#15283e;
+ --surface:#172c43;--surface2:#203a54;--stroke:rgba(137,207,242,.23);
+ --text:#edf7ff;--muted:#a9c2d6;--gold:#e5b970;--glow:rgba(66,193,245,.25);
+ color:var(--text);font-family:Inter,"Segoe UI",system-ui,sans-serif;
+}
+.ocean-sovereigns-d20.window-app,.ocean-sovereigns-d20.application {border:1px solid #4386b2;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px #030e1bc9,0 0 0 1px #8cd9ff25}
+.ocean-sovereigns-d20 .window-header{background:linear-gradient(100deg,#10263f,#163d59);border-bottom:1px solid var(--stroke);color:var(--text)}
+.ocean-sovereigns-d20 .window-content{
+ background:radial-gradient(ellipse at 90% 0%,#285d7c66,transparent 42%),radial-gradient(ellipse at 0% 85%,#18496a55,transparent 45%),linear-gradient(150deg,#0d1d30,#142b43 65%,#0d2136);
+ color:var(--text);padding:0!important;
+}
+.ocean-sovereigns-d20 .window-content::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;background-image:repeating-linear-gradient(45deg,transparent 0 23px,#80d4f5 24px,transparent 25px)}
+.ocean-sovereigns-d20 form{position:relative;display:flex;flex-direction:column;height:100%;min-height:0}
+.ocean-sovereigns-d20 .logbook{overflow:auto;min-height:0;height:100%;padding:18px 22px 26px;scrollbar-color:#4b94bb #14283d}
+.ocean-sovereigns-d20 .logbook>header{
+ position:relative;display:flex;align-items:center;gap:22px;padding:22px 24px;margin:0 0 18px;
+ border:1px solid #80d5f64d;border-radius:22px;min-height:146px;
+ background:linear-gradient(110deg,#1c3e59f5,#12273cf2);
+ box-shadow:inset 0 1px #ffffff18,0 12px 30px #04132275;
+}
+.ocean-sovereigns-d20 .logbook>header::after{content:"✦  Ocean Sovereigns D20  ·  ADVENTURER DOSSIER  ✦";position:absolute;right:22px;bottom:13px;font-size:10px;letter-spacing:2px;color:#7ac8e9;opacity:.8}
+.ocean-sovereigns-d20 .logbook>header img{width:105px;height:105px;flex-shrink:0;object-fit:cover;border:3px solid #76d9fa;border-radius:20px;background:#132b41;box-shadow:0 0 0 5px #67b9df22,0 12px 25px #061524}
+.ocean-sovereigns-d20 .logbook>header>div{flex:1;min-width:0;padding-bottom:15px}
+.ocean-sovereigns-d20 .logbook>header small{display:block;color:#86d9f9;letter-spacing:2.5px;font-weight:800;font-size:10px;text-transform:uppercase;margin-bottom:12px}
+.ocean-sovereigns-d20 .logbook>header input[name="name"]{width:100%;height:auto;background:transparent!important;border:0!important;border-bottom:1px solid #79b8d455!important;border-radius:0!important;color:#fff!important;font-size:29px;font-weight:800;letter-spacing:.3px;box-shadow:none!important;padding:5px 0}
+.ocean-sovereigns-d20 .entries.vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.ocean-sovereigns-d20 .vitals>label,.ocean-sovereigns-d20 .vitals>button{min-height:88px;border-radius:16px;border:1px solid var(--stroke);background:linear-gradient(160deg,#1d3a54,#172c42);box-shadow:inset 0 1px #ffffff10;padding:14px}
+.ocean-sovereigns-d20 .vitals>label{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#a8c9dd;font-weight:750}
+.ocean-sovereigns-d20 .vitals input{font-size:25px!important;font-weight:800!important;background:transparent!important;border:0!important;border-bottom:1px solid #66b9d666!important;border-radius:0!important;color:#fff!important;width:100%;height:34px!important}
+.ocean-sovereigns-d20 .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.ocean-sovereigns-d20 .stats>label{border-radius:17px;border:1px solid #4d9ec66e;background:linear-gradient(180deg,#24516d,#19374f);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:9px;color:#bce9fa;text-align:center;font-size:11px;text-transform:uppercase;font-weight:850;box-shadow:inset 0 1px #ffffff1f,0 7px 17px #07162555}
+.ocean-sovereigns-d20 .stats input{width:100%;text-align:center;font-size:25px!important;font-weight:850!important;background:transparent!important;border:0!important;color:white!important}
+.ocean-sovereigns-d20 button{cursor:pointer;transition:background .16s,transform .16s,box-shadow .16s}
+.ocean-sovereigns-d20 .logbook button{border:1px solid #5caed466!important;background:linear-gradient(160deg,#2c729a,#20516e)!important;color:#f1fbff!important;border-radius:11px!important;min-height:33px;padding:6px 12px;font-weight:750}
+.ocean-sovereigns-d20 .logbook button:hover{background:linear-gradient(160deg,#388eb9,#276e96)!important;box-shadow:0 0 0 3px #55bde52a;transform:translateY(-1px)}
+.ocean-sovereigns-d20 .stats button{font-size:12px;width:100%;border-radius:10px!important}
+.ocean-sovereigns-d20 details{background:linear-gradient(160deg,#1a334c,#152a40);border:1px solid var(--stroke);border-radius:17px;margin:0 0 14px;overflow:hidden;box-shadow:0 9px 22px #04132155}
+.ocean-sovereigns-d20 details>summary{list-style:none;cursor:pointer;position:relative;padding:16px 18px;color:#f1faff;font-weight:850;letter-spacing:.3px;font-size:14px;background:linear-gradient(90deg,#2c5672,#1a364e);border-bottom:1px solid #6bb6d62b}
+.ocean-sovereigns-d20 details>summary::before{content:"✦";color:var(--gold);margin-right:12px}
+.ocean-sovereigns-d20 details>summary::after{content:"⌄";position:absolute;right:18px;color:#9ad9ef}
+.ocean-sovereigns-d20 details:not([open])>summary::after{transform:rotate(-90deg)}
+.ocean-sovereigns-d20 details>p{margin:12px 17px;color:var(--muted);font-size:12px}
+.ocean-sovereigns-d20 .entries:not(.vitals){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 0}
+.ocean-sovereigns-d20 details .entries{padding:14px!important}
+.ocean-sovereigns-d20 .entries>label,.ocean-sovereigns-d20 .entries .entries>label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#b4d5e8;font-size:12px;font-weight:700}
+.ocean-sovereigns-d20 .entries>label.wide{grid-column:1/-1}
+.ocean-sovereigns-d20 .entries>details{grid-column:1/-1}
+.ocean-sovereigns-d20 input:not([type="checkbox"]),.ocean-sovereigns-d20 select,.ocean-sovereigns-d20 textarea{background:#10263b!important;border:1px solid #5188a866!important;color:#eff9ff!important;border-radius:10px!important;min-height:34px;padding:7px 10px;outline:none}
+.ocean-sovereigns-d20 input:focus,.ocean-sovereigns-d20 select:focus,.ocean-sovereigns-d20 textarea:focus{border-color:#69d3ff!important;box-shadow:0 0 0 3px #60c8f328!important}
+.ocean-sovereigns-d20 textarea{min-height:110px;resize:vertical}
+.ocean-sovereigns-d20 .probe{display:grid;grid-template-columns:minmax(135px,1.3fr) repeat(3,minmax(75px,1fr)) minmax(75px,.8fr);align-items:end;gap:10px;margin:9px 14px;padding:12px;border:1px solid #72b4d126;border-radius:12px;background:#10273b88}
+.ocean-sovereigns-d20 .probe strong{align-self:center;color:#e5f7ff;font-size:13px}
+.ocean-sovereigns-d20 .probe label{font-size:10px;color:#9fc8dd;display:flex;flex-direction:column;gap:4px}
+.ocean-sovereigns-d20 .probe .wide{grid-column:1/-1}
+.ocean-sovereigns-d20 .line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 14px;padding:9px;background:#0d2439a8;border-radius:12px;border:1px solid #65b8d022}
+.ocean-sovereigns-d20 .line button:first-child{flex:1;text-align:left}
+.ocean-sovereigns-d20 .logbook> .entries{margin-top:8px}
+.ocean-sovereigns-d20 .logbook> .entries>label{background:#172f46;border:1px solid var(--stroke);padding:13px;border-radius:13px}
+.ocean-sovereigns-d20 .logbook> .entries>details{margin:0}
+@media(max-width:850px){.ocean-sovereigns-d20 .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.ocean-sovereigns-d20 .entries.vitals{grid-template-columns:repeat(2,minmax(0,1fr))}.ocean-sovereigns-d20 .probe{grid-template-columns:repeat(2,minmax(0,1fr))}.ocean-sovereigns-d20 .probe strong{grid-column:1/-1}}
+@media(max-width:540px){.ocean-sovereigns-d20 .logbook{padding:10px}.ocean-sovereigns-d20 .logbook>header{padding:14px;gap:12px}.ocean-sovereigns-d20 .logbook>header img{width:74px;height:74px}.ocean-sovereigns-d20 .logbook>header input[name="name"]{font-size:20px}.ocean-sovereigns-d20 .entries:not(.vitals){grid-template-columns:1fr}}
+
+/* Original vector illustration: nautical compass and ocean waves */
+.ocean-sovereigns-d20 .logbook>header{background-image:linear-gradient(90deg,#152f48 0%,#152f48ec 45%,#10273a44 100%),url('ocean-compass.svg');background-size:cover;background-position:center}
+
+/* Compact sheet / draggable inventory */
+.ocean-sovereigns-d20 .logbook{padding:12px 15px 18px}
+.ocean-sovereigns-d20 .logbook>header{min-height:100px;padding:12px 17px;margin-bottom:10px}
+.ocean-sovereigns-d20 .logbook>header img{width:75px;height:75px;border-radius:14px}
+.ocean-sovereigns-d20 .logbook>header input[name="name"]{font-size:23px}
+.ocean-sovereigns-d20 .logbook>header::after{font-size:8px;bottom:5px}
+.ocean-sovereigns-d20 .entries.vitals{gap:8px;margin-bottom:10px}
+.ocean-sovereigns-d20 .vitals>label,.ocean-sovereigns-d20 .vitals>button{min-height:65px;padding:9px}
+.ocean-sovereigns-d20 .vitals input{font-size:20px!important}
+.ocean-sovereigns-d20 .stats{gap:7px;margin-bottom:10px}
+.ocean-sovereigns-d20 .stats>label{padding:8px 5px;gap:4px}
+.ocean-sovereigns-d20 .stats input{font-size:20px!important}
+.ocean-sovereigns-d20 details>summary{padding:11px 15px}
+.ocean-sovereigns-d20 .op-inventory{border-color:#64c6ed88}
+.ocean-sovereigns-d20 .op-drop-hint{margin:10px 14px;padding:12px;border:1px dashed #6dc9e888;border-radius:12px;background:#1a435a66;color:#b5e9fb}
+.ocean-sovereigns-d20 .op-item-icon{width:32px;height:32px;border-radius:8px;object-fit:cover;border:1px solid #6bb6d666}
+.ocean-sovereigns-d20 .op-item{padding:6px 9px}
+.ocean-sovereigns-d20 .op-advanced>summary{color:#b4d6e8}
+
+.ocean-sovereigns-d20 .op-rule-link{display:flex;align-items:end;gap:12px;padding:12px;border:1px solid #6dbbd366;border-radius:12px;margin:12px 0}
+.ocean-sovereigns-d20 .op-rule-link input{max-width:90px}
+.ocean-sovereigns-d20 .op-inventory .op-item{display:flex;align-items:center;gap:7px;min-height:43px}
+.ocean-sovereigns-d20 .op-inventory .op-item button:first-of-type{flex:1;text-align:left}
+.ocean-sovereigns-d20 .op-drop-hint{font-size:12px}
+
+.ocean-sovereigns-d20 .logbook header small{font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#b9eaff}
+.ocean-sovereigns-d20 .op-advanced textarea[data-json]{display:none}
+
+.ocean-sovereigns-d20 .gl-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px;padding:5px;border:1px solid #5999b866;border-radius:12px;background:#102b40}
+.ocean-sovereigns-d20 .gl-tabs button{flex:1 1 105px;min-height:36px;border:1px solid transparent;border-radius:8px;background:transparent;color:#b9d6e8;font-size:12px;font-weight:700}
+.ocean-sovereigns-d20 .gl-tabs button.active{background:#215570;color:#fff;border-color:#76cce8;box-shadow:inset 0 -2px #76cce8}
+.ocean-sovereigns-d20 [data-gl-panel][hidden]{display:none!important}
+.ocean-sovereigns-d20 [data-gl-panel] h3{font-size:15px;margin:8px 0 12px;color:#bce9fa}
+/* Native Ocean Sovereigns D20 wizards. */
+.gl-directory-generators{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px}
+.gl-directory-generators button{min-width:0;white-space:normal;line-height:1.2;padding:4px}
+.ocean-sovereigns-d20.gl-wizard .window-content,.ocean-sovereigns-d20.gl-wizard .gl-wizard-body{min-height:0;display:flex;flex-direction:column;background:#0e2136;color:#edf9ff}
+.ocean-sovereigns-d20.gl-wizard .gl-wizard-body{flex:1;padding:12px;gap:8px}
+.gl-wizard .gl-wizard-steps{display:flex;gap:4px;flex-wrap:wrap}
+.gl-wizard-steps span{padding:5px 8px;border-radius:10px;background:#1a3b54;color:#c5e0e8}
+.gl-wizard-steps span.active{background:#1b6874;color:white;font-weight:700}
+.gl-wizard .gl-wizard-scroll{flex:1 1 auto;min-height:0;overflow:auto;padding-right:6px;max-height:calc(100vh - 220px)}
+.gl-wizard .entries,.gl-wizard-attributes,.gl-wizard-gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gl-wizard .entries>.wide{grid-column:1/-1}
+.gl-wizard .gl-wizard-scroll label{display:flex;flex-direction:column;gap:3px;margin:3px 0}
+.gl-wizard .gl-wizard-scroll :is(input:not([type=checkbox]),select,textarea){min-width:0;width:100%;border:1px solid #427687;background:#14324b;color:#effbff;border-radius:7px}
+.gl-wizard .gl-wizard-scroll input[type=checkbox]{flex:0 0 auto;margin:3px}
+.gl-wizard .gl-wizard-scroll label.gl-wizard-choice,.gl-wizard .gl-wizard-scroll label:has(input[type=checkbox]){flex-direction:row;align-items:flex-start}
+.gl-wizard .gl-wizard-scroll small{display:block;color:#9bd3df;font-size:.88em}
+.gl-wizard .gl-wizard-attributes>div,.gl-wizard .gl-wizard-gear{border-bottom:1px solid #2e596a;padding:4px 0}
+.gl-wizard :is(button,.gl-wizard-tools button){color:#ecfaff;background:#1b5468;border:1px solid #4d9fac;border-radius:8px}
+.gl-wizard .gl-wizard-footer{display:flex;justify-content:flex-end;gap:8px}
+.gl-wizard .gl-wizard-list{max-height:365px;overflow:auto;padding:4px}
+.gl-wizard .gl-wizard-errors{border:1px solid #ab8284;background:#572f3b;padding:6px 6px 6px 25px;border-radius:8px;margin:0}
+.gl-wizard [hidden],.ocean-sovereigns-d20 [data-gl-panel][hidden]{display:none!important}
+.gl-wizard dt{font-weight:700;color:#9de5ec;margin-top:8px}
+.gl-wizard dd{margin-left:0}
+
+/* Character logbook: sea-glass vitals and a seigaiha-style wave border. */
+.ocean-sovereigns-d20 .gl-character-sheet{
+  --gl-deep:#0b2233;--gl-foam:#defafa;--gl-aqua:#71e1db;--gl-gold:#f0d195;
+  background:
+    radial-gradient(ellipse at 87% -12%,#20536268,transparent 58%),
+    linear-gradient(165deg,#102c45,#0a1e2d 85%);
+}
+.ocean-sovereigns-d20 .gl-character-sheet>header{border-radius:16px 27px 14px 14px;border-color:#589db689;}
+.ocean-sovereigns-d20 .gl-character-summary{
+  position:relative;margin:10px 0 7px;padding:8px 8px 9px;
+  border:1px solid #61bece55;border-radius:12px 19px 12px 12px;
+  background:linear-gradient(100deg,#12354a,#0d3042 74%,#0d3d4c);color:var(--gl-foam);
+  box-shadow:inset 0 1px #d5fff418,0 5px 15px #0418276e;
+}
+.ocean-sovereigns-d20 .gl-character-summary::before{
+  content:"";pointer-events:none;position:absolute;inset:auto 0 0;height:13px;border-radius:0 0 12px 12px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='16' viewBox='0 0 38 16'%3E%3Cg fill='none' stroke='%2371e1db' stroke-width='1'%3E%3Cpath d='M-10 16a10 10 0 0 1 20 0m-16 0a6 6 0 0 1 12 0m3 0a10 10 0 0 1 20 0m-16 0a6 6 0 0 1 12 0m3 0a10 10 0 0 1 20 0m-16 0a6 6 0 0 1 12 0M5 8a14 14 0 0 1 28 0M9 8a10 10 0 0 1 20 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:bottom right;opacity:.34;mask-image:linear-gradient(90deg,transparent 10%,#000 85%);
+}
+.ocean-sovereigns-d20 .gl-vitals-bar{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:7px;align-items:stretch}
+.ocean-sovereigns-d20 .gl-vital-grid,.ocean-sovereigns-d20 .gl-attributes-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.ocean-sovereigns-d20 .gl-vital-grid label{
+  display:grid;grid-template-rows:auto 21px;align-items:center;gap:2px;min-width:0;padding:4px 5px 3px;text-align:center;
+  text-transform:uppercase;font-size:clamp(8px,1vw,10px);font-weight:780;letter-spacing:.045em;
+  color:#b5dbe5;background:#071e2e8c;border:1px solid #56b5bc50;border-radius:9px 13px 9px 9px;
+}
+.ocean-sovereigns-d20 .gl-vital-grid label.gl-health{border-color:#e4c38470}
+.ocean-sovereigns-d20 .gl-vital-grid label.gl-health span{color:var(--gl-gold)}
+.ocean-sovereigns-d20 .gl-character-summary :is(.gl-vital-grid,.gl-attributes-grid) input[type="number"]{
+  width:100%;height:21px;min-width:0;padding:0 3px;text-align:center;border:1px solid #5cc6d24a;
+  border-radius:6px;background:#082333;color:#edfaff;font-size:16px;font-weight:800;
+  font-variant-numeric:tabular-nums;appearance:textfield;
+}
+.ocean-sovereigns-d20 .gl-character-summary input[type="number"]::-webkit-inner-spin-button,
+.ocean-sovereigns-d20 .gl-character-summary input[type="number"]::-webkit-outer-spin-button{appearance:none;margin:0}
+.ocean-sovereigns-d20 .gl-character-summary input[readonly]{border-style:dashed}
+.ocean-sovereigns-d20 .gl-summary-actions{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;align-content:center;max-width:175px}
+.ocean-sovereigns-d20 .gl-character-sheet .gl-summary-actions button{
+  min-height:24px;padding:2px 9px;font-size:10px;line-height:1.15;letter-spacing:.015em;
+  border-radius:0!important;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);
+  background:linear-gradient(112deg,#27788c,#16495e)!important;color:#effffd!important;
+}
+.ocean-sovereigns-d20 .gl-summary-actions button i{color:var(--gl-gold);margin-inline-end:3px}
+.ocean-sovereigns-d20 .gl-summary-actions button:focus-visible{outline:2px solid #ffdc84;outline-offset:-3px}
+.ocean-sovereigns-d20 .gl-attributes-grid{margin-top:7px}
+.ocean-sovereigns-d20 .gl-attributes-grid>div{
+  min-width:0;padding:4px 5px 5px;border:1px solid #64b8c252;background:linear-gradient(155deg,#234d638c,#112c41c0);
+  border-radius:15px 9px 14px 9px;
+}
+.ocean-sovereigns-d20 .gl-attributes-grid>div label{
+  display:grid;gap:4px;min-width:0;text-align:center;color:#c9ebef;
+  text-transform:uppercase;font-weight:750;font-size:9px;letter-spacing:.018em;overflow-wrap:anywhere;
+}
+.ocean-sovereigns-d20 .gl-character-sheet .gl-attributes-grid button{display:block;width:100%;margin-top:3px;min-height:23px;padding:1px 3px;font-size:10px;border-radius:8px!important}
+.ocean-sovereigns-d20 .gl-character-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:8px 0 12px;gap:4px;border-color:#50aeba75}
+.ocean-sovereigns-d20 .gl-character-tabs button{min-width:0;padding:4px;min-height:31px;white-space:normal}
+.ocean-sovereigns-d20 .gl-character-tabs button.active{border-color:#76dfd6!important;background:linear-gradient(155deg,#25657b,#1b4e61)!important;box-shadow:inset 0 -2px #73dfd0}
+.ocean-sovereigns-d20 .gl-sheet-section{
+  min-width:0;margin:0 0 9px;padding:7px 9px 8px;border:1px solid #5793ab4f;
+  border-radius:12px 17px 11px 11px;background:linear-gradient(135deg,#102d428c,#0c263984)
+}
+.ocean-sovereigns-d20 .gl-sheet-section h3{margin:0 0 5px;padding:0 0 4px;color:#b9f1ea;border-bottom:1px solid #50bdc056;font-size:13px;letter-spacing:.035em}
+.ocean-sovereigns-d20 .gl-section-heading,.ocean-sovereigns-d20 .gl-item-add{display:flex;align-items:end;justify-content:space-between;gap:9px;margin-bottom:6px}
+.ocean-sovereigns-d20 .gl-section-heading h3{flex:1}
+.ocean-sovereigns-d20 .gl-section-heading label,.ocean-sovereigns-d20 .gl-item-add label{font-size:11px}
+.ocean-sovereigns-d20 .gl-section-heading input{max-width:100px}
+.ocean-sovereigns-d20 .gl-inventory .op-item,.ocean-sovereigns-d20 .gl-character-sheet .op-inventory .op-item{flex-wrap:wrap;gap:4px;min-height:35px;padding:4px 5px}
+.ocean-sovereigns-d20 .gl-character-sheet .op-inventory .op-item button{padding:3px 6px;min-height:26px;font-size:11px}
+.ocean-sovereigns-d20 .gl-character-sheet .gl-item-name{text-align:left;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .gl-character-sheet .op-item-icon{width:24px;height:24px;border-radius:7px}
+.ocean-sovereigns-d20 .gl-equipped{color:#dcf7dc;background:#194341;border:1px solid #71ceac63;border-radius:10px;padding:1px 6px;font-size:9px;font-weight:750}
+.ocean-sovereigns-d20 .gl-empty,.ocean-sovereigns-d20 .gl-attribute-note{margin:4px 0;color:#b4cfdf;font-size:11px}
+.ocean-sovereigns-d20 .gl-character-sheet .gl-check-row{
+  grid-template-columns:minmax(108px,1.4fr) minmax(49px,.7fr) minmax(76px,1.1fr) minmax(49px,.7fr) minmax(52px,.8fr);
+  margin:4px 0;padding:6px;gap:6px;
+}
+.ocean-sovereigns-d20 .gl-character-sheet .gl-secondary-row{grid-template-columns:minmax(120px,1fr) max-content minmax(54px,max-content) max-content;margin:4px 0;padding:5px;align-items:center}
+.ocean-sovereigns-d20 .gl-character-sheet .probe strong{grid-column:auto}
+.ocean-sovereigns-d20 .gl-character-sheet .gl-sheet-section .entries{padding:5px 0;gap:6px}
+.ocean-sovereigns-d20 .gl-character-sheet [data-gl-panel][hidden]{display:none!important}
+@media(max-width:620px){
+  .ocean-sovereigns-d20 .gl-vitals-bar{grid-template-columns:minmax(0,1fr)}
+  .ocean-sovereigns-d20 .gl-summary-actions{max-width:none;justify-content:flex-start}
+  .ocean-sovereigns-d20 .gl-character-sheet .gl-check-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ocean-sovereigns-d20 .gl-character-sheet .gl-check-row strong{grid-column:1/-1}
+}
+@media(max-width:480px){
+  .ocean-sovereigns-d20 .gl-vital-grid,.ocean-sovereigns-d20 .gl-attributes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ocean-sovereigns-d20 .gl-character-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Adapt to the sheet's own width, not just the browser window. */
+.ocean-sovereigns-d20 .gl-character-sheet{container:gl-sheet / inline-size}
+@container gl-sheet (max-width:560px){
+  .ocean-sovereigns-d20 .gl-vitals-bar{grid-template-columns:minmax(0,1fr)}
+  .ocean-sovereigns-d20 .gl-summary-actions{max-width:none;justify-content:flex-start}
+  .ocean-sovereigns-d20 .gl-character-sheet .gl-check-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ocean-sovereigns-d20 .gl-character-sheet .gl-check-row strong{grid-column:1/-1}
+}
+@container gl-sheet (max-width:430px){
+  .ocean-sovereigns-d20 .gl-vital-grid,.ocean-sovereigns-d20 .gl-attributes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ocean-sovereigns-d20 .gl-character-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.ocean-sovereigns-d20 .window-content:has(.gl-character-sheet)::before{opacity:.035}
+.ocean-sovereigns-d20 .gl-vital-grid label span{white-space:nowrap;letter-spacing:.015em}
+.ocean-sovereigns-d20 .logbook.gl-character-sheet button.gl-item-name{
+  justify-content:flex-start;background:#0e293d!important;border-color:#52869d5c!important;min-width:0;
+}
+.ocean-sovereigns-d20 .logbook.gl-character-sheet button.gl-item-name:hover{background:#1c4d60!important;color:#e3fcf4!important}
+
+/* Original fruit entries: compact, readable rules cards within native Items. */
+.ocean-sovereigns-d20 .gl-fruit-card{padding:10px 12px;color:#dcf4f4;background:linear-gradient(145deg,#133a4a,#112b43);border:1px solid #65c9c465;border-radius:12px 21px 12px 12px}
+.ocean-sovereigns-d20 .gl-fruit-card p{margin:5px 0}
+.ocean-sovereigns-d20 .gl-fruit-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:0 0 5px;color:#9be7dc;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ocean-sovereigns-d20 .gl-fruit-heading span:last-child{color:#edd197}
+.ocean-sovereigns-d20 .gl-fruit-look{color:#bedae4;font-style:italic}
+.ocean-sovereigns-d20 .gl-fruit-technique{margin:8px 0;padding:7px 10px;background:#08233394;border-left:2px solid #76e5cf;border-radius:3px 13px 10px 3px}
+.ocean-sovereigns-d20 .gl-fruit-technique strong,.ocean-sovereigns-d20 .gl-fruit-growth strong{color:#f3dcaa}
+.ocean-sovereigns-d20 .gl-fruit-card details{margin:8px 0;box-shadow:none}
+.ocean-sovereigns-d20 .gl-fruit-card details>summary{padding:6px 9px}
+.ocean-sovereigns-d20 .gl-fruit-growth{padding:5px 9px}
+.ocean-sovereigns-d20 .gl-fruit-rule{font-size:11px;color:#b9dbe5}
+
+/* GM-only encounter planning, with the same sea-glass palette as actor sheets. */
+.gl-directory-generators .gl-encounter-entry{grid-column:1/-1}
+.ocean-sovereigns-d20.gl-encounter-app .window-content,.ocean-sovereigns-d20 .gl-encounter{display:flex;flex-direction:column;min-height:0;background:#10293e;color:#eefafa}
+.ocean-sovereigns-d20 .gl-encounter{padding:9px 13px;gap:6px;flex:1}
+.ocean-sovereigns-d20 .gl-encounter>p{margin:2px 0;font-size:12px}
+.ocean-sovereigns-d20 .gl-encounter-scroll{min-height:0;flex:1;overflow:auto;padding-right:4px;max-height:calc(100vh - 180px)}
+.ocean-sovereigns-d20 .gl-encounter-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin:6px 0}
+.ocean-sovereigns-d20 .gl-encounter-controls label{display:flex;flex-direction:column;gap:3px}
+.ocean-sovereigns-d20 .gl-encounter-controls label.gl-encounter-rest{grid-column:1/-1;flex-direction:row;align-items:center}
+.ocean-sovereigns-d20 .gl-encounter :is(input:not([type=checkbox]),select){width:100%;min-width:0;background:#132f43;border:1px solid #65b6c366;color:#f3f8fc;border-radius:7px}
+.ocean-sovereigns-d20 .gl-encounter fieldset,.ocean-sovereigns-d20 .gl-encounter-review{padding:7px 9px;margin:6px 0;border:1px solid #70c4c755;border-radius:10px;background:#0d2438}
+.ocean-sovereigns-d20 .gl-encounter legend,.ocean-sovereigns-d20 .gl-encounter-review h3{color:#ade4e0;font-weight:750}
+.ocean-sovereigns-d20 .gl-encounter-pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:4px;margin:6px 0}
+.ocean-sovereigns-d20 .gl-encounter-pcs label{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:2px 4px;padding:4px;background:#16394b;border-radius:8px}
+.ocean-sovereigns-d20 .gl-encounter-pcs label span{grid-column:2;font-size:11px;color:#b9dbe6}
+.ocean-sovereigns-d20 .gl-encounter-footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.ocean-sovereigns-d20 .gl-encounter button{background:#205a70;border:1px solid #58abbc;color:#f3fbff;border-radius:8px}
+.ocean-sovereigns-d20 .gl-encounter button:disabled{opacity:.5}
+.ocean-sovereigns-d20 .gl-encounter-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:5px}
+.ocean-sovereigns-d20 .gl-encounter-metrics div{padding:5px;border:1px solid #3c7079;border-radius:8px}
+.ocean-sovereigns-d20 .gl-encounter-metrics dt,.ocean-sovereigns-d20 .gl-encounter-note,.ocean-sovereigns-d20 .gl-encounter-enemy span{font-size:11px;color:#a6cfdf}
+.ocean-sovereigns-d20 .gl-encounter-metrics dd{margin:0;color:#e8fafa;font-weight:800}
+.ocean-sovereigns-d20 .gl-encounter-enemy{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;padding:4px 0;border-top:1px solid #33586a}
+.ocean-sovereigns-d20 .gl-encounter-enemy img{width:24px;height:24px}
+.ocean-sovereigns-d20 .gl-encounter-error{padding:5px;background:#632e42;border:1px solid #b66e82;border-radius:6px}
+.ocean-sovereigns-d20 .gl-encounter-simulation{border-left:2px solid #78ddd0;border-radius:4px 10px 10px 4px;padding:5px 8px;background:#15394a;margin:5px 0}
+.ocean-sovereigns-d20 .gl-encounter-simulation h4{margin:2px 0;color:#a6eee0;font-size:12px}

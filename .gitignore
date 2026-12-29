@@ -1,0 +1,12 @@
+*.pdf
+*.zip
+*.tmp
+**/LOCK
+**/LOG
+**/LOG.old
+**/license.json
+**/options.json
+/worlds/
+/Config/
+/Data/
+node_modules/

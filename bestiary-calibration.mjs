@@ -1,0 +1,21 @@
+import {writeFile} from "node:fs/promises";
+import {encounterEntries,buildLegendEncounter} from "./bestiary.mjs";
+import {buildFactionNpc} from "./faction-npcs.mjs";
+import {encounterNpcProfile} from "./encounter-engine.mjs";
+import {simulateEncounter} from "./encounter-sim.mjs";
+const roles=["guard","skirmisher","marksman","captain"];
+const makeCrew=(level,n,tag)=>Array.from({length:n},(_,i)=>encounterNpcProfile(buildFactionNpc({level,role:roles[i],faction:"pirate-crews",name:tag+" "+(i+1)})));
+const toRow=(r)=>({partyWin:r.partyWinRate,anyPcDown:r.anyPcKnockoutRate,medianRounds:r.medianRounds,capped:r.cappedRate,wipe:r.partyWipeRate});
+const rows=encounterEntries.map(e=>{
+ const src=buildLegendEncounter(e), enemy=encounterNpcProfile(src),level=src.system.level;
+ const party=makeCrew(level,4,"Reference adventurer");
+ const guard=makeCrew(Math.max(1,level-3),2,"Opposing escort").map(p=>({...p,dr:Math.min(p.dr,Math.max(1,e.tier-2))}));
+ const solo=simulateEncounter({party,enemies:[enemy],trials:200,seed:e.id+":solo",maxRounds:36});
+ const group=simulateEncounter({party,enemies:[enemy,...guard],trials:200,seed:e.id+":escorted",maxRounds:36});
+ return {name:e.name,tier:e.tier,level,hp:enemy.hp,...toRow(solo),escorted:toRow(group)};
+});
+const note={trialsPerScene:200,scenes:rows.length*2,diceFights:rows.length*400,party:"Four generated NPC stat profiles at the same level with standard Ocean Sovereigns D20 gear, used as illustrative PCs.",model:"Isolated attack/damage simulation only. Escort Damage Reduction is capped as in the original encounter profiles. No movement, flight, scenery, ship combat or signature techniques."};
+await writeFile(new URL("bestiary-benchmark.json",import.meta.url),JSON.stringify(rows,null,2)+"\n");
+await writeFile(new URL("bestiary-benchmark-method.json",import.meta.url),JSON.stringify(note,null,2)+"\n");
+console.log(JSON.stringify(note));
+for(const spotlight of ["Bell-Ring Behemoth","Matriarch Brinebell","Galehorn, the Mountain Admiral"])console.log(JSON.stringify(rows.find(r=>r.name===spotlight)));

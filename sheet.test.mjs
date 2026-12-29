@@ -1,0 +1,143 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFile,mkdtemp,writeFile,rm,copyFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {pathToFileURL} from "node:url";
+import defaults from "./defaults.mjs";
+import {classifySource} from "./migrate.mjs";
+
+// A constrained API contract harness, not a Foundry runtime or DB/play test.
+class MockDocument {
+  constructor(source,items=[]) {this.system=source;this.items=items;}
+  prepareDerivedData() {}
+  getRollData(){return structuredClone(this.system);}
+}
+class MockField { constructor(...args){this.args=args;} }
+class SchemaField extends MockField {}
+class NumberField extends MockField {}
+class StringField extends MockField {}
+class BooleanField extends MockField {}
+class ArrayField extends MockField {}
+class AnyField extends MockField {}
+class ObjectField extends MockField {}
+const registered=[];
+let onInit;
+globalThis.Hooks={on(){},once(key,cb){assert.equal(key,"init");onInit=cb;}};
+globalThis.CONFIG={Actor:{dataModels:{}},Item:{dataModels:{}}};
+globalThis.game={};
+globalThis.foundry={
+  abstract:{TypeDataModel:class {}},data:{fields:{SchemaField,NumberField,StringField,BooleanField,ArrayField,AnyField,ObjectField}},
+  documents:{Actor:MockDocument,Item:class {}},
+  applications:{sheets:{ActorSheetV2:class {},ItemSheetV2:class {}},api:{HandlebarsApplicationMixin:Base=>Base},apps:{DocumentSheetConfig:{registerSheet:(...args)=>registered.push(args)}}}
+};
+const work=await mkdtemp(join(tmpdir(),"grandline-schema-"));
+let mod;
+try {
+  for(const name of ["main.mjs","defaults.mjs","ship-generator.mjs","catalog.mjs","system-art.mjs","compendium-art.mjs","terminology.mjs"]) await copyFile(new URL(name,import.meta.url),join(work,name));
+  await writeFile(join(work,"generator-ui.mjs"),"export function registerGenerators(){ globalThis.wizardRegistered = true; }\n");
+  await writeFile(join(work,"encounter-ui.mjs"),"export function registerEncounters(){}");
+  mod=await import(pathToFileURL(join(work,"main.mjs")));
+  onInit();
+} finally { await rm(work,{recursive:true,force:true}); }
+
+test("Deployed format preserves numeric HP, NPC skill array, and bool addition",()=>{
+  const pc=CONFIG.Actor.dataModels.character.defineSchema();
+  const npc=CONFIG.Actor.dataModels.npc.defineSchema();
+  const ship=CONFIG.Actor.dataModels.ship.defineSchema();
+  assert.ok(pc.hp instanceof NumberField);
+  assert.ok(pc.generated instanceof BooleanField);
+  assert.ok(npc.skills instanceof ArrayField);
+  assert.ok(npc.primarySkills instanceof SchemaField);
+  assert.ok(ship.cargoCapacity instanceof NumberField);
+  assert.ok(CONFIG.Item.dataModels.power.defineSchema().damage instanceof StringField);
+  assert.equal(registered.length,2);
+  assert.equal(globalThis.wizardRegistered,true);
+});
+test("Generated initiative and defense use the higher INT/DEX, including size and armor in defense",()=>{
+  const data=structuredClone(defaults.Actor.PC);
+  data.generated=true;
+  data.attributes.dex.value=16;
+  data.attributes.int.value=14;
+  data.bonuses.def.race=-1;
+  data.skills.primary.def.rank=4;
+  data.skills.primary.initiative.rank=4;
+  const actor=new mod.OPActor(data,[{type:"armor",system:{equipped:true,dexBonus:1,defBonus:4}}]);
+  actor.prepareDerivedData();
+  assert.equal(data.initiativeBonus,7);
+  assert.equal(data.defenseBonus,9);
+  assert.equal(actor.getRollData().skill_def,9);
+});
+test("Secondary skill armor checks use the largest penalty only (not on primary skills)",()=>{
+  const data=structuredClone(defaults.Actor.PC);
+  data.attributes.dex.mod=3;
+  const row={attribute:{primary:"dex"},rank:4,extra:1};
+  const armor=[{armPenalty:-4},{armPenalty:-2}];
+  assert.equal(mod.skillTotal(row,data,undefined,armor),4);
+  assert.equal(mod.skillTotal(row,data,"ratk",armor),8);
+});
+test("Equipped ship weapon uses the gunner’s skill and the mounted weapon penalty",()=>{
+  const data=structuredClone(defaults.Actor.NPC);
+  data.generated=true;
+  data.primarySkills.ratk.rank=7;
+  data.primarySkills.ratk.attribute.primary="wis";
+  data.attributes.wis.mod=4;
+  data.bonuses.atk.race=1;
+  const weapon={type:"weapon",system:{attackBonus:-2},getFlag:(_scope,key)=>key==="vehicleWeapon"};
+  assert.equal(mod.weaponAttack(weapon,{type:"npc",system:data}),10);
+  assert.equal(mod.weaponDamageBonus(weapon,{type:"npc",system:data}),0);
+});
+test("Trained single weapons and untrained weapons roll different bonuses",()=>{
+  const data=structuredClone(defaults.Actor.PC);
+  data.generated=true;
+  data.skills.primary.watk.rank=4;
+  data.skills.primary.watk.category="Schwert";
+  data.attributes.str.mod=3;
+  const actor={type:"character",system:data};
+  const weapon={type:"weapon",name:"Schwert",system:{category:"Zweihändige Nahkampfwaffen"}};
+  assert.equal(mod.weaponAttack(weapon,actor),7);
+  assert.equal(mod.weaponAttack({...weapon,name:"Axt"},actor),3);
+  assert.equal(mod.weaponDamageBonus(weapon,actor),4);
+});
+test("Legacy actor without generated flag retains stored initiative",()=>{
+  const data=structuredClone(defaults.Actor.PC);
+  data.initiativeBonus=5;
+  const actor=new mod.OPActor(data);
+  actor.prepareDerivedData();
+  assert.equal(actor.getRollData().initiativeBonus,5);
+});
+test("Compatibility audit detects intentionally unconverted alternate models",()=>{
+  assert.equal(classifySource("character",{hp:9,hpMax:10}),"Compatible");
+  assert.match(classifySource("character",{hp:{value:9,max:10}}),/nested/);
+  assert.equal(classifySource("PC",{hp:9}),"Unrecognized legacy type");
+});
+test("Active Handlebars sheet has English copy, core item drop attributes and no JSON controls",async()=>{
+  const hbs=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+  assert.match(hbs,/data-item-id=/);
+  assert.match(hbs,/>Primary Combat Skills</);
+  assert.doesNotMatch(hbs,/Übersicht|Schadensreduktion/);
+  assert.match(hbs,/data-gl-panel="inventory" role="tabpanel" hidden/);
+  assert.doesNotMatch(hbs,/data-json|JSON eintragen/);
+});
+
+test("Character sheet groups usable abilities, equipment, and combat shortcuts separately",()=>{
+  const inventory=[
+    {kind:"weapon",name:"Dagger",equipped:false},{kind:"armor",name:"Leather",equipped:true},
+    {kind:"weapon",name:"Cutlass",equipped:true},{kind:"equipment",name:"Rope"},
+    {kind:"power",name:"Mantra"},{kind:"feat",name:"Blooded"},
+    {kind:"devilFruit",name:"Test Fruit"},{kind:"disadvantage",name:"Debt"},{kind:"skill",name:"Sailing"}
+  ];
+  const section=mod.groupActorItems(inventory);
+  assert.deepEqual(section.equipmentGroups.flatMap(g=>g.items.map(x=>x.name)),["Dagger","Cutlass","Leather","Rope"]);
+  assert.deepEqual(section.abilityGroups.flatMap(g=>g.items.map(x=>x.name)),["Mantra","Blooded","Test Fruit","Debt"]);
+  assert.deepEqual(section.combatWeapons.map(x=>x.name),["Cutlass","Dagger"]);
+});
+test("Character vitals are outside the tab panels and before the character tabs",async()=>{
+  const hbs=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+  const section=hbs.indexOf('class="gl-character-summary"');
+  const tabs=hbs.indexOf('class="gl-tabs gl-character-tabs"');
+  assert.ok(section>=0&&tabs>section);
+  assert.match(hbs.slice(section,tabs),/name="system\.hp"|Roll Initiative/);
+  assert.doesNotMatch(hbs.slice(section),/data-gl-tab="overview"/);
+  assert.match(hbs,/data-gl-panel="abilities"/);
+});

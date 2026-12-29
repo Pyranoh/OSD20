@@ -1,16 +1,33 @@
 {
-  "OPD20": {
+  "Ocean Sovereigns D20": {
     "Sheet": {
-      "Character": "OP D20 — Character",
-      "Ship": "OP D20 — Ship",
-      "Item": "OP D20 — Item"
+      "Character": "Ocean Sovereigns D20 · Character",
+      "Ship": "Ocean Sovereigns D20 · Ship",
+      "Item": "Ocean Sovereigns D20 · Item"
     },
     "Tab": {
-      "Main": "Main",
+      "Main": "Overview",
       "Combat": "Combat",
       "Skills": "Skills",
-      "Gear": "Gear & Feats",
+      "Gear": "Equipment & Feats",
       "Story": "Biography"
+    }
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Player Character",
+      "npc": "Non-Player Character",
+      "ship": "Ship / Vehicle"
+    },
+    "Item": {
+      "weapon": "Weapon",
+      "armor": "Armor",
+      "equipment": "Equipment",
+      "devilFruit": "Power Fruit",
+      "feat": "Feat",
+      "disadvantage": "Disadvantage",
+      "skill": "Skill",
+      "power": "Ability"
     }
   }
 }

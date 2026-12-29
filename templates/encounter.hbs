@@ -1,0 +1,78 @@
+<section class="gl-encounter">
+  {{#if single}}<p>Build one faction NPC using the ordinary Ocean Sovereigns D20 character rules. Faction changes the preset and equipment, not its power budget.</p>
+  {{else}}<p>Choose your crew and target difficulty. This GM estimate uses OP D20 combat rules, but <strong>is not an official challenge rating or XP budget</strong>.</p>{{/if}}
+  {{#each errors}}<p role="alert" class="gl-encounter-error">{{this}}</p>{{/each}}
+  <div class="gl-encounter-scroll">
+   <div class="gl-encounter-inputs">
+    <div class="gl-encounter-controls">
+     <label>{{#if single}}NPC Name{{else}}Encounter Name{{/if}}<input name="name" value="{{data.name}}" maxlength="120" placeholder="Optional"></label>
+     <label>Faction<select name="faction">{{#each factions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+     {{#if single}}
+      <label>Role<select name="role">{{#each roles}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Level<input name="level" type="number" min="1" max="99" value="{{data.level}}"></label>
+     {{else}}
+      <label>Difficulty<select name="difficulty">{{#each difficulties}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Simulation Targeting<select name="targeting">{{#each targetModes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Maximum Enemies<input name="maxEnemies" type="number" min="1" max="8" value="{{data.maxEnemies}}"></label>
+      <label class="gl-encounter-rest"><input name="rested" value="1" type="checkbox" {{#if data.rested}}checked{{/if}}>Estimate with full HP instead of current HP</label>
+     {{/if}}
+    </div>
+    {{#unless single}}
+     <fieldset><legend>Player Characters</legend>
+      <button type="button" data-action="assigned">Select Assigned Player Characters</button>
+      {{#if pcs.length}}<div class="gl-encounter-pcs">{{#each pcs}}
+       <label><input name="pc" type="checkbox" value="{{id}}" {{#if checked}}checked{{/if}}> <strong>{{name}}</strong><span>Lv {{level}} · HP {{hp}}/{{maxHp}} · DR {{dr}} · ATK {{attack}} / DEF {{defense}}</span></label>
+      {{/each}}</div>{{else}}<p>No world PCs are available. Add a manual profile below.</p>{{/if}}
+     </fieldset>
+     <fieldset><legend>Manual Player Profiles</legend>
+      <p>Optional: add a guest or an approximation for someone whose character sheet is not in this world.</p>
+      {{#each manual}}
+      <details open><summary>Manual PC {{ordinal}}</summary>
+       <div class="gl-encounter-controls">
+        {{#each fields}}<label>{{label}}<input name="{{name}}" type="{{type}}" value="{{value}}" {{#if numeric}}min="{{min}}" max="{{max}}" step="{{#if step}}{{step}}{{else}}1{{/if}}"{{/if}}></label>{{/each}}
+        <label>Damage Type<select name="manual_{{i}}_damageType">{{#each damages}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+        <button type="button" data-action="removeManual" data-index="{{i}}">Remove Manual PC</button>
+       </div>
+      </details>
+      {{/each}}
+      <button type="button" data-action="addManual">Add Manual PC</button>
+     </fieldset>
+    {{/unless}}
+   </div>
+   {{#if result}}
+    <section class="gl-encounter-review" aria-label="Encounter Preview">
+     <h3>{{#if single}}NPC Preview{{else}}Proposed Enemy Roster{{/if}}</h3>
+     {{#unless single}}
+      <p><strong>Requested:</strong> {{result.requested}} · <strong>Estimated:</strong> {{result.estimated}}</p>
+      <dl class="gl-encounter-metrics">{{#each result.metrics}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>
+     {{/unless}}
+     {{#if result.simulation}}
+      <section class="gl-encounter-simulation" aria-label="Simulation Results">
+       <h4>Simulation · {{result.simulation.trials}} Fights</h4>
+       <dl class="gl-encounter-metrics">
+         <div><dt>Crew Wins</dt><dd data-sim-win>{{result.simulation.wins}}</dd></div>
+         <div><dt>At Least One PC Down</dt><dd>{{result.simulation.knockouts}}</dd></div>
+         <div><dt>Entire Crew Down</dt><dd>{{result.simulation.wipe}}</dd></div>
+         <div><dt>Median Rounds</dt><dd>{{result.simulation.median}}</dd></div>
+         <div><dt>Unresolved at Round Cap</dt><dd>{{result.simulation.unresolved}}</dd></div>
+       </dl>
+       <details><summary>Simulation Assumptions</summary><ul>{{#each result.simulation.warnings}}<li>{{this}}</li>{{/each}}</ul></details>
+      </section>
+     {{/if}}
+     {{#if result.warnings.length}}<ul role="status">{{#each result.warnings}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+     {{#each result.enemies}}<div class="gl-encounter-enemy">
+       {{#if img}}<img src="{{img}}" alt="">{{/if}}<strong>{{name}}</strong>
+       <span>{{role}} · Level {{level}} · HP {{hp}} · DR {{dr}}{{#unless @root.single}} · ATK {{attack}} · DEF {{defense}}{{/unless}}</span>
+     </div>{{/each}}
+     {{#unless single}}<p class="gl-encounter-note">Treat this as a starting point. Terrain, surprise, criticals, special powers, cover, reloads and disengagement can change the result. See <strong>Encounter Sizing for the Stormglass Passage</strong> in Setting Journals.</p>{{/unless}}
+    </section>
+   {{/if}}
+  </div>
+  <footer class="gl-encounter-footer">
+    <button type="button" data-action="generate">{{#if single}}Preview NPC{{else}}Estimate &amp; Simulate{{/if}}</button>
+    {{#if result}}
+     <button type="button" data-action="reroll">{{#if single}}New NPC Variant{{else}}Reroll Lineup{{/if}}</button>
+     <button type="button" data-action="create">{{#if single}}Create NPC{{else}}Create Enemy NPCs{{/if}}</button>
+    {{/if}}
+  </footer>
+</section>

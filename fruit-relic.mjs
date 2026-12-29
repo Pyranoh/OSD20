@@ -1,0 +1,39 @@
+export const relicArtPath = 'systems/ocean-sovereigns-d20/assets/fruit-art/tide-tap-baton.svg';
+export const relicArtwork = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Copper tide-tap baton over the outline of a fiddler crab">
+<defs><linearGradient id="r" x2="1" y2="1"><stop stop-color="#1c4955"/><stop offset="1" stop-color="#111d39"/></linearGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#ffe7a4"/><stop offset=".5" stop-color="#c27c60"/><stop offset="1" stop-color="#7c435b"/></linearGradient></defs>
+<rect x="4" y="4" width="152" height="152" rx="25" fill="url(#r)" stroke="#81e4d4" stroke-width="2"/><circle cx="80" cy="80" r="58" fill="none" stroke="#549997" stroke-dasharray="3 7"/>
+<g fill="none" stroke="#82d9c9" stroke-linecap="round" stroke-width="3" opacity=".8"><path d="M44 94Q54 69 83 68Q97 72 102 88Q88 107 64 105Z"/><path d="M47 89L31 86L24 75M49 97L35 101L28 114M58 103L48 115L47 124M94 95L110 103L121 102M100 84Q117 81 121 63Q127 52 136 58L131 68L145 68Q138 87 121 87L106 89"/></g>
+<g transform="rotate(40 79 80)"><rect x="71" y="33" width="16" height="89" rx="7" fill="url(#b)" stroke="#2c344d" stroke-width="2"/><rect x="67" y="29" width="24" height="22" rx="8" fill="url(#b)" stroke="#ffebba" stroke-width="2"/><path d="M72 54H86M72 61H86M72 99H86M72 108H86" stroke="#934f60" stroke-width="2"/><circle cx="79" cy="39" r="4" fill="#93e6d0"/></g>
+<path d="M23 51H38M29 45V57M116 112H132M124 104V120" stroke="#f9dc9d" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+const relic = {
+ version:1,family:'Zoan',model:'Fiddler Crab',origin:'Original optional item-bound design',
+ look:'A copper surveyor’s baton with tide marks along the grip. In Gauge Form it unfolds into a pale sand crab with one oversized copper claw and a habit of tapping out the last rhythm it heard.',
+ pool:'2 shared uses per day. Changing form does not spend a use. Track stance and uses per Item by hand.',
+ itemStances:[
+   {name:'Baton Form',level:1,text:'The ordinary held light melee weapon. The crab has no separate turn or actions.'},
+   {name:'Gauge Form',level:1,text:'The bonded bearer uses a swift action, once per round, to switch between forms. The crab braces on the bearer or an adjacent firm surface and cannot be used to attack while unfolded. No separate turn, movement, rolls, attack, or scouting is granted. The bearer must be able to touch it to fold it again.'}
+ ],
+ progression:[
+   {name:'Sounding Tap',level:1,text:'In Gauge Form, spend one use and a standard action to touch a solid surface within reach. Gain +1 on your next Search check to locate a seam in that surface before the end of your next turn. No detection through an intact barrier; carpet, padding, or heavy background vibration blocks the bonus.'},
+   {name:'Telltale Knock',level:5,text:'In Gauge Form, spend one use and a standard action to attune to a solid surface within reach. Gain +1 on your next Listen check before the end of your next turn to notice movement along that surface within 10 feet. Does not reveal a creature’s location; it fails if the surface does not carry the vibration.'},
+   {name:'Breakwater Grip',level:9,text:'In Gauge Form, spend one use and a standard action to brace the oversized claw on firm ground. Gain +1 on one opposed Strength check to resist being moved before your next turn. Moving the item or lifting it ends the benefit. The effect cannot anchor to soft or shifting ground.'}
+ ],
+ limits:'Only a bonded bearer may invoke a technique; choose one bearer between scenes with GM approval. The bearer’s character level unlocks listed item options, not bonus feats, and does not replenish uses. While folded or suppressed, the item has only its listed ordinary weapon stats. Apply ordinary Devil Fruit suppression to the item by table agreement when it is submerged in deep water or in contact with Seastone. No technique stacks with another activation of itself. Holding it does not make the bearer a Devil Fruit User.'
+};
+const card = [relic.look,'Optional original item-bound Zoan (GM approval).',...relic.itemStances.map(x=>x.name+': '+x.text),...relic.progression.map(x=>'Level '+x.level+' · '+x.name+': '+x.text),relic.pool,relic.limits].join('\n\n');
+export const fruitRelicRows = [['tide-tap-baton',{
+ name:'Tide-Tap Baton',type:'weapon',img:relicArtPath,
+ system:{name:'Tide-Tap Baton',rulePage:110,category:'Light One-Hand Melee Weapons',type:'Light One-Hand Melee Weapon',description:card,dmg:'1d4',critDmg:'x2',critRng:'20',damageType:'physical',melee:5,range:0,reqStr:0,attackAttribute:'str',attackBonus:0,quantity:1,equipped:false},
+ flags:{"ocean-sovereigns-d20":{fruitRelic:relic}}
+}]];
+const pages = [
+ ['Consumed Devil Fruits: rulebook reference',`<p><strong>Rulebook:</strong> OP D20 2.0.1, PDF pp. 18, 110–114. At level 1, use of a fruit requires GM permission and purchasing Devil Fruit User. Later consumption grants that feat freely. The power comes from eating the fruit, not owning its Item, and the rulebook does not allow choosing a convenient replacement roll. Reroll a power already obtained by another character.</p><p>After obtaining Devil Fruit User later in play, the book grants one free fruit feat (two for Humans), then one free fruit feat every two character levels after consumption. The book also permits spending normal feat points on eligible fruit feats. Its usual cap is half current character level, with Humans allowed one extra. The book explains the lasting weakness to deep water and Seastone.</p><p>Zoan lists have seven ordered stances: the first is free, the later ones are purchased and the seventh is initially uncontrolled. Domesticated gives control of that final stance. The Logia example grants Logia Body freely outside the fruit-feat limit and has particular exceptions to physical protection. The original options require the GM to apply those form or protection rules rather than applying them just by dropping an item on a sheet.</p>`],
+ ['An item is not a consumer’s feat list',`<p><strong>Rulebook lore:</strong> p. 110 allows that an inanimate object can gain intelligence by eating a Zoan fruit and credits Vegapunk with knowing the process. It does not give a universal creation procedure or Item progression table.</p><p><strong>Fan template, not rules-as-written:</strong> The GM-supplied fan weapon demonstrates an item changing stances and gaining options at thresholds of its bearer’s level. Its individual effects and thresholds are examples, not additions to the official consumed-fruit rules. In an item-bound template, label who owns the stance, which level is used, how changes cost actions, and whether an ability consumes a shared use. Separate those decisions from anything printed for a character who eats a fruit.</p>`],
+ ['Run the Tide-Tap Baton',`<p><strong>Original optional example:</strong> The Tide-Tap Baton is a living fiddler-crab survey tool. Its attacks in Baton Form use the normal weapon sheet; its Gauge Form only assists bounded checks. It is not a second combatant and does not grant the wielder the Devil Fruit User feat.</p><p>Get GM approval, drag the weapon from the Item compendium to the intended bearer, and read its description. Write the active form and uses remaining (start with 2 for the day) in your session notes. The item changes form once per round as a swift action and checks the bearer’s current level for unlocks. Its techniques and restrictions are resolved manually; item state does not advance merely by importing it.</p>`]
+];
+export const fruitRelicJournals = [['fruit-rules-and-living-items',{
+ name:'Devil Fruits: Consumed Powers and Living Items',img:relicArtPath,
+ flags:{"ocean-sovereigns-d20":{settingJournal:'fruit-rules-and-living-items'}},
+ pages:pages.map(([name,content],i)=>({_id:'GLFruitRelic'+String(i+1).padStart(4,'0'),name,type:'text',title:{show:true,level:1},sort:1000*(i+1),text:{format:1,content}}))
+}]];
