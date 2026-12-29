@@ -1,0 +1,79 @@
+name: Publish Ocean Sovereigns D20 1.6.5 assets
+on:
+  push:
+    branches:
+      - release/1.6.5-install-assets
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'Pyranoh/OSD20'
+    concurrency: ocean-sovereigns-release-165
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      SOURCE_COMMIT: e4645b27fa2d2927d1ef7bdb16a2f11c6a388532
+
+      RELEASE_TAG: "v1.6.5"
+
+      PUBLIC_MANIFEST: https://github.com/Pyranoh/OSD20/releases/latest/download/system.json
+      PUBLIC_DOWNLOAD: https://github.com/Pyranoh/OSD20/releases/download/v1.6.5/ocean-sovereigns-d20.zip
+    steps:
+      - name: Build and verify the Foundry package
+        run: |
+          set -euo pipefail
+          git init -q source
+          git -C source fetch -q --depth=1 https://github.com/Pyranoh/OSD20.git "$SOURCE_COMMIT"
+          git -C source -c advice.detachedHead=false checkout -q FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_COMMIT"
+          python3 - <<'PY'
+          import json, os, pathlib, zipfile
+          root = pathlib.Path('source')
+          manifest = json.loads((root / 'system.json').read_text(encoding='utf-8'))
+          assert (manifest['id'], manifest['version']) == ('ocean-sovereigns-d20', '1.6.5')
+          assert len(manifest['packs']) == 19
+          manifest['manifest'] = os.environ['PUBLIC_MANIFEST']
+          manifest['download'] = os.environ['PUBLIC_DOWNLOAD']
+          data = json.dumps(manifest, indent=2, ensure_ascii=False).encode() + b'\n'
+          pathlib.Path('system.json').write_bytes(data)
+          with zipfile.ZipFile('ocean-sovereigns-d20.zip', 'w', compression=zipfile.ZIP_DEFLATED) as out:
+              out.writestr('system.json', data)
+              for f in sorted(root.rglob('*')):
+                  if not f.is_file() or f.is_symlink():
+                      continue
+                  p = f.relative_to(root)
+                  if p.parts[0] in ('assets', 'packs', 'templates', 'lang') or (len(p.parts) == 1 and (p.suffix in ('.mjs', '.css', '.hbs', '.svg') or p.name in ('LICENSE', 'README.md')) and not p.name.endswith('.test.mjs')):
+                      assert p.suffix.lower() not in ('.pdf', '.pem', '.key')
+                      out.write(f, p.as_posix())
+          with zipfile.ZipFile('ocean-sovereigns-d20.zip') as out:
+              assert out.testzip() is None
+              assert out.read('system.json') == data
+              entries = set(out.namelist())
+              assert set(manifest.get('esmodules', []) + manifest.get('styles', [])).issubset(entries)
+              for pack in manifest['packs']:
+                  current = out.read(pack['path'] + '/CURRENT').decode().strip()
+                  assert pack['path'] + '/' + current in entries
+              assert 'assets/system-art/strawhat-skull.svg' in entries
+          PY
+          sha256sum system.json ocean-sovereigns-d20.zip
+      - name: Publish the verified patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'NOTES'
+          Replaces legacy branding in Encounter Builder, simulation warnings, system credits and four compendiums. No rule changes or document ID changes.
+          
+          ## Install in Foundry VTT v14
+          
+          1. Open Foundry VTT's **Setup** screen and go to **Game Systems**.
+          2. Select **Install System** and paste this link into **Manifest URL**:
+          
+             ```text
+             https://github.com/Pyranoh/OSD20/releases/latest/download/system.json
+             ```
+          
+          3. Click **Install**. When you create a new world, select **Ocean Sovereigns D20** as its game system.
+          NOTES
+          gh release create "$RELEASE_TAG" system.json ocean-sovereigns-d20.zip --repo "$GITHUB_REPOSITORY" --target "$SOURCE_COMMIT" --title "Ocean Sovereigns D20 v1.6.5" --notes-file release-notes.md --latest
