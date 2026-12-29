@@ -255,7 +255,7 @@ export function recommendSimulatedEncounter({
  const picked=shortlist[0].candidate;
  const simulation=simulateEncounter({party,enemies:picked.enemies,trials:n,seed:String(seed)+":validate",maxRounds,targeting,criticalHits,trace});
  const estimatedDifficulty=labelSimulation(simulation);
- const warnings=[...simulation.warnings,"Difficulty labels are campaign tuning targets, not official OP D20 ratings or predictions for a single fight."];
+ const warnings=[...simulation.warnings,"Difficulty labels are campaign tuning targets, not official challenge ratings or predictions for a single fight."];
  if(estimatedDifficulty==="inconclusive")warnings.push("Too many trials reached the round cap to classify the encounter. Try different weapons, fewer opponents or a longer round cap.");
  else if(estimatedDifficulty!==base.selectedDifficulty)warnings.push("The nearest tested roster plays like "+estimatedDifficulty+", not "+base.selectedDifficulty+". Consider changing the enemy cap, roster or tactical assumptions.");
  if(simulation.anyPcKnockoutRate>=0.50&&simulation.partyWinRate>=0.80)warnings.push("The party often wins, but at least one member still goes down in many trials.");

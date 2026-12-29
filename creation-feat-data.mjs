@@ -1,4 +1,4 @@
-// OP D20 2.0.1: Feat metadata (name, source, PDF page, category, prerequisites).
+// Source rulebook 2.0.1: Feat metadata (name, source, PDF page, category, prerequisites).
 export const FEAT_ROWS = [
   ["Abuse", "Brawler", 36, "DEBUFF", "Brawler"],
   ["Aggressive", "Brawler", 36, "STANCE", "Brawler, 16 STR, Unarmed Strike 6 Ranks"],

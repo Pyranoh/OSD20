@@ -1,5 +1,5 @@
 import {sourceLine} from "./rule-references.mjs";
-// Original campaign text and concise setting summaries based on the user's private OP D20 2.0.1 PDF.
+// Original campaign text and concise setting summaries based on the user's private source rulebook.
 // Foundry v14: JournalEntry.pages embeds JournalEntryPage sources, with text.format = 1 (HTML).
 const escap = v => String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const p = (...paragraphs) => paragraphs.map(s=>`<p>${escap(s)}</p>`).join("");

@@ -1,4 +1,4 @@
-// OP D20 2.0.1 — original English terminology taken directly from the rulebook.
+// Source rulebook 2.0.1 — English terminology used internally by the rules catalog.
 export const ATTRIBUTES = {
   str: { label: "Strength", abbr: "STR" },
   con: { label: "Constitution", abbr: "CON" },

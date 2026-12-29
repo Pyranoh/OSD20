@@ -39,7 +39,7 @@ const animals={
   92:["fossil snail","brace","Knowledge"],93:["bog kite","glide","Balance"],94:["copper lyrebird","dash","Perform"],
   95:["spindle gecko","grip","Climb"],97:["ribbon cricket","dash","Sleight of Hand"],98:["prism silkworm","grip","Perform"]
 };
-const skillDC="Campaign save DC: 10 + half the user’s level (round down) + Constitution modifier. Use the saving throw named in the feat; this is a starter-list convention, not a universal OP D20 formula.";
+const skillDC="Campaign save DC: 10 + half the user’s level (round down) + Constitution modifier. Use the saving throw named in the feat; this is a starter-list convention, not a universal Ocean Sovereigns D20 formula.";
 const isHostile=f=>/\b(failed|fails|must make)\b/i.test(f.effect)&&/save/i.test(f.effect);
 const timing=f=>{
  if(isHostile(f))return "No daily pool. A target that succeeds on its saving throw cannot be targeted again with this technique this encounter.";

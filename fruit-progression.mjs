@@ -1,6 +1,6 @@
 import {cropProfile} from "./vegetable-art.mjs";
 import {canonicalFruitFamily} from "./fruit-families.mjs";
-// OP D20 2.0.1, PDF pp. 25, 103, 110–114. No Foundry globals.
+// Source rulebook, PDF pp. 25, 103, 110–114. No Foundry globals.
 const whole=(name,n,{min=0,max=Number.MAX_SAFE_INTEGER}={})=>{
  if(!Number.isSafeInteger(n)||n<min||n>max) throw new RangeError(`${name} must be a whole number between ${min} and ${max}.`);
  return n;

@@ -4,7 +4,7 @@ const ul=(...lines)=>`<ul>${lines.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const source=(pages,body)=>body+p(`<strong>Rulebook:</strong> Ocean Sovereigns D20, PDF pp. ${pages}.`);
 const homebrew=body=>p("<strong>Original GM advice:</strong> Not a published challenge rating, XP budget, or new combat rule.")+body;
 const sheets=[
- ["encounter-sizing","Encounter Sizing for the Grand Line",[
+ ["encounter-sizing","Encounter Sizing for Ocean Sovereigns D20",[
   ["What the book provides",source("17–18, 115–120, 190–192",p(
    "The creation chapter asks the DM to scale the game to the particular crew. The level table lists XP thresholds and progression benefits; it does not convert an enemy’s level into challenge rating or set an encounter XP budget.",
    "Secondary Crewmates are feat-granted companions with specific profiles, not generic enemy templates. The example scenario uses four player characters and one exceptional opponent; equipment, information, negotiation and special defenses matter as much as head count."))],

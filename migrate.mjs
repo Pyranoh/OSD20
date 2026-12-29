@@ -1,6 +1,6 @@
 /**
  * The installed revision used the flat {hp,hpMax} legacy model, not systems.mjs.
- * Strawhat D20 keeps that model and only adds optional fields with defaults. Foundry
+ * Ocean Sovereigns D20 keeps that model and only adds optional fields with defaults. Foundry
  * supplies those defaults at load time; document IDs, flags and existing source
  * values remain unchanged. No update, broadcast, collection rewrite or ready hook.
  * Older, uninstalled variants are reported rather than silently converted.

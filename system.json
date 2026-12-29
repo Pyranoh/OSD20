@@ -8,10 +8,10 @@
       "url": "https://github.com/Venyom/old-ocean-sovereigns-d20"
     },
     {
-      "name": "OP D20 — Foundry V14 rewrite"
+      "name": "Ocean Sovereigns D20 · Foundry VTT v14 rewrite"
     }
   ],
-  "version": "1.6.4",
+  "version": "1.6.5",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -179,7 +179,7 @@
       "name": "devil-fruits",
       "label": "Power Vegetables",
       "type": "Item",
-      "path": "packs/power-vegetables-164/devil-fruits",
+      "path": "packs/branding-165/devil-fruits",
       "system": "ocean-sovereigns-d20",
       "banner": "systems/ocean-sovereigns-d20/assets/fruit-art/vegetable-market.svg",
       "ownership": {
@@ -244,7 +244,7 @@
       "name": "setting-journals",
       "label": "Setting Journals",
       "type": "JournalEntry",
-      "path": "packs/power-vegetables-164/setting-journals",
+      "path": "packs/branding-165/setting-journals",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -270,7 +270,7 @@
       "name": "tide-bestiary",
       "label": "Tide Bestiary",
       "type": "Actor",
-      "path": "packs/power-vegetables-164/tide-bestiary",
+      "path": "packs/branding-165/tide-bestiary",
       "system": "ocean-sovereigns-d20",
       "banner": "systems/ocean-sovereigns-d20/assets/bestiary/tide-bestiary-banner.svg",
       "ownership": {
@@ -283,7 +283,7 @@
       "name": "sea-legends",
       "label": "Sea Legends",
       "type": "Actor",
-      "path": "packs/power-vegetables-164/sea-legends",
+      "path": "packs/branding-165/sea-legends",
       "system": "ocean-sovereigns-d20",
       "banner": "systems/ocean-sovereigns-d20/assets/bestiary/sea-legends-banner.svg",
       "ownership": {

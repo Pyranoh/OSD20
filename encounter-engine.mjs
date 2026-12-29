@@ -1,7 +1,7 @@
 import {buildFactionNpc,npcRoles,factionProfiles} from "./faction-npcs.mjs";
 
 /**
- * This is a relative tuning aid, not an OP D20 challenge-rating system.
+ * This is a relative tuning aid, not an official challenge-rating system.
  * Only the opposed attack/damage layer is based directly on pp.152,170,174–176.
  * No assumed critical damage, feats in combat, positioning, turns spent moving,
  * ammo/reload, allies, resistance, damage-over-time or other conditions.
@@ -26,7 +26,7 @@ const own=(o,k)=>Object.hasOwn(o,k);
 const normalizeLabel=s=>String(s??"").trim().toLowerCase();
 const num=(v,d=0)=>Number.isFinite(Number(v)) ? Number(v) : d;
 
-/** OP D20's natural 1/20 attack/defense cases and attacker-favored ties.
+/** The system’s natural 1/20 attack/defense cases and attacker-favored ties.
  * Attacker's natural 1 fails, including simultaneous 1s; an attacking 20
  * hits, including simultaneous 20s (critical confirmation/damage not modeled).
  */
