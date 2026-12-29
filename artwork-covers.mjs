@@ -32,7 +32,7 @@ const motifs={
 };
 function theme(name){
  const n=name.toLowerCase();
- return /devil|fruit|zoan|logia/.test(n)?"fruit":/compass|navigat|island|grand line|seas|weather|region/.test(n)?"compass":/ship|vessel|vehicle|trade/.test(n)?"ships":/weapon/.test(n)?"weapon":/class|skill|histor|journal|rule|guide/.test(n)?"book":/faction|emperor|government|marine|cipher|warlord|revolution|armor|encounter/.test(n)?"crest":/table/.test(n)?"dice":/medical|implant/.test(n)?"medicine":"gear";
+ return /devil|fruit|vegetable|wildblood|elementwake/.test(n)?"fruit":/compass|navigat|island|grand line|seas|weather|region/.test(n)?"compass":/ship|vessel|vehicle|trade/.test(n)?"ships":/weapon/.test(n)?"weapon":/class|skill|histor|journal|rule|guide/.test(n)?"book":/faction|emperor|government|marine|cipher|warlord|revolution|armor|encounter/.test(n)?"crest":/table/.test(n)?"dice":/medical|implant/.test(n)?"medicine":"gear";
 }
 export function renderCover(label,key,{square=false}={}){
  const hash=parseInt(artKey(key).slice(0,8),16), h=([178,199,217,243,156,330,16,40][hash%8]);

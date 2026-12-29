@@ -1,0 +1,22 @@
+{
+  "packs": 8,
+  "records": 332,
+  "vegetables": 98,
+  "fruitResults": 98,
+  "art": {
+    "count": 98,
+    "species": 20,
+    "templates": 3,
+    "banner": true
+  },
+  "touched": [
+    "devil-fruits",
+    "feats",
+    "fruit-relics",
+    "rolltables",
+    "setting-journals",
+    "faction-npcs",
+    "tide-bestiary",
+    "sea-legends"
+  ]
+}

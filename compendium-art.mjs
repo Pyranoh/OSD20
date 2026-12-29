@@ -56,7 +56,7 @@ const hulls=[
  [/clipper|brigantine|schooner/,"clipper"],[/sloop|lugger|corsair|caravel/,"sails"]
 ];
 const guns=[[/beam/,"beam"],[/turret/,"turret"],[/flame/,"fire-cannon"],[/water|stink/,"wave-cannon"],[/chain|bar/,"chain-cannon"],[/sniper|repeater/,"long-cannon"]];
-const tables=[[/ship/,"table-ship"],[/weapon/,"table-weapon"],[/armor/,"table-armor"],[/equipment/,"table-treasure"],[/fruit/,"table-fruit"]];
+const tables=[[/ship/,"table-ship"],[/weapon/,"table-weapon"],[/armor/,"table-armor"],[/equipment/,"table-treasure"],[/fruit|vegetable/,"table-fruit"]];
 const colors=[
  ["#103044","#0a192d","#83f3db","#288eaa","#d0fff2","#ffd380"],
  ["#352041","#141528","#ffaf91","#9b436e","#ffe3ca","#ffdb74"],

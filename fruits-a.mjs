@@ -1,5 +1,5 @@
 // Original GRAND LINE designs. Look describes the fruit, not its bearer.
-const P="Paramecia", Z="Zoan", L="Logia";
+const P="Wonderweave", Z="Wildblood", L="Elementwake";
 const rows=[
 [1,"Crestfelt Fruit",P,"A squared emerald pear has a felt-like rind with four copper crests.","Windband","As a standard action, circle a willing creature within 5 feet with a felt ribbon. It gains +1 to its next Balance check within 1 round.","The ribbon loses its grip if the creature becomes submerged.","pear","stripe","#23765D","#C88751"],
 [2,"Ballast Bean Fruit",P,"A charcoal seedpod has pale indentations like thumbprints.","Ballast Knot","As a standard action, brace yourself against a solid surface. Gain +1 to your next check to resist forced movement before your next turn ends.","The brace ends if you voluntarily leave your space.","pod","ring","#34373E","#ECD0A0"],

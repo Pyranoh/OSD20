@@ -126,7 +126,7 @@ export const WEAPON_CATEGORIES = [
   "Ranged Weapons", "Martial Weapons", "Natural Weapons"
 ];
 export const ARMOR_TYPES = ["Light Armor", "Medium Armor", "Heavy Armor", "Shield"];
-export const FRUIT_TYPES = ["Paramecia", "Zoan", "Logia"];
+export const FRUIT_TYPES = ["Wonderweave", "Wildblood", "Elementwake"];
 export const ALIGNMENTS_LIST = ALIGNMENTS;
 export default {
   ATTRIBUTES, ATTRIBUTE_KEYS, PRIMARY_SKILLS, PRIMARY_SKILL_KEYS, SECONDARY_SKILL_CATALOG,

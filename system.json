@@ -11,7 +11,7 @@
       "name": "OP D20 — Foundry V14 rewrite"
     }
   ],
-  "version": "1.6.3",
+  "version": "1.6.4",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -114,7 +114,7 @@
       "name": "feats",
       "label": "Feats",
       "type": "Item",
-      "path": "packs/references-163/feats",
+      "path": "packs/power-vegetables-164/feats",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -177,11 +177,11 @@
     },
     {
       "name": "devil-fruits",
-      "label": "Power Fruits",
+      "label": "Power Vegetables",
       "type": "Item",
-      "path": "packs/references-163/devil-fruits",
+      "path": "packs/power-vegetables-164/devil-fruits",
       "system": "ocean-sovereigns-d20",
-      "banner": "systems/ocean-sovereigns-d20/assets/fruit-art/fruit-bazaar.webp",
+      "banner": "systems/ocean-sovereigns-d20/assets/fruit-art/vegetable-market.svg",
       "ownership": {
         "PLAYER": "OBSERVER",
         "TRUSTED": "OBSERVER",
@@ -190,9 +190,9 @@
     },
     {
       "name": "fruit-relics",
-      "label": "Fruit-Bound Relics",
+      "label": "Crop-Bound Relics",
       "type": "Item",
-      "path": "packs/references-163/fruit-relics",
+      "path": "packs/power-vegetables-164/fruit-relics",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -231,7 +231,7 @@
       "name": "rolltables",
       "label": "Random Tables",
       "type": "RollTable",
-      "path": "packs/references-163/rolltables",
+      "path": "packs/power-vegetables-164/rolltables",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -244,7 +244,7 @@
       "name": "setting-journals",
       "label": "Setting Journals",
       "type": "JournalEntry",
-      "path": "packs/references-163/setting-journals",
+      "path": "packs/power-vegetables-164/setting-journals",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -257,7 +257,7 @@
       "name": "faction-npcs",
       "label": "Faction NPCs",
       "type": "Actor",
-      "path": "packs/references-163/faction-npcs",
+      "path": "packs/power-vegetables-164/faction-npcs",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -270,7 +270,7 @@
       "name": "tide-bestiary",
       "label": "Tide Bestiary",
       "type": "Actor",
-      "path": "packs/references-163/tide-bestiary",
+      "path": "packs/power-vegetables-164/tide-bestiary",
       "system": "ocean-sovereigns-d20",
       "banner": "systems/ocean-sovereigns-d20/assets/bestiary/tide-bestiary-banner.svg",
       "ownership": {
@@ -283,7 +283,7 @@
       "name": "sea-legends",
       "label": "Sea Legends",
       "type": "Actor",
-      "path": "packs/references-163/sea-legends",
+      "path": "packs/power-vegetables-164/sea-legends",
       "system": "ocean-sovereigns-d20",
       "banner": "systems/ocean-sovereigns-d20/assets/bestiary/sea-legends-banner.svg",
       "ownership": {

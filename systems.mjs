@@ -80,8 +80,8 @@ function commonPCSchema() {
     // Beli (money) & equipment capacity (p.18: starting money 100,000 Beli)
     currency: num(100000, { min: 0 }),
     capacity: num(0, { min: 0 }),
-    // Devil Fruit (p.110) & Haki (p.109) quick fields on the character
-    devilFruit: new SchemaField({ name: str(""), type: str("", { choices: ["", "Paramecia", "Zoan", "Logia"] }), description: html("") }),
+    // Power Vegetable (p.110) & Haki (p.109) quick fields on the character
+    devilFruit: new SchemaField({ name: str(""), type: str("", { choices: ["", "Wonderweave", "Wildblood", "Elementwake"] }), description: html("") }),
     notes: html("")
   };
 }
@@ -226,7 +226,7 @@ export class FruitModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       description: html(""),
-      fruitType: str("Paramecia", { choices: ["Paramecia", "Zoan", "Logia"] }),
+      fruitType: str("Wonderweave", { choices: ["Wonderweave", "Wildblood", "Elementwake"] }),
       devilFruitUser: bool(true),
       awakening: bool(false),
       weakness: str(""),
@@ -270,7 +270,7 @@ export class PowerModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       description: html(""),
-      powerType: str("", { choices: ["", "Devil Fruit", "Haki", "Rokushiki", "Race", "Class", "Career", "Special"] }),
+      powerType: str("", { choices: ["", "Power Vegetable", "Haki", "Rokushiki", "Race", "Class", "Career", "Special"] }),
       source: str(""),
       dc: num(0),
       damage: str(""),

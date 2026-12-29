@@ -14,7 +14,7 @@ test("Faction pack has stable embedded weapons and preserves every template key"
   assert.equal(new Set(d.items.map(x=>x._id)).size,d.items.length);
  }
  assert.equal(packManifest().find(p=>p.name==="weapons").path,"packs/references-163/weapons");
- assert.equal(packManifest().find(p=>p.name==="faction-npcs").path,"packs/references-163/faction-npcs");
+ assert.equal(packManifest().find(p=>p.name==="faction-npcs").path,"packs/power-vegetables-164/faction-npcs");
 });
 test("Simulation UI distinguishes a requested tier, observed tier, and unresolved results",()=>{
  const v=layoutEncounter({selectedDifficulty:"hard",estimatedDifficulty:"inconclusive",enemies:[],metrics:{},

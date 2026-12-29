@@ -10,7 +10,7 @@
     {{/each}}
   {{else}}<p class="ocean-sovereigns-d20-hint">No feats yet.</p>{{/if}}
 
-  <h3 class="ocean-sovereigns-d20-h3">Power Fruits &amp; Powers</h3>
+  <h3 class="ocean-sovereigns-d20-h3">Power Vegetables &amp; Powers</h3>
   {{#each fruits}}
   <div class="ocean-sovereigns-d20-row">
     <button type="button" class="ocean-sovereigns-d20-row-main" data-op="open" data-key="{{id}}"><img src="{{img}}" alt=""> {{name}} <small>{{system.fruitType}}{{#if system.awakening}} · Awakened{{/if}}</small></button>
@@ -23,7 +23,7 @@
     {{#if ../editable}}<button type="button" data-op="delete" data-key="{{id}}">✕</button>{{/if}}
   </div>
   {{/each}}
-  {{#unless fruits}}{{#unless powers}}<p class="ocean-sovereigns-d20-hint">No Power Fruit or powers tracked yet.</p>{{/unless}}{{/unless}}
+  {{#unless fruits}}{{#unless powers}}<p class="ocean-sovereigns-d20-hint">No Power Vegetable or powers tracked yet.</p>{{/unless}}{{/unless}}
 
   <h3 class="ocean-sovereigns-d20-h3">Disadvantages <span>— at least 3 at creation (p.21)</span></h3>
   {{#if disadvantages}}

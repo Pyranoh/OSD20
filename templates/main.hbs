@@ -117,10 +117,10 @@
       <label>Eye Color<input type="text" name="system.eyeColor" value="{{system.eyeColor}}"></label>
       <label>Hair Color<input type="text" name="system.hairColor" value="{{system.hairColor}}"></label>
     </fieldset>
-    <fieldset class="ocean-sovereigns-d20-panel ocean-sovereigns-d20-fruit-panel"><legend>Power Fruit</legend>
+    <fieldset class="ocean-sovereigns-d20-panel ocean-sovereigns-d20-fruit-panel"><legend>Power Vegetable</legend>
       <label>Fruit Name<input type="text" name="system.devilFruit.name" value="{{system.devilFruit.name}}" placeholder="e.g. Gomu Gomu no Mi"></label>
       <label>Type<select name="system.devilFruit.type"><option value="">—</option>{{#each fruitTypes}}<option value="{{this}}" {{#if (eq this ../system.devilFruit.type)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-      <p class="ocean-sovereigns-d20-hint">Details &amp; powers: add a <em>Power Fruit</em> item in Gear &amp; Feats. Type: Alteration · Beastform · Elementform (p.110).</p>
+      <p class="ocean-sovereigns-d20-hint">Details &amp; powers: add a <em>Power Vegetable</em> item in Gear &amp; Feats. Type: Wonderweave · Wildblood · Elementwake (p.110).</p>
       <label class="ocean-sovereigns-d20-wide">Notes {{{editor system.devilFruit.description target="system.devilFruit.description" button=true editable=editable}}}</label>
     </fieldset>
   </div>

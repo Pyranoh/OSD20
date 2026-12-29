@@ -1,3 +1,4 @@
+import {FRUIT_FAMILIES,LEGACY_FAMILY_KEYS} from "./fruit-families.mjs";
 import {sourceLine} from "./rule-references.mjs";
 import {displayTerm,displayFields} from "./terminology.mjs";
 import {illustratePackRow,illustratePage,bannerFor} from "./artwork-covers.mjs";
@@ -41,9 +42,9 @@ const referenceRows=[
  ...Object.entries(CLASSES).map(([k,[name,skills,feats,,p]])=>["class."+k,power(name+" (Class)",p,`${note(p)} Starting feats: ${feats.join(", ")}. Secondary skills: ${skills.split(" ").map(k=>SKILL_LABELS[k]).join(", ")}.`)]),
  ...Object.entries(CAREERS).map(([k,[name,skills]])=>["career."+k,power(name+" (Career)",careerPages[k],`${note(careerPages[k])} Secondary skills: ${skills.split(" ").map(k=>SKILL_LABELS[k]).join(", ")}.`)])
 ];
-const fruitRows=["Paramecia","Zoan","Logia"].map((kind,i)=>[kind,{...item(kind+" Devil Fruit (Template)","devilFruit",113+i%2,{
+const fruitRows=FRUIT_FAMILIES.map((kind,i)=>[LEGACY_FAMILY_KEYS[i],{...item(kind+" Power Vegetable (Template)","devilFruit",113+i%2,{
  type:kind,description:"A blank rulebook template. The GM determines the power. Use the corresponding fruit and feat-list rules on pages 110–114.",feats:[]
-}),img:`systems/ocean-sovereigns-d20/assets/compendium-art/book-${i}.svg`}]);
+}),img:`systems/ocean-sovereigns-d20/assets/fruit-art/crop-template-${i}.svg`}]);
 const journalCovers=["book-0","compass-1","scroll-2","crest-0","crest-1","crest-2","compass-0","scroll-0","book-1","scroll-1","compass-2"];
 const journals=[...settingJournals,...encounterGuidelines,...fruitRelicJournals].map(([key,doc],i)=>{
  const art=`systems/ocean-sovereigns-d20/assets/compendium-art/${journalCovers[i%journalCovers.length]}.svg`;
@@ -60,20 +61,20 @@ const ordinaryPacks=[
  pack("skills","Skills",skillRows),
  pack("implants","Cyborg Implants",IMPLANTS.map(x=>[x.id,power(x.label,x.page,note(x.page))])),
  pack("creation-reference","Races, Classes and Careers",referenceRows),
- pack("devil-fruits","Devil Fruits",[...originalFruitRows,...fruitRows]),
- pack("fruit-relics","Fruit-Bound Relics",fruitRelicRows),
+ pack("devil-fruits","Power Vegetables",[...originalFruitRows,...fruitRows]),
+ pack("fruit-relics","Crop-Bound Relics",fruitRelicRows),
  pack("ship-weapons","Ship Weapons",rows(weaponSources,v=>v.flags["ocean-sovereigns-d20"].shipWeaponId)),
  pack("ships","Ships and Vehicles",Object.keys(shipChoices).map(shipType=>[shipType,buildShip({name:shipType,shipType})]),"Actor")
 ];
 const linkedItems=ordinaryPacks.filter(p=>p.type==="Item").flatMap(p=>packDocuments(p.name,p.rows,"1.3.0").map(document=>({packId:p.name,document})));
 const discover=fruitDiscoveryTable(linkedItems.filter(x=>x.packId==="devil-fruits").map(x=>x.document));
 export const catalogPacks=[...ordinaryPacks,
- pack("rolltables","Random Tables",rows([...buildRollTables(linkedItems),discover],v=>v.name),"RollTable"),
+ pack("rolltables","Random Tables",rows([...buildRollTables(linkedItems),discover],v=>v===discover?"Discover an Original Devil Fruit":(v.flags?.["ocean-sovereigns-d20"]?.rollTable==="fruit-type"?"Devil Fruit Types":v.flags?.["ocean-sovereigns-d20"]?.rollTable==="fruit-idea"?"Devil Fruit Power Ideas":v.name)),"RollTable"),
  pack("setting-journals","Setting Journals",journals,"JournalEntry"),
  pack("faction-npcs","Faction NPCs",factionNpcRows,"Actor")];
 function stableId(key){return createHash("sha256").update("strawhat-d20:"+key.replaceAll("ocean-sovereigns-d20-buch-","op"+"d20-buch-")).digest("base64url").replace(/[^a-zA-Z0-9]/g,"").slice(0,16);}
-const PACK_PATHS={"weapons":"packs/references-163/weapons","armor":"packs/references-163/armor","equipment":"packs/references-163/equipment","advanced-equipment":"packs/references-163/advanced-equipment","feats":"packs/references-163/feats","disadvantages":"packs/references-163/disadvantages","skills":"packs/references-163/skills","implants":"packs/references-163/implants","creation-reference":"packs/references-163/creation-reference","devil-fruits":"packs/references-163/devil-fruits","fruit-relics":"packs/references-163/fruit-relics","ship-weapons":"packs/references-163/ship-weapons","ships":"packs/references-163/ships","rolltables":"packs/references-163/rolltables","setting-journals":"packs/references-163/setting-journals","faction-npcs":"packs/references-163/faction-npcs"};
-export const packManifest=()=>catalogPacks.map(({name,label,type})=>({name,label:displayTerm(label),type,path:PACK_PATHS[name],system:"ocean-sovereigns-d20",banner:name==="devil-fruits"?"systems/ocean-sovereigns-d20/assets/fruit-art/fruit-bazaar.webp":bannerFor(name),ownership:{PLAYER:"OBSERVER",TRUSTED:"OBSERVER",ASSISTANT:"OWNER"}}));
+const PACK_PATHS={"weapons":"packs/references-163/weapons","armor":"packs/references-163/armor","equipment":"packs/references-163/equipment","advanced-equipment":"packs/references-163/advanced-equipment","feats":"packs/power-vegetables-164/feats","disadvantages":"packs/references-163/disadvantages","skills":"packs/references-163/skills","implants":"packs/references-163/implants","creation-reference":"packs/references-163/creation-reference","devil-fruits":"packs/power-vegetables-164/devil-fruits","fruit-relics":"packs/power-vegetables-164/fruit-relics","ship-weapons":"packs/references-163/ship-weapons","ships":"packs/references-163/ships","rolltables":"packs/power-vegetables-164/rolltables","setting-journals":"packs/power-vegetables-164/setting-journals","faction-npcs":"packs/power-vegetables-164/faction-npcs","tide-bestiary":"packs/power-vegetables-164/tide-bestiary","sea-legends":"packs/power-vegetables-164/sea-legends","bestiary-tables":"packs/references-163/bestiary-tables"};
+export const packManifest=()=>catalogPacks.map(({name,label,type})=>({name,label:displayTerm(label),type,path:PACK_PATHS[name],system:"ocean-sovereigns-d20",banner:name==="devil-fruits"?"systems/ocean-sovereigns-d20/assets/fruit-art/vegetable-market.svg":bannerFor(name),ownership:{PLAYER:"OBSERVER",TRUSTED:"OBSERVER",ASSISTANT:"OWNER"}}));
 export function packDocuments(name,rows,version){
  const stats={coreVersion:"14.371",systemId:"ocean-sovereigns-d20",systemVersion:version,createdTime:null,modifiedTime:null,lastModifiedBy:null,compendiumSource:null,duplicateSource:null,exportSource:null};
  return rows.map(([key,row])=>{

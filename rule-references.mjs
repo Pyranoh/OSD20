@@ -1,10 +1,11 @@
+import {fruitFamilyText} from "./fruit-families.mjs";
 import {displayTerm} from "./terminology.mjs";
 // English references use physical PDF pages (cover = page 1). The PDF is not linked or redistributed.
 export const REFERENCE_TITLE="Ocean Sovereigns D20";
 export const SOURCE_ID="ocean-sovereigns-d20";
 const CAMPAIGN="Original campaign content — no direct PDF entry.";
 const NO_PAGE="No verified PDF page is recorded for this entry.";
-const bands=[[3,5,"Table of Contents"],[6,8,"Change Log"],[9,9,"History and Plot"],[10,11,"The World"],[12,13,"World Factions"],[14,15,"Key Terms Explained"],[16,16,"Forming a Crew"],[17,17,"Leveling Up"],[18,18,"Character Creation"],[19,20,"The Nine Alignments"],[21,21,"Disadvantages"],[22,22,"Attributes"],[23,23,"Character Sizes"],[24,32,"Races"],[33,57,"Classes"],[58,76,"Careers"],[77,91,"Prestige Classes"],[92,101,"Prestige Careers"],[102,107,"General Feats"],[108,108,"Six Forms Feats"],[109,109,"Spirit Will Feats"],[110,111,"Power Fruits"],[112,112,"Power Fruit Powers"],[113,114,"Setting Up Fruit Feat Lists"],[115,120,"Secondary Crewmates"],[121,122,"General Items"],[123,123,"Career Kits"],[124,125,"Weapons"],[126,126,"Armor and Shields"],[127,127,"Advanced Equipment"],[128,129,"Poisons"],[130,131,"Medicines"],[132,132,"Ammo"],[133,133,"Burst Seeds"],[134,135,"Traps"],[136,136,"Tidepath Compasses / Navigation Tools"],[137,138,"Dials"],[139,139,"Weapon Dial Imbedding"],[140,140,"Armor Dial Imbedding"],[141,142,"Shellcasters"],[143,143,"Shipbuilding / Ship Types"],[144,144,"Parts of the Ship"],[145,145,"Engine and Advanced Parts"],[146,146,"Mini Ships and Advanced Parts"],[147,147,"Building Cannons"],[148,148,"Ship Leveling"],[149,150,"Cyborg Implants"],[151,151,"Hunger and Thirst"],[152,153,"Primary Skills"],[154,169,"Secondary Skills"],[170,170,"Defending"],[171,171,"Save Skills and Cover"],[172,172,"Resistances"],[173,174,"Combat"],[175,175,"Combat Rounds"],[176,176,"Standard Actions"],[177,177,"Movement Actions"],[178,178,"Full-Round, Free and Swift Actions"],[179,183,"Advanced Combat"],[184,184,"Injury and Death"],[185,185,"Healing"],[186,186,"Strength Tables"],[187,189,"Status Effects"],[190,192,"Example Scenario"],[193,193,"Credits"],[194,194,"GNU Free Documentation License"]];
+const bands=[[3,5,"Table of Contents"],[6,8,"Change Log"],[9,9,"History and Plot"],[10,11,"The World"],[12,13,"World Factions"],[14,15,"Key Terms Explained"],[16,16,"Forming a Crew"],[17,17,"Leveling Up"],[18,18,"Character Creation"],[19,20,"The Nine Alignments"],[21,21,"Disadvantages"],[22,22,"Attributes"],[23,23,"Character Sizes"],[24,32,"Races"],[33,57,"Classes"],[58,76,"Careers"],[77,91,"Prestige Classes"],[92,101,"Prestige Careers"],[102,107,"General Feats"],[108,108,"Six Forms Feats"],[109,109,"Spirit Will Feats"],[110,111,"Power Vegetables"],[112,112,"Power Vegetable Powers"],[113,114,"Setting Up Fruit Feat Lists"],[115,120,"Secondary Crewmates"],[121,122,"General Items"],[123,123,"Career Kits"],[124,125,"Weapons"],[126,126,"Armor and Shields"],[127,127,"Advanced Equipment"],[128,129,"Poisons"],[130,131,"Medicines"],[132,132,"Ammo"],[133,133,"Burst Seeds"],[134,135,"Traps"],[136,136,"Tidepath Compasses / Navigation Tools"],[137,138,"Dials"],[139,139,"Weapon Dial Imbedding"],[140,140,"Armor Dial Imbedding"],[141,142,"Shellcasters"],[143,143,"Shipbuilding / Ship Types"],[144,144,"Parts of the Ship"],[145,145,"Engine and Advanced Parts"],[146,146,"Mini Ships and Advanced Parts"],[147,147,"Building Cannons"],[148,148,"Ship Leveling"],[149,150,"Cyborg Implants"],[151,151,"Hunger and Thirst"],[152,153,"Primary Skills"],[154,169,"Secondary Skills"],[170,170,"Defending"],[171,171,"Save Skills and Cover"],[172,172,"Resistances"],[173,174,"Combat"],[175,175,"Combat Rounds"],[176,176,"Standard Actions"],[177,177,"Movement Actions"],[178,178,"Full-Round, Free and Swift Actions"],[179,183,"Advanced Combat"],[184,184,"Injury and Death"],[185,185,"Healing"],[186,186,"Strength Tables"],[187,189,"Status Effects"],[190,192,"Example Scenario"],[193,193,"Credits"],[194,194,"GNU Free Documentation License"]];
 const phrase=(x)=>String(x??"").trim();
 const normal=x=>phrase(x).toLowerCase().replace(/[^a-z0-9]/g,"");
 const suppress=(s)=>s===""||s==="1"||s===1||s==null;
@@ -43,8 +44,8 @@ const related=(pages,section)=>note("Related rules: "+sourceLine(pages,section),
 function inherited(s){return [note(s)];}
 export function itemSources(doc,pack=""){
  const s=doc.system??{}, f=flags(doc), page=s.rulePage, name=phrase(doc.name);
- if(f.fruitDesign)return [note(CAMPAIGN,true),related("110–114","Power Fruits / Acquisition, Families and Advancement")];
- if(f.fruitRelic)return [note(CAMPAIGN,true),related(110,"Power Fruits / Objects That Consume Fruits")];
+ if(f.fruitDesign)return [note(CAMPAIGN,true),related("110–114","Power Vegetables / Acquisition, Families and Advancement")];
+ if(f.fruitRelic)return [note(CAMPAIGN,true),related(110,"Power Vegetables / Objects That Consume Fruits")];
  if(f.originalEncounterItem||f.bookReferences?.[0]===CAMPAIGN||((doc.type==="weapon"||doc.type==="power")&&flags(doc.parent??{}).encounterProfile)||["tide-bestiary","sea-legends"].includes(pack))return [note(CAMPAIGN,true),related(doc.type==="weapon"?"152–153":"170–178", doc.type==="weapon"?"Primary Skills / Attack Rolls":"Combat")];
  if(doc.type==="skill"){
   const l=skillReference(f.skillKey,name);if(l)return inherited(l);return pdfLocation(page)&&Number(page)!==154?inherited(sourceLine(page,"Secondary Skills")):[note(NO_PAGE),related("154–169","Secondary Skills")];
@@ -52,13 +53,13 @@ export function itemSources(doc,pack=""){
  const loc=pdfLocation(page);
  if(loc){
   let section=pageSection(page);
-  if(f.creationFeat?.source)section="Feats / "+phrase(f.creationFeat.source).replace(/Devil Fruit/gi,"Power Fruit").replace(/\bHaki\b/gi,"Spirit Will").replace(/\bRokushiki\b/gi,"Six Forms");
+  if(f.creationFeat?.source)section="Feats / "+phrase(f.creationFeat.source).replace(/Power Vegetable/gi,"Power Vegetable").replace(/\bHaki\b/gi,"Spirit Will").replace(/\bRokushiki\b/gi,"Six Forms");
   else if(doc.type==="disadvantage")section="Disadvantages";
   else if(pack==="creation-reference"&&/\((?:Race|Class|Career)\)$/.test(name))section+=" / "+name.replace(/\s*\([^)]*\)$/,"");
-  else if(doc.type==="devilFruit")section="Power Fruits / "+phrase(s.type).replace(/Paramecia/,"Alteration").replace(/Zoan/,"Beastform").replace(/Logia/,"Elementform");
+  else if(doc.type==="devilFruit")section="Power Vegetables / "+fruitFamilyText(phrase(s.type));
   return inherited(sourceLine(page,section));
  }
- if(doc.type==="devilFruit")return [note(NO_PAGE),related("110–114","Power Fruits")];
+ if(doc.type==="devilFruit")return [note(NO_PAGE),related("110–114","Power Vegetables")];
  return [note(NO_PAGE)];
 }
 const careerPages={"bountyhunter":59,chef:61,doctor:63,marine:65,musician:67,navigator:69,pirate:71,scientist:73,shipwright:75};
@@ -78,7 +79,7 @@ export function actorSources(doc,{races={},classes={},shipChoices={}}={}){
 const oldMarker=/(?:Rules reference:\s*|Setting reference:\s*)?(?:OP\s*D20\s*2[.]0[.]1|OSD20)\s*,?\s*(?:PDF\s*)?(?:pp[.]?|p[.]?|pages?)\s*(\d{1,3}(?:\s*[-–—]\s*\d{1,3})?(?:\s*,\s*\d{1,3}(?:\s*[-–—]\s*\d{1,3})?)*)/gi;
 export function normalizedReferenceText(input,{strip=false}={}){
  if(typeof input!=="string")return input;
- let text=input.replace(oldMarker,(match,num)=>strip?"":sourceLine(num)||match);
+ let text=fruitFamilyText(input).replace(oldMarker,(match,num)=>strip?"":sourceLine(num)||match);
  if(strip)text=text.replace(/<p>\s*[.]?\s*<\/p>/gi,"").replace(/\s+\.(?=\s|$|<)/g," ").trim().replace(/^\.\s*$/,"");
  text=text.replace(/(?<![·] )\bPDF p[.]\s*(\d{2,3})\b/g,(match,page)=>sourceLine(page)||match);
  return text.replace(/\b(?:OP\s*D20\s*2[.]0[.]1|OSD20)\b/g,REFERENCE_TITLE);

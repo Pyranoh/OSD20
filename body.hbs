@@ -156,7 +156,7 @@
     </section>
   </div>
   <div class="op-inventory" data-gl-panel="abilities" role="tabpanel" hidden>
-    <p class="op-drop-hint">Drop a feat, power, Power Fruit or disadvantage anywhere on the sheet to add it here.</p>
+    <p class="op-drop-hint">Drop a feat, power, Power Vegetable or disadvantage anywhere on the sheet to add it here.</p>
     {{#each abilityGroups}}
       <section class="gl-sheet-section" data-item-group="{{key}}"><h3>{{label}}</h3>
         {{#if items.length}}{{> itemRows items=items}}{{else}}<p class="gl-empty">None recorded.</p>{{/if}}
@@ -187,7 +187,7 @@
 {{/if}}
 {{else}}
 {{#if fruitCard}}
-<section class="gl-fruit-card" aria-label="Original Power Fruit">
+<section class="gl-fruit-card" aria-label="Original Power Vegetable">
   <header class="gl-fruit-heading"><span>{{fruitCard.family}}</span><span>Original campaign option</span></header>
   <p class="gl-fruit-look">{{fruitCard.look}}</p>
   <div class="gl-fruit-technique">
@@ -199,8 +199,8 @@
   </div>
   <p>{{fruitCard.form}}</p>
   {{#if fruitCard.featList.length}}
-  <details data-section="fruit-growth"><summary>Fruit Feats and Stances ({{fruitCard.featList.length}})</summary>
-    {{#each fruitCard.featList}}<div class="gl-fruit-growth" data-fruit-feat="{{id}}">
+  <details data-section="fruit-growth"><summary>Vegetable Feats and Stances ({{fruitCard.featList.length}})</summary>
+    {{#each fruitCard.featList}}<div class="gl-fruit-growth" data-vegetable-feat="{{id}}">
       <strong>{{title}}</strong>
       <p><small>{{acquisitionLabel}}{{#if minimumLevel}} · Campaign prerequisite: level {{minimumLevel}}{{/if}}{{#if prerequisiteLabel}} · Requires {{prerequisiteLabel}}{{/if}}</small></p>
       <p>{{text}}</p>
@@ -217,7 +217,7 @@
 </section>
 {{/if}}
 {{#if fruitRelic}}
-<section class="gl-fruit-card" aria-label="Living Beastform Item">
+<section class="gl-fruit-card" aria-label="Living Wildblood Item">
  <header class="gl-fruit-heading"><span>{{fruitRelic.family}} · {{fruitRelic.model}}</span><span>{{fruitRelic.origin}}</span></header>
  <p class="gl-fruit-look">{{fruitRelic.look}}</p>
  <p><b>Uses:</b> {{fruitRelic.pool}}</p>

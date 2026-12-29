@@ -1,3 +1,4 @@
+import {FRUIT_FAMILIES,powerVegetableText,normalizeFamilyField} from "./fruit-families.mjs";
 import {RACE,CLASSES} from "./creation-rules.mjs";
 import {actorSources,itemSources,skillReference,normalizedReferenceText,sourceLine} from "./rule-references.mjs";
 import {displayFields,displayTerm} from "./terminology.mjs";
@@ -6,6 +7,7 @@ import defaults from "./defaults.mjs";
 import {registerGenerators} from "./generator-ui.mjs";
 import {registerEncounters} from "./encounter-ui.mjs";
 import {shipChoices} from "./ship-generator.mjs";
+import {vegetableDisplay} from "./fruit-content.mjs";
 
 const F = foundry.data.fields;
 const {ActorSheetV2, ItemSheetV2} = foundry.applications.sheets;
@@ -38,11 +40,11 @@ const names = {
   armPenalty:"Armor Check Penalty",speedPenalty:"Speed Adjustment",req:"Prerequisites",label:"Label",key:"Key",
   str:"Strength",dex:"Dexterity",con:"Constitution",int:"Intelligence",wis:"Wisdom",cha:"Charisma",
   level:"Level",hp:"Health Points",dr:"Damage Reduction",race:"Race",class:"Class",career:"Career",
-  description:"Description",biography:"Biography",fruit:"Power Fruit",age:"Age",gender:"Gender",
+  description:"Description",biography:"Biography",fruit:"Power Vegetable",age:"Age",gender:"Gender",
   island:"Island",faction:"Faction",alignment:"Alignment",currency:"Beli",speed:"Movement",dmg:"Damage Formula",
   skills:"Skills",resistances:"Resistances",bonuses:"Bonuses",attributes:"Attributes",name:"Legacy System Name",
   crew:"Crew",cargo:"Cargo",notes:"Notes",rank:"Rank",category:"Category",type:"Type",price:"Price",
-  weapon:"Weapon",armor:"Armor",item:"Item",equipment:"Equipment",devilFruit:"Power Fruit",skill:"Skill",feat:"Feat",disadvantage:"Disadvantage",power:"Ability",
+  weapon:"Weapon",armor:"Armor",item:"Item",equipment:"Equipment",devilFruit:"Power Vegetable",skill:"Skill",feat:"Feat",disadvantage:"Disadvantage",power:"Ability",
   source:"Source",prerequisites:"Prerequisites",benefit:"Benefit",quantity:"Quantity",equipped:"Equipped",damageType:"Damage Type",attackAttribute:"Attack Attribute",
   shipType:"Ship Type",vehicleType:"Vehicle Type",maxCrew:"Max Crew Size",topSpeed:"Top Speed",cargoCapacity:"Cargo Capacity",cannons:"Cannon Slots",
   cannonDamage:"Cannon Damage",cannonBonus:"Cannon Bonus",supplies:"Materials",materials:"Materials",wood:"Wood",metal:"Metal",cloth:"Cloth",parts:"Parts",
@@ -174,22 +176,25 @@ const choicesFor = {
 function selectList(values, value) {
   return [...new Set(["",...values,value ?? ""])].map(key=>({key,label:key ? displayTerm(legacyLabels[key] ?? title(key)) : "—",selected:key===(value ?? "")}));
 }
-function fields(source, path="system", ship=false) {
+function fields(source, path="system", ship=false, docType="") {
   return Object.entries(source).flatMap(([key,value]) => {
     const name=path+"."+key;
     if (path==="system" && (hiddenKeys.has(key) || key==="attributes" || (key==="skills") || (ship && ["shipType","size","dr","speed","topSpeed","cargo","crew","maxCrew","cannons","cargoCapacity","crewCount","speedUnit","cargoUnit"].includes(key)))) return [];
     if (Array.isArray(value)) return [];
     if (value && typeof value==="object") {
-      const children=fields(value,name,ship);
+      const children=fields(value,name,ship,docType);
       return children.length ? [{group:true,label:title(key),children,section:name}] : [];
     }
-    const choices=choicesFor[key] && !(ship && key==="size") ? selectList(choicesFor[key],value) : null;
-    return [{name,label:title(key),value,choices,flag:typeof value==="boolean", number:typeof value==="number", section:name,
+    const family=key==="fruitType"||(key==="type"&&(docType==="devilFruit"||/\.(?:devilFruit|fruit)$/.test(path)));
+    if(family)value=normalizeFamilyField(value);
+    else if(docType==="devilFruit"&&typeof value==="string")value=powerVegetableText(value);
+    const choices=family?selectList(FRUIT_FAMILIES,value):choicesFor[key] && !(ship && key==="size") ? selectList(choicesFor[key],value) : null;
+    return [{name,label:family?"Power Vegetable Family":title(key),value,choices,flag:typeof value==="boolean", number:typeof value==="number", section:name,
       long:["biography","description","notes","cargo","crew","benefit","prerequisites"].includes(key)}];
   });
 }
 function itemSummary(i) {
-  return {id:i.id,name:displayTerm(i.name),sourceHint:itemSources(i)[0]?.line,img:i.img,kind:i.type,type:title(i.type),damage:!!(i.system.dmg || i.system.damage && typeof i.system.damage==="string"),weapon:i.type==="weapon",canThrow:i.type==="weapon" && canThrow(i),skill:i.type==="skill",quantity:i.system.quantity,
+  return {id:i.id,name:i.type==="devilFruit"?vegetableDisplay(i).name:displayTerm(i.name),sourceHint:itemSources(i)[0]?.line,img:i.img,kind:i.type,type:title(i.type),damage:!!(i.system.dmg || i.system.damage && typeof i.system.damage==="string"),weapon:i.type==="weapon",canThrow:i.type==="weapon" && canThrow(i),skill:i.type==="skill",quantity:i.system.quantity,
     equip:["armor","weapon"].includes(i.type),equipped:i.system.equipped,sort:i.sort ?? 0};
 }
 async function sendRoll(formula, source, flavor) {
@@ -227,7 +232,7 @@ async function chooseGunner() {
 }
 const systemTypes = ["weapon","armor","equipment","devilFruit","feat","disadvantage","skill","power"];
 const itemSections={
-  abilities:[["power","Powers & Features"],["feat","Feats"],["devilFruit","Power Fruits"],["disadvantage","Disadvantages"]],
+  abilities:[["power","Powers & Features"],["feat","Feats"],["devilFruit","Power Vegetables"],["disadvantage","Disadvantages"]],
   equipment:[["weapon","Weapons"],["armor","Armor & Shields"],["equipment","Gear"]]
 };
 const savingThrows=new Set(["fsave","rsave","wsave"]);
@@ -283,9 +288,11 @@ function sheet(Base, actor) {
         category:row.category,hasCategory:Object.hasOwn(row,"category")
       }));
       const inventory=actor ? Array.from(doc.items,itemSummary).sort((a,b)=>a.sort-b.sort) : [];
-      const sheetFields=fields(data,"system",ship);
-      return {...context,actorSheet:actor,ship,doc:{name:doc.documentName==="Item"?displayTerm(doc.name):doc.name,img:doc.img,type:doc.type,system:data},editable,sheetType:actor ? labels : title(doc.type),
-        weapon:doc.type==="weapon",canThrow:doc.type==="weapon" && canThrow(doc),skillItem:doc.type==="skill",rulePage:Number(data.rulePage)>1?data.rulePage:"",references:actor?actorSources(doc,{races:RACE,classes:CLASSES,shipChoices}):itemSources(doc),combatReference:sourceLine("152–153, 170–173","Primary Skills, Defending, Resistances and Combat"), priceUnknown:Boolean(doc.getFlag?.("ocean-sovereigns-d20","bookEquipment"))&&!Number(data.price), fruitCard:doc.type==="devilFruit"?formatFruitCard(doc.getFlag?.("ocean-sovereigns-d20","fruitDesign")):null, fruitRelic:doc.type==="weapon"?displayFields(doc.getFlag?.("ocean-sovereigns-d20","fruitRelic")):null, generated:!!data.generated,
+      const view=doc.type==="devilFruit"?vegetableDisplay(doc):null;
+      if(view?.look&&typeof data.description==="string")data.description=powerVegetableText(view.description??data.description);
+      const sheetFields=fields(data,"system",ship,doc.type);
+      return {...context,actorSheet:actor,ship,doc:{name:view?.name??(doc.documentName==="Item"?displayTerm(doc.name):doc.name),img:doc.img,type:doc.type,system:data},editable,sheetType:actor ? labels : title(doc.type),
+        weapon:doc.type==="weapon",canThrow:doc.type==="weapon" && canThrow(doc),skillItem:doc.type==="skill",rulePage:Number(data.rulePage)>1?data.rulePage:"",references:actor?actorSources(doc,{races:RACE,classes:CLASSES,shipChoices}):itemSources(doc),combatReference:sourceLine("152–153, 170–173","Primary Skills, Defending, Resistances and Combat"), priceUnknown:Boolean(doc.getFlag?.("ocean-sovereigns-d20","bookEquipment"))&&!Number(data.price), fruitCard:doc.type==="devilFruit"?formatFruitCard(view?.card):null, fruitRelic:doc.type==="weapon"?displayFields(doc.getFlag?.("ocean-sovereigns-d20","fruitRelic")):null, generated:!!data.generated,
         skillPath:doc.type==="npc" ? "system.primarySkills" : "system.skills.primary",
         combatChecks:checks.filter(row=>!savingThrows.has(row.key)),saveChecks:checks.filter(row=>savingThrows.has(row.key)),
         secondary:secondary.filter(s=>!s.mirrored), embeddedSkills:actor ? Array.from(doc.items).filter(i=>i.type==="skill").map(i=>({...itemSummary(i),name:skillTitle(i.name),bonus:skillTotal(i.system,data,undefined,armorOn(doc)),rank:i.system.rank,favored:i.system.favored})).sort((a,b)=>a.name.localeCompare(b.name,"en")) : [],

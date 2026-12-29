@@ -1,3 +1,5 @@
+import {cropProfile} from "./vegetable-art.mjs";
+import {canonicalFruitFamily,powerVegetableText,normalizeFruitDocument} from "./fruit-families.mjs";
 import {fruitsA} from "./fruits-a.mjs";
 import {fruitsB} from "./fruits-b.mjs";
 import {fruitsC} from "./fruits-c.mjs";
@@ -10,7 +12,7 @@ export const fruitImage=f=>`systems/ocean-sovereigns-d20/assets/fruit-art/${Stri
 
 export const commonFruitRules=[FRUIT_RULES.obtain,FRUIT_RULES.lottery,FRUIT_RULES.weaknesses].join(" ");
 export const fruitSourcePages=[25,103,110,111,112,113,114];
-// Each Logia's elemental relation is a campaign ruling, distinguishing
+// Each Elementwake's elemental relation is a campaign ruling, distinguishing
 // awareness/Haki exceptions from the local manifestation's practical limit.
 const elements={
   3:["sunlit motes","sharply backlit gaps and dry reflective surfaces","complete light-proof containment","heat"],
@@ -42,9 +44,9 @@ const isHostile=f=>/\b(failed|fails|must make)\b/i.test(f.effect)&&/save/i.test(
 const timing=f=>{
  if(isHostile(f))return "No daily pool. A target that succeeds on its saving throw cannot be targeted again with this technique this encounter.";
  if(/\bmove\s+(up to\s+)?5\s*(feet|ft)|slide|descent|falling damage/i.test(f.effect))return "No daily pool. At most once per turn; any movement uses the user’s existing movement allowance.";
- if(f.type==="Logia")return "No daily pool. This manifestation requires conscious use; only one instance of this technique can be active at a time.";
+ if(f.type==="Elementwake")return "No daily pool. This manifestation requires conscious use; only one instance of this technique can be active at a time.";
  if(/unattended|item|held object|rope|mundane object/i.test(f.effect))return "No daily pool. Only one affected object or mark may be active at a time.";
- if(f.type==="Zoan")return "No daily pool. Only one Zoan stance is active at a time; the starter effect is applied on entering this stance.";
+ if(f.type==="Wildblood")return "No daily pool. Only one Wildblood stance is active at a time; the starter effect is applied on entering this stance.";
  return "No daily pool. At most once per turn. Its bonus does not stack with itself.";
 };
 const makeFeat=(id,title,text,{requires=[],acquisition="list-choice",...more}={})=>({id,title,text,requires,acquisition,...more});
@@ -59,7 +61,7 @@ const adaptations={
 };
 function zoanFeats(f){
  const spec=animals[f.n];
- if(!spec)throw Error("Missing Zoan model for "+f.name);
+ if(!spec)throw Error("Missing Wildblood model for "+f.name);
  const [animal,adapt,skill]=spec, technique=f.technique;
  return [
   stance(1,technique,`${f.effect} This free opening stance manifests a ${animal} trait and ends at the end of your next turn unless its specific effect expires sooner. It affects one check or target as printed, has no daily pool and never stacks with another stance. ${f.limit}${isHostile(f)?` ${skillDC}`:""}`),
@@ -107,10 +109,10 @@ function parameciaFeats(f){
 }
 function logiaFeats(f){
  const spec=elements[f.n];
- if(!spec)throw Error("Missing Logia affinity for "+f.name);
+ if(!spec)throw Error("Missing Elementwake affinity for "+f.name);
  const [element,strength,weakness,damageType]=spec;
  return [
-  makeFeat("logia-body","Logia Body",`${FRUIT_RULES.logia} This fruit manifests as ${element}; its suggested natural counter is ${weakness}. It is particularly suited to ${strength}. No resistance is inferred from that descriptive advantage.`,
+  makeFeat("logia-body","Elementwake Body",`${FRUIT_RULES.logia} This fruit manifests as ${element}; its suggested natural counter is ${weakness}. It is particularly suited to ${strength}. No resistance is inferred from that descriptive advantage.`,
    {acquisition:"automatic",excludedFromLimit:true,mode:"core-rule"}),
   {...staple(f),requires:["logia-body"]},
   makeFeat("focused-manifestation",`${f.technique}: Focused Manifestation`,`As a standard action, direct ${element} at one visible creature within 10 ft. On a failed Reflex save, deal 1d4 ${damageType} damage; otherwise no effect. Once per round. An effective elemental counter prevents the technique. ${skillDC}`,{requires:["starter"],mode:"original-campaign"}),
@@ -118,27 +120,30 @@ function logiaFeats(f){
   makeFeat("directed-surge",`${f.technique}: Directed Surge`,`As a standard action, send a concentrated wave of ${element} at one creature within 15 ft. It takes 2d6 ${damageType} damage on a failed Reflex save, or half on a success. Once per encounter. The natural counter still applies. ${skillDC}`,{requires:["focused-manifestation"],minimumLevel:10,mode:"original-campaign"})
  ];
 }
-export const buildFruitFeatList=f=>
- f.type==="Paramecia"?parameciaFeats(f):f.type==="Zoan"?zoanFeats(f):f.type==="Logia"?logiaFeats(f):[];
+export const buildFruitFeatList=f=>{
+ f={...f,type:canonicalFruitFamily(f?.type)};
+ return f.type==="Wonderweave"?parameciaFeats(f):f.type==="Wildblood"?zoanFeats(f):f.type==="Elementwake"?logiaFeats(f):[];
+};
 
 export function describeFruit(f){
- if(!f || !["Paramecia","Zoan","Logia"].includes(f.type))throw new Error("Missing supported fruit family.");
+ f=f&&{...f,type:canonicalFruitFamily(f.type)};
+ if(!f || !["Wonderweave","Wildblood","Elementwake"].includes(f.type))throw new Error("Missing supported fruit family.");
  const feats=buildFruitFeatList(f);
  const s=feats.find(x=>x.id==="starter"||x.id==="zoan-stance-1");
  const family={
-  Paramecia:"This Paramecia changes only what its currently learned feats say. It remains physical and gains no general damage immunity.",
-  Zoan:FRUIT_RULES.zoan,
-  Logia:feats[0].text
+  Wonderweave:"This Wonderweave changes only what its currently learned feats say. It remains physical and gains no general damage immunity.",
+  Wildblood:FRUIT_RULES.zoan,
+  Elementwake:feats[0].text
  }[f.type];
- return {version:2,index:f.n,family:f.type,look:f.look,form:family,starter:f.technique,starterRules:f.effect,counterplay:f.limit,
+ return normalizeFruitDocument({version:2,index:f.n,family:f.type,look:cropProfile(f).look,form:family,starter:f.technique,starterRules:f.effect,counterplay:f.limit,
    pool:timing(f),save:isHostile(f)?skillDC:"",sourcePages:[...fruitSourcePages],
    progressionRules:[FRUIT_RULES.advancement, FRUIT_RULES.firstLevel],
    featList:feats,
    growth:feats.filter(x=>x.id!==s.id).map(x=>({...x,text:`${x.minimumLevel?`Campaign prerequisite: level ${x.minimumLevel}. `:""}${x.text}`})),
-   common:commonFruitRules};
+   common:commonFruitRules});
 }
 export function fruitItem(f){
- const card=describeFruit(f);
+ const card=describeFruit(f), crop=cropProfile(f);
  const description=[
   card.look,
   `${card.starter}: ${card.starterRules}`,
@@ -149,17 +154,32 @@ export function fruitItem(f){
   ...card.progressionRules,
   card.common,
  ].filter(Boolean).join("\n\n");
- return {name:f.name,type:"devilFruit",img:fruitImage(f),
-  system:{name:f.name,rulePage:110,type:f.type,description,feats:card.featList.map(x=>x.title)},
+ return {name:crop.name,type:"devilFruit",img:fruitImage(f),
+  system:{name:crop.name,rulePage:110,type:card.family,description,feats:card.featList.map(x=>x.title)},
   flags:{"ocean-sovereigns-d20":{fruitDesign:card}}};
 }
 export const originalFruitRows=fruits.map(f=>[`original-fruit-${String(f.n).padStart(3,"0")}`,fruitItem(f)]);
 export function fruitDiscoveryTable(documents){
  const rows=documents.filter(d=>d.flags?.["ocean-sovereigns-d20"]?.fruitDesign).sort((a,b)=>a.flags["ocean-sovereigns-d20"].fruitDesign.index-b.flags["ocean-sovereigns-d20"].fruitDesign.index);
- if(!rows.length)throw Error("A Devil Fruit discovery table requires at least one fruit document.");
- return {name:"Discover an Original Devil Fruit",img:fruitImage(fruits[0]),formula:`1d${rows.length}`,replacement:true,displayRoll:true,
+ if(!rows.length)throw Error("A Power Vegetable discovery table requires at least one fruit document.");
+ return {name:"Discover an Original Power Vegetable",img:fruitImage(fruits[0]),formula:`1d${rows.length}`,replacement:true,displayRoll:true,
   description:`${FRUIT_RULES.table} ${FRUIT_RULES.lottery}`,
   flags:{"ocean-sovereigns-d20":{rollTable:"original-devil-fruits"}},
   results:rows.map((d,i)=>({_id:"FRUITDRAW"+String(i+1).padStart(7,"0"),type:"document",name:d.name,
    description:`${escape(d.system.type)} · Original campaign option`,documentUuid:`Compendium.ocean-sovereigns-d20.devil-fruits.Item.${d._id}`,img:d.img,range:[i+1,i+1],weight:1,drawn:false}))};
+}
+
+export function vegetableDisplay(doc){
+ const raw=doc.flags?.["ocean-sovereigns-d20"]?.fruitDesign;
+ const source=raw?fruits.find(f=>f.n===raw.index):undefined;
+ const crop=source?cropProfile(source):null;
+ const name=crop&&doc.name===source.name?crop.name:powerVegetableText(doc.name);
+ if(!raw)return {name};
+ const card=normalizeFruitDocument(raw);
+ if(crop&&card.look!==crop.look){
+  const prior=raw.look;card.look=crop.look;
+  const description=typeof doc.system?.description==="string"&&prior?doc.system.description.replace(prior,crop.look):undefined;
+  return {name,card,look:crop.look,description};
+ }
+ return {name,card};
 }

@@ -36,6 +36,6 @@ test("race and career portraits are varied, with a specific semantic match",()=>
  assert.equal(new Set(rows.map(r=>artworkKind("creation-reference",r))).size,24);
  assert.equal(artworkKind("creation-reference",{name:"Merfolk (Race)"}),"merfolk");
  assert.equal(artworkKind("creation-reference",{name:"Shipwright (Career)"}),"shipwright");
- assert.equal(catalogArtwork("devil-fruits",{type:"devilFruit",name:"Zoan"}),undefined);
+ assert.equal(catalogArtwork("devil-fruits",{type:"devilFruit",name:"Wildblood"}),undefined);
  assert.equal(catalogArtwork("unknown",{name:"X"}),undefined);
 });

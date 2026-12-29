@@ -36,14 +36,14 @@ export function citeActor(input){
 }
 const tableRefs={
  race:[24,"Races"],class:[33,"Classes"],career:[58,"Careers"],disadvantage:[21,"Disadvantages"],
- "fruit-type":[110,"Power Fruits / Fruit Families"],"fruit-idea":[112,"Power Fruit Powers"],"ship-type":["143, 146","Ship Types and Mini Ships"],
+ "fruit-type":[110,"Power Vegetables / Fruit Families"],"fruit-idea":[112,"Power Vegetable Powers"],"ship-type":["143, 146","Ship Types and Mini Ships"],
  weapon:["124–125","Weapons"],armor:[126,"Armor and Shields"],equipment:["121–123, 127–142","General Items, Career Kits and Advanced Equipment"]
 };
 const careerSource={"Bounty Hunter":59,Chef:61,Doctor:63,Marine:65,Musician:67,Navigator:69,Pirate:71,Scientist:73,Shipwright:75};
 const referenceKey=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");
 export function citeTable(input,pack){
  const type=flag(input).rollTable;
- const lines=pack==="bestiary-tables"?[original,"Related rules: "+pLine("173–178","Combat and Actions")]:type==="original-devil-fruits"?[original,"Related rules: "+pLine("110–114","Power Fruits")]:tableRefs[type]?[pLine(...tableRefs[type])]:[unverified];
+ const lines=pack==="bestiary-tables"?[original,"Related rules: "+pLine("173–178","Combat and Actions")]:type==="original-devil-fruits"?[original,"Related rules: "+pLine("110–114","Power Vegetables")]:tableRefs[type]?[pLine(...tableRefs[type])]:[unverified];
  return store({...input,description:appendHtml(normalize(input.description),lines)},lines);
 }
 export function citeResult(input,table,linked){
@@ -61,6 +61,6 @@ export function citeJournalPage(input){
  const existing=htmlRefs(text);
  if(existing.length)return {...input,text:{...input.text,content:text}};
  const notes=String(input.name??"");
- if(/consumed power fruits/.test(notes.toLowerCase()))return {...input,text:{...input.text,content:appendHtml(text,[pLine("110–114","Power Fruits / Acquisition, Families and Advancement")])}};
+ if(/consumed power fruits/.test(notes.toLowerCase()))return {...input,text:{...input.text,content:appendHtml(text,[pLine("110–114","Power Vegetables / Acquisition, Families and Advancement")])}};
  return {...input,text:{...input.text,content:appendHtml(text,[original])}};
 }
