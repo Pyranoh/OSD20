@@ -1,6 +1,8 @@
 # Ocean Sovereigns D20
 
-An English nautical fantasy system for Foundry Virtual Tabletop v14.
+Ocean Sovereigns D20 is ready to play in Foundry VTT v14. 
+
+It’s built for nautical fantasy, but you can adapt it to other d20 campaigns. Its special sauce is the mix of ship combat, crew play, and strange powers. Start with a simple one-shot, see what your crew gets up to, and have fun out there!
 
 ## Repository activity
 
