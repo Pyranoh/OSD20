@@ -1,0 +1,65 @@
+{{#if isCharacter}}
+<section class="tab-panel" data-panel="gear">
+  <h3 class="opd20-h3">Feats <span>— 5 at creation, +1 every level, +1 extra every 3rd level</span></h3>
+  {{#if feats}}
+    {{#each feats}}
+    <div class="opd20-row opd20-feat-row">
+      <button type="button" class="opd20-row-main" data-op="open" data-key="{{id}}"><img src="{{img}}" alt=""> {{name}} <small class="opd20-feat-cat cat-{{system.category}}">{{system.category}}</small> <small>{{system.source}}{{#if system.prerequisites}} · Req: {{system.prerequisites}}{{/if}}</small></button>
+      {{#if ../editable}}<button type="button" data-op="delete" data-key="{{id}}">✕</button>{{/if}}
+    </div>
+    {{/each}}
+  {{else}}<p class="opd20-hint">No feats yet.</p>{{/if}}
+
+  <h3 class="opd20-h3">Devil Fruits &amp; Powers</h3>
+  {{#each fruits}}
+  <div class="opd20-row">
+    <button type="button" class="opd20-row-main" data-op="open" data-key="{{id}}"><img src="{{img}}" alt=""> {{name}} <small>{{system.fruitType}}{{#if system.awakening}} · Awakened{{/if}}</small></button>
+    {{#if ../editable}}<button type="button" data-op="delete" data-key="{{id}}">✕</button>{{/if}}
+  </div>
+  {{/each}}
+  {{#each powers}}
+  <div class="opd20-row">
+    <button type="button" class="opd20-row-main" data-op="open" data-key="{{id}}"><img src="{{img}}" alt=""> {{name}} <small>{{system.powerType}}{{#if system.source}} · {{system.source}}{{/if}}{{#if system.dc}} · DC {{system.dc}}{{/if}}</small></button>
+    {{#if ../editable}}<button type="button" data-op="delete" data-key="{{id}}">✕</button>{{/if}}
+  </div>
+  {{/each}}
+  {{#unless fruits}}{{#unless powers}}<p class="opd20-hint">No Devil Fruit or powers tracked yet.</p>{{/unless}}{{/unless}}
+
+  <h3 class="opd20-h3">Disadvantages <span>— at least 3 at creation (p.21)</span></h3>
+  {{#if disadvantages}}
+    {{#each disadvantages}}
+    <div class="opd20-row">
+      <button type="button" class="opd20-row-main" data-op="open" data-key="{{id}}"><img src="{{img}}" alt=""> {{name}}</button>
+      {{#if ../editable}}<button type="button" data-op="delete" data-key="{{id}}">✕</button>{{/if}}
+    </div>
+    {{/each}}
+  {{else}}<p class="opd20-hint">No disadvantages yet.</p>{{/if}}
+
+  <h3 class="opd20-h3">Equipment</h3>
+  {{#each equipment}}
+  <div class="opd20-row">
+    <button type="button" class="opd20-row-main" data-op="open" data-key="{{id}}"><img src="{{img}}" alt=""> {{name}} <small>×{{system.quantity}}{{#if system.price}} · {{system.price}} Beli{{/if}}</small></button>
+    {{#if ../editable}}<button type="button" data-op="delete" data-key="{{id}}">✕</button>{{/if}}
+  </div>
+  {{/each}}
+  {{#unless equipment}}<p class="opd20-hint">Starting money: 100,000 Beli. Weapons are managed on the Combat tab; armor equipped there applies Defensa bonuses automatically.</p>{{/unless}}
+
+  {{#if editable}}
+  <div class="opd20-addline">
+    <select class="opd20-new-item-type">{{#each itemTypes}}<option value="{{type}}">{{label}}</option>{{/each}}</select>
+    <button type="button" data-op="createItem">+ Add</button>
+  </div>
+  {{/if}}
+  <p class="opd20-hint">Starting kit suggestion (p.18): career kit + class weapon. Beli balance is on the Main tab.</p>
+</section>
+{{else if isShip}}
+<section class="tab-panel" data-panel="gear">
+  <h3 class="opd20-h3">Ship Feats (Klabautermann)</h3>
+  {{#each shipFeatOptions}}
+  <div class="opd20-row"><span>{{#if taken}}★{{else}}☆{{/if}} {{name}}</span></div>
+  {{/each}}
+  <p class="opd20-hint">Pick one ship feat per ship level-up (p.148). Ghostly Repairs: +2 HP/day · Spiritual Aggression: cannons +1 damage · Speedy Specter (Lvl 5): top speed +1.</p>
+</section>
+{{else}}
+<section class="tab-panel" data-panel="gear"><p class="opd20-hint">See the Main tab.</p></section>
+{{/if}}

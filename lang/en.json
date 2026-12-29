@@ -1,0 +1,16 @@
+{
+  "OPD20": {
+    "Sheet": {
+      "Character": "OP D20 — Character",
+      "Ship": "OP D20 — Ship",
+      "Item": "OP D20 — Item"
+    },
+    "Tab": {
+      "Main": "Main",
+      "Combat": "Combat",
+      "Skills": "Skills",
+      "Gear": "Gear & Feats",
+      "Story": "Biography"
+    }
+  }
+}

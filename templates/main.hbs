@@ -1,0 +1,190 @@
+{{#if isShip}}
+<section class="tab-panel opd20-ship" data-panel="main">
+  <div class="opd20-vitals opd20-parchment">
+    <label>Hit Points<input type="number" name="system.hp.value" data-dtype="Number" min="0" value="{{system.hp.value}}"></label>
+    <label>Max HP<input type="number" name="system.hp.max" data-dtype="Number" min="0" value="{{system.hp.max}}"></label>
+    <label>DR (Damage Reduction)<input type="number" name="system.dr" data-dtype="Number" value="{{system.dr}}"></label>
+    <label>Top Speed (knots)<input type="number" name="system.topSpeed" data-dtype="Number" value="{{system.topSpeed}}"></label>
+    <div class="opd20-hpbar"><div class="opd20-hpbar-fill" style="width:{{hpPercent system.hp.value system.hp.max}}%"></div></div>
+  </div>
+  <div class="opd20-grid2">
+    <fieldset class="opd20-panel"><legend>Shipbuilding (p.143)</legend>
+      <label>Size<select name="system.size">{{#each shipSizes}}<option value="{{this}}" {{#if (eq this ../system.size)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <label>Cargo Capacity<input type="text" name="system.cargo" value="{{system.cargo}}"></label>
+      <label>Max Crew Size<input type="number" name="system.maxCrew" data-dtype="Number" value="{{system.maxCrew}}"></label>
+      <label>Crew<input type="text" name="system.crew" value="{{system.crew}}"></label>
+      <label>Cannons<input type="number" name="system.cannons" data-dtype="Number" value="{{system.cannons}}"></label>
+      <label>Cannon Damage<input type="text" name="system.cannonDamage" value="{{system.cannonDamage}}"></label>
+      <label>Cannon Bonus<input type="number" name="system.cannonBonus" data-dtype="Number" value="{{system.cannonBonus}}"></label>
+      <div class="opd20-actions">
+        <button type="button" data-op="cannon">🎯 Fire Cannons</button>
+        <button type="button" data-op="cannonDamage">💥 Cannon Damage · {{system.cannonDamage}}</button>
+      </div>
+    </fieldset>
+    <fieldset class="opd20-panel"><legend>Materials</legend>
+      <label>Wood<select name="system.supplies.wood">{{#each woods}}<option value="{{this}}" {{#if (eq this ../system.supplies.wood)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <label>Metal<select name="system.supplies.metal">{{#each metals}}<option value="{{this}}" {{#if (eq this ../system.supplies.metal)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <label>Cloth<select name="system.supplies.cloth">{{#each cloths}}<option value="{{this}}" {{#if (eq this ../system.supplies.cloth)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      {{#each shipParts}}
+      <label>{{name}}<select name="system.parts.{{name}}">{{#each options}}<option value="{{this}}" {{#if (eq this ../status)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      {{/each}}
+    </fieldset>
+  </div>
+  <fieldset class="opd20-panel"><legend>Engine Room</legend>
+    <label class="opd20-check"><input type="checkbox" name="system.engine.hasEngine" {{#if system.engine.hasEngine}}checked{{/if}}> Has Engine</label>
+    <label>Engine Fuel<select name="system.engine.fuel">{{#each engineFuels}}<option value="{{this}}" {{#if (eq this ../system.engine.fuel)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+    <label>Fuel Barrels (max 3)<input type="number" name="system.engine.barrels" data-dtype="Number" min="0" max="3" value="{{system.engine.barrels}}"></label>
+    <label class="opd20-check"><input type="checkbox" name="system.engine.paddlewheels" {{#if system.engine.paddlewheels}}checked{{/if}}> Paddlewheels</label>
+    <label class="opd20-check"><input type="checkbox" name="system.engine.coupDeBurst" {{#if system.engine.coupDeBurst}}checked{{/if}}> Coup De Burst</label>
+    <label>Soldier Dock System<input type="text" name="system.engine.soldierDock" value="{{system.engine.soldierDock}}"></label>
+  </fieldset>
+  <fieldset class="opd20-panel opd20-klabautermann"><legend>👻 Klabautermann — Ship Soul (p.148)</legend>
+    <label>Ship Level<input type="number" name="system.klabautermann.level" data-dtype="Number" min="1" value="{{klabLevel}}"></label>
+    <label>Ship XP<input type="number" name="system.klabautermann.xp" data-dtype="Number" value="{{system.klabautermann.xp}}"></label>
+    <label>Mood<input type="text" name="system.klabautermann.mood" value="{{system.klabautermann.mood}}"></label>
+    <p class="opd20-hint">Next level at {{klabXpNext}} XP. Ship feats (choose one per ship level-up):</p>
+    <ul class="opd20-ship-feats">
+      {{#each shipFeatOptions}}<li>{{#if taken}}★{{else}}☆{{/if}} {{name}}</li>{{/each}}
+    </ul>
+    <label>Owned Ship Feats (comma separated)<input type="text" name="system.shipFeatsText" value="{{shipFeatsText}}"></label>
+  </fieldset>
+  <label class="opd20-wide">Ship Notes {{{editor system.notes target="system.notes" button=true editable=editable}}}</label>
+</section>
+{{else if isCharacter}}
+<section class="tab-panel" data-panel="main">
+  <div class="opd20-vitals opd20-parchment">
+    <div class="opd20-hp-wrap">
+      <label>Hit Points<input type="number" name="system.hp.value" data-dtype="Number" min="0" value="{{system.hp.value}}"></label>
+      <label>Max HP<input type="number" name="system.hp.max" data-dtype="Number" min="0" value="{{system.hp.max}}"></label>
+      <div class="opd20-hpbar"><div class="opd20-hpbar-fill" style="width:{{hpPercent system.hp.value system.hp.max}}%"></div></div>
+      <small>Calculated max: {{system.hp.calculatedMax}} = (CON mod + 5) × Level{{#if system.hp.bonus}} + {{system.hp.bonus}} bonus{{/if}}</small>
+      <label>HP Bonus (feats)<input type="number" name="system.hp.bonus" data-dtype="Number" value="{{system.hp.bonus}}"></label>
+      <label>Non-Lethal HP<input type="number" name="system.hp.nonlethal" data-dtype="Number" min="0" value="{{system.hp.nonlethal}}"></label>
+    </div>
+    <div class="opd20-vital-nums">
+      <label>DR<input type="number" value="{{system.dr}}" disabled title="Natural DR = Level (max 20) + misc"></label>
+      <label>DR Misc<input type="number" name="system.drMisc" data-dtype="Number" value="{{system.drMisc}}"></label>
+      <label>Defense<input type="number" value="{{system.defenseBonus}}" disabled></label>
+      <label>Initiative<input type="number" value="{{system.initiativeBonus}}" disabled></label>
+      <label>Speed (ft)<input type="number" name="system.speed.base" data-dtype="Number" value="{{system.speed.base}}"></label>
+      <label>Land Speed<input type="number" value="{{system.speed.land}}" disabled></label>
+      <label>Swim<input type="number" name="system.speed.swim" data-dtype="Number" value="{{system.speed.swim}}"></label>
+      <label>Fly<input type="number" name="system.speed.fly" data-dtype="Number" value="{{system.speed.fly}}"></label>
+      <label>Beli (฿)<input type="number" name="system.currency" data-dtype="Number" min="0" value="{{system.currency}}"></label>
+      <label>Carrying Capacity<input type="number" name="system.capacity" data-dtype="Number" min="0" value="{{system.capacity}}"></label>
+    </div>
+  </div>
+  <div class="opd20-xpbar">
+    <label>Experience<input type="number" name="system.xp" data-dtype="Number" min="0" value="{{system.xp}}"></label>
+    <div class="opd20-xp-track"><div class="opd20-xp-fill" style="width:{{xpPercent}}%"></div></div>
+    <span>{{system.xp}} / {{system.xpNextLevel}} XP — Level {{system.level}}</span>
+    {{#if editable}}<button type="button" data-op="levelup">Level Up</button>{{/if}}
+  </div>
+  <h3 class="opd20-h3">Attributes <span>(Score 8 start · 20 points at creation · max 16 at L1 before racial bonus)</span></h3>
+  <div class="opd20-attributes">
+    {{#each attributes}}
+    <div class="opd20-attr">
+      <span class="opd20-attr-abbr">{{abbr}}</span>
+      <span class="opd20-attr-name">{{label}}</span>
+      <label class="opd20-attr-val"><input type="number" name="system.attributes.{{key}}.base" data-dtype="Number" value="{{base}}"></label>
+      <small>score</small>
+      <label class="opd20-attr-bonus"><input type="number" name="system.attributes.{{key}}.bonus" data-dtype="Number" value="{{bonus}}"></label>
+      <small>bonus</small>
+      <button type="button" class="opd20-attr-mod" data-op="check" data-key="{{key}}" title="Roll {{label}} check">{{mod}}</button>
+      <small>1d20 + mod</small>
+    </div>
+    {{/each}}
+  </div>
+  <h3 class="opd20-h3">Resistances <span>(from feats &amp; equipment only — p.172)</span></h3>
+  <div class="opd20-resistances">
+    {{#each resistances}}
+    <label>{{label}}<input type="number" name="system.resistances.{{key}}" data-dtype="Number" value="{{value}}"></label>
+    {{#if (ne derived value)}}<small class="opd20-derived">+ gear = {{derived}}</small>{{/if}}
+    {{/each}}
+  </div>
+  <div class="opd20-grid2">
+    <fieldset class="opd20-panel"><legend>Identity</legend>
+      <label>Prestige Class<input type="text" name="system.prestigeClass" value="{{system.prestigeClass}}" list="opd20-prestige-classes"></label>
+      <datalist id="opd20-prestige-classes">{{#each prestigeClasses}}<option value="{{this}}">{{/each}}</datalist>
+      <label>Prestige Career<input type="text" name="system.prestigeCareer" value="{{system.prestigeCareer}}" list="opd20-prestige-careers"></label>
+      <datalist id="opd20-prestige-careers">{{#each prestigeCareers}}<option value="{{this}}">{{/each}}</datalist>
+      <label>Size<select name="system.size">{{#each sizes}}<option value="{{this}}" {{#if (eq this ../system.size)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <label>Age<input type="text" name="system.age" value="{{system.age}}"></label>
+      <label>Gender<input type="text" name="system.gender" value="{{system.gender}}"></label>
+      <label>Height<input type="text" name="system.height" value="{{system.height}}"></label>
+      <label>Weight<input type="text" name="system.weight" value="{{system.weight}}"></label>
+      <label>Skin Color<input type="text" name="system.skinColor" value="{{system.skinColor}}"></label>
+      <label>Eye Color<input type="text" name="system.eyeColor" value="{{system.eyeColor}}"></label>
+      <label>Hair Color<input type="text" name="system.hairColor" value="{{system.hairColor}}"></label>
+    </fieldset>
+    <fieldset class="opd20-panel opd20-fruit-panel"><legend>Devil Fruit</legend>
+      <label>Fruit Name<input type="text" name="system.devilFruit.name" value="{{system.devilFruit.name}}" placeholder="e.g. Gomu Gomu no Mi"></label>
+      <label>Type<select name="system.devilFruit.type"><option value="">—</option>{{#each fruitTypes}}<option value="{{this}}" {{#if (eq this ../system.devilFruit.type)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <p class="opd20-hint">Details &amp; powers: add a <em>Devil Fruit</em> item in Gear &amp; Feats. Type: Paramecia · Zoan · Logia (p.110).</p>
+      <label class="opd20-wide">Notes {{{editor system.devilFruit.description target="system.devilFruit.description" button=true editable=editable}}}</label>
+    </fieldset>
+  </div>
+</section>
+{{else}}
+<section class="tab-panel" data-panel="main">
+  {{{editor system.description target="system.description" button=true editable=editable}}}
+  {{#if isWeapon}}
+  <div class="opd20-grid2">
+    <label>Category<input type="text" name="system.category" value="{{system.category}}" list="opd20-weapon-cats"><datalist id="opd20-weapon-cats">{{#each weaponCategories}}<option value="{{this}}">{{/each}}</datalist></label>
+    <label>Weapon Type<input type="text" name="system.weaponType" value="{{system.weaponType}}"></label>
+    <label>Damage (Dmg)<input type="text" name="system.dmg" value="{{system.dmg}}"></label>
+    <label>Damage Type<select name="system.damageType">{{#each damageTypes}}<option value="{{this}}" {{#if (eq this ../system.damageType)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+    <label>Critical Range<input type="text" name="system.critRange" value="{{system.critRange}}"></label>
+    <label>Critical Multiplier<input type="text" name="system.critMult" value="{{system.critMult}}"></label>
+    <label>Melee (ft)<input type="number" name="system.melee" data-dtype="Number" value="{{system.melee}}"></label>
+    <label>Range (ft)<input type="number" name="system.range" data-dtype="Number" value="{{system.range}}"></label>
+    <label>STR Required<input type="number" name="system.reqStr" data-dtype="Number" value="{{system.reqStr}}"></label>
+    <label>Reload<input type="number" name="system.reload" data-dtype="Number" value="{{system.reload}}"></label>
+    <label>Attack Bonus<input type="number" name="system.attackBonus" data-dtype="Number" value="{{system.attackBonus}}"></label>
+    <label>Price (Beli)<input type="number" name="system.price" data-dtype="Number" value="{{system.price}}"></label>
+    <label>Dial<input type="text" name="system.dial" value="{{system.dial}}"></label>
+    <label>Quantity<input type="number" name="system.quantity" data-dtype="Number" value="{{system.quantity}}"></label>
+    <label class="opd20-check"><input type="checkbox" name="system.proficient" {{#if system.proficient}}checked{{/if}}> Proficient (−4 if not)</label>
+    <label class="opd20-check"><input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}> Equipped</label>
+    <button type="button" data-op="damage" data-formula="{{system.dmg}}" data-label="{{doc.name}} — Damage">🎲 Roll Damage · {{system.dmg}}</button>
+  </div>
+  {{/if}}
+  {{#if isArmor}}
+  <div class="opd20-grid2">
+    <label>Armor Type<select name="system.armorType">{{#each armorTypes}}<option value="{{this}}" {{#if (eq this ../system.armorType)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+    <label>Defense Bonus<input type="number" name="system.defBonus" data-dtype="Number" value="{{system.defBonus}}"></label>
+    <label>Max Dex Bonus<input type="number" name="system.maxDexBonus" data-dtype="Number" value="{{system.maxDexBonus}}"></label>
+    <label>Armor Check Penalty<input type="number" name="system.armPenalty" data-dtype="Number" value="{{system.armPenalty}}"></label>
+    <label>Speed Adjustment (ft)<input type="number" name="system.speedPenalty" data-dtype="Number" value="{{system.speedPenalty}}"></label>
+    <label>Price (Beli)<input type="number" name="system.price" data-dtype="Number" value="{{system.price}}"></label>
+    <label class="opd20-check"><input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}> Equipped</label>
+    {{#each resistanceFields}}<label>{{label}} Resistance<input type="number" name="system.resistances.{{key}}" data-dtype="Number" value="{{value}}"></label>{{/each}}
+  </div>
+  {{/if}}
+  {{#if isFeat}}
+  <div class="opd20-grid2">
+    <label>Category (color-coded)<select name="system.category">{{#each featCategories}}<option value="{{this}}" {{#if (eq this ../system.category)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+    <label>Source<input type="text" name="system.source" value="{{system.source}}"></label>
+    <label class="opd20-wide">Prerequisites<input type="text" name="system.prerequisites" value="{{system.prerequisites}}"></label>
+    <label>Uses (current)<input type="number" name="system.uses.value" data-dtype="Number" value="{{system.uses.value}}"></label>
+    <label>Uses (max)<input type="number" name="system.uses.max" data-dtype="Number" value="{{system.uses.max}}"></label>
+  </div>
+  <label class="opd20-wide">Benefit {{{editor system.benefit target="system.benefit" button=true editable=editable}}}</label>
+  {{/if}}
+  {{#if isSkillItem}}
+  <div class="opd20-grid2">
+    <label>Attribute<select name="system.attribute"><option value="">—</option>{{#each attributeOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    <label>Rank<input type="number" name="system.rank" data-dtype="Number" value="{{system.rank}}"></label>
+    <label>Misc Bonus<input type="number" name="system.misc" data-dtype="Number" value="{{system.misc}}"></label>
+    <label class="opd20-check"><input type="checkbox" name="system.favored" {{#if system.favored}}checked{{/if}}> Favored</label>
+    <button type="button" data-op="skillItem" data-item="{{doc.id}}">🎲 Roll check ({{system.total}})</button>
+  </div>
+  {{/if}}
+  {{#unless isWeapon}}{{#unless isArmor}}{{#unless isFeat}}{{#unless isSkillItem}}
+  <div class="opd20-grid2">
+    <label>Price (Beli)<input type="number" name="system.price" data-dtype="Number" value="{{system.price}}"></label>
+    <label>Quantity<input type="number" name="system.quantity" data-dtype="Number" value="{{system.quantity}}"></label>
+  </div>
+  {{/unless}}{{/unless}}{{/unless}}{{/unless}}
+</section>
+{{/if}}

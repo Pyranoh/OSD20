@@ -1,0 +1,55 @@
+{{#if isActor}}
+<header class="opd20-header">
+  <div class="opd20-wanted">
+    <div class="opd20-wanted-label">WANTED</div>
+    <img class="opd20-portrait" src="{{doc.img}}" data-edit="img" data-action="editImage" alt="{{doc.name}}">
+    <span class="opd20-type">{{doc.type}}</span>
+  </div>
+  <div class="opd20-header-main">
+    <input class="opd20-name" name="name" type="text" value="{{doc.name}}" placeholder="Character Name" required>
+    {{#if isShip}}
+    <div class="opd20-subgrid">
+      <label>Ship Type
+        <select name="system.shipType">
+          {{#each shipTypeOptions}}<option value="{{name}}" {{#if selected}}selected{{/if}}>{{name}} ({{size}}) — HP {{hp}}, DR {{dr}}, {{topSpeed}} knots</option>{{/each}}
+        </select>
+      </label>
+      <label>Captain<input type="text" name="system.captain" value="{{system.captain}}"></label>
+      <label>First Mate<input type="text" name="system.firstMate" value="{{system.firstMate}}"></label>
+      <label>Faction<input type="text" name="system.faction" value="{{system.faction}}"></label>
+    </div>
+    {{else}}
+    <div class="opd20-subgrid">
+      <label>Race<input type="text" name="system.race" value="{{system.race}}" list="opd20-races"></label>
+      <datalist id="opd20-races">{{#each races}}<option value="{{this}}">{{/each}}</datalist>
+      <label>Class<input type="text" name="system.class" value="{{system.class}}" list="opd20-classes"></label>
+      <datalist id="opd20-classes">{{#each classes}}<option value="{{this}}">{{/each}}</datalist>
+      <label>Career<input type="text" name="system.career" value="{{system.career}}" list="opd20-careers"></label>
+      <datalist id="opd20-careers">{{#each careers}}<option value="{{this}}">{{/each}}</datalist>
+      <label>Alignment
+        <select name="system.alignment">
+          <option value="">—</option>
+          {{#each alignments}}<option value="{{this}}" {{#if (eq this ../system.alignment)}}selected{{/if}}>{{this}}</option>{{/each}}
+        </select>
+      </label>
+      <label>Level<input type="number" name="system.level" data-dtype="Number" min="0" value="{{system.level}}"></label>
+    </div>
+    {{/if}}
+  </div>
+</header>
+{{else}}
+<header class="opd20-header opd20-item-header">
+  <img class="opd20-portrait" src="{{doc.img}}" data-edit="img" data-action="editImage" alt="{{doc.name}}">
+  <div class="opd20-header-main">
+    <input class="opd20-name" name="name" type="text" value="{{doc.name}}" placeholder="Name" required>
+    <span class="opd20-type">{{doc.type}}</span>
+    {{#if isWeapon}}
+      <button type="button" data-op="attack" data-item="{{doc.id}}">⚔ Weapon Attack roll</button>
+      <button type="button" data-op="damage" data-formula="{{system.dmg}}" data-label="{{doc.name}} — Damage">Damage · {{system.dmg}}</button>
+    {{/if}}
+    {{#if isSkillItem}}
+      <button type="button" data-op="skillItem" data-item="{{doc.id}}">Skill check</button>
+    {{/if}}
+  </div>
+</header>
+{{/if}}

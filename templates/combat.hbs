@@ -1,0 +1,65 @@
+{{#if isShip}}
+<section class="tab-panel" data-panel="combat">
+  <h3 class="opd20-h3">Ship Combat</h3>
+  <p class="opd20-hint">Cannons fire with the Klabautermann level added. Ship DR applies to hull damage.</p>
+  <div class="opd20-actions">
+    <button type="button" data-op="cannon">🎯 Cannon Attack (1d20 + bonus + ship level)</button>
+    <button type="button" data-op="cannonDamage">💥 Cannon Damage · {{system.cannonDamage}}</button>
+  </div>
+  <label class="opd20-wide">Damage Log / Notes {{{editor system.notes target="system.notes" button=true editable=editable}}}</label>
+</section>
+{{else if isCharacter}}
+<section class="tab-panel" data-panel="combat">
+  <div class="opd20-combat-stats">
+    <div class="opd20-combat-tile"><small>Initiative</small><strong>{{system.initiativeBonus}}</strong><button type="button" data-op="initiative">Roll / Take 10</button></div>
+    <div class="opd20-combat-tile"><small>Defense</small><strong>{{system.defenseBonus}}</strong><button type="button" data-op="primary" data-key="defense">Roll / Take 10</button></div>
+    <div class="opd20-combat-tile"><small>Weapon Attack</small><strong>{{skillTotal system "weaponAttack"}}</strong><button type="button" data-op="primary" data-key="weaponAttack">Roll</button></div>
+    <div class="opd20-combat-tile"><small>Unarmed Strike</small><strong>{{skillTotal system "unarmedStrike"}}</strong><button type="button" data-op="primary" data-key="unarmedStrike">Roll</button></div>
+    <div class="opd20-combat-tile"><small>Ranged Shot</small><strong>{{skillTotal system "rangedShot"}}</strong><button type="button" data-op="primary" data-key="rangedShot">Roll</button></div>
+    <div class="opd20-combat-tile"><small>DR</small><strong>{{system.dr}}</strong><span class="opd20-hint">physical only</span></div>
+  </div>
+  <fieldset class="opd20-panel"><legend>Apply Damage / Healing</legend>
+    <div class="opd20-dmgbar">
+      <label>Amount<input type="number" class="opd20-dmg-amount" value="0" min="0"></label>
+      <label>Type<select class="opd20-dmg-type">{{#each damageTypes}}<option value="{{this}}">{{this}}</option>{{/each}}</select></label>
+      <button type="button" data-op="applyDamage">Take Damage (DR &amp; Resistances applied)</button>
+      <label>Heal<input type="number" class="opd20-heal-amount" value="0" min="0"></label>
+      <button type="button" data-op="heal">Heal HP</button>
+    </div>
+    <p class="opd20-hint">Rulebook p.14/p.172: subtract DR from physical damage first, then the matching resistance (Corrosive, Cold, Electric, Energy, Heat, Sonic). Negative resistances increase damage.</p>
+  </fieldset>
+  <h3 class="opd20-h3">Weapons</h3>
+  {{#if weapons}}
+  <div class="opd20-table">
+    {{#each weapons}}
+    <div class="opd20-row">
+      <button type="button" class="opd20-row-main" data-op="open" data-key="{{id}}"><img src="{{img}}" alt=""> {{name}} <small>{{system.category}} · {{system.dmg}} · crit {{system.critRange}}/{{system.critMult}}</small></button>
+      <button type="button" data-op="attack" data-item="{{id}}">Attack {{attackTotal}}</button>
+      <button type="button" data-op="damage" data-item="{{id}}">Damage {{system.dmg}}</button>
+      {{#if ../editable}}<button type="button" data-op="delete" data-key="{{id}}" title="Delete">✕</button>{{/if}}
+    </div>
+    {{/each}}
+  </div>
+  {{else}}<p class="opd20-hint">No weapons yet — add one in Gear &amp; Feats.</p>{{/if}}
+  <div class="opd20-actions">
+    <button type="button" data-op="unarmedAttack">🥊 Unarmed Strike attack</button>
+    <button type="button" data-op="damage" data-formula="{{unarmedFormula}}" data-label="Unarmed Strike — Damage">🥊 Unarmed Damage · {{unarmedFormula}}</button>
+  </div>
+  <h3 class="opd20-h3">Armor</h3>
+  {{#if armors}}
+    {{#each armors}}
+    <div class="opd20-row">
+      <button type="button" class="opd20-row-main" data-op="open" data-key="{{id}}"><img src="{{img}}" alt=""> {{name}} <small>{{system.armorType}} · Def +{{system.defBonus}} · Max DEX +{{system.maxDexBonus}} · ACP {{system.armPenalty}} · Speed {{system.speedPenalty}} ft</small></button>
+      <label class="opd20-check"><input type="checkbox" name="system.items.{{id}}.equipped" {{#if system.equipped}}checked{{/if}}> Equipped</label>
+      {{#if ../editable}}<button type="button" data-op="delete" data-key="{{id}}">✕</button>{{/if}}
+    </div>
+    {{/each}}
+  {{else}}<p class="opd20-hint">No armor. Add armor in Gear &amp; Feats and equip it — Defense bonus, resistances and speed adjustment apply automatically.</p>{{/if}}
+  <fieldset class="opd20-panel"><legend>Active Effects &amp; Conditions</legend>
+    {{{effectsList}}}
+    <p class="opd20-hint">Manage buffs/debuffs via the Effects tab on the sheet frame (Foundry 14 Active Effects).</p>
+  </fieldset>
+</section>
+{{else}}
+<section class="tab-panel" data-panel="combat"><p class="opd20-hint">Item details are on the Main tab.</p></section>
+{{/if}}

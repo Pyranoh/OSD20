@@ -1,0 +1,46 @@
+{{#if isCharacter}}
+<section class="tab-panel" data-panel="skills">
+  <h3 class="opd20-h3">Primary Skills <span>— everyone has these (p.152). Favored start at Rank 4, others at Rank 1. Defense &amp; Initiative use the higher of DEX/INT.</span></h3>
+  <div class="opd20-skills">
+    {{#each primarySkills}}
+    <div class="opd20-skill-row {{#if isSave}}opd20-save{{/if}}">
+      <button type="button" class="opd20-skill-roll" data-op="primary" data-key="{{key}}">{{total}}</button>
+      <span class="opd20-skill-name">{{label}}{{#if isSave}} <small class="opd20-save-tag">SAVE</small>{{/if}}</span>
+      <label>Rank<input type="number" name="system.skills.primary.{{key}}.rank" data-dtype="Number" value="{{rank}}"></label>
+      <label>Primary<select name="system.skills.primary.{{key}}.attributePrimary">{{#each attrOptions}}<option value="{{key}}" {{#if primarySelected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Secondary<select name="system.skills.primary.{{key}}.attributeSecondary"><option value="">—</option>{{#each attrOptions}}<option value="{{key}}" {{#if secondarySelected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Misc<input type="number" name="system.skills.primary.{{key}}.misc" data-dtype="Number" value="{{misc}}"></label>
+      {{#if hasCategory}}<label class="opd20-wide-skill">Weapon Category<input type="text" name="system.skills.primary.{{key}}.category" value="{{category}}" placeholder="Chosen weapon (proficient)"></label>{{/if}}
+      <label class="opd20-check"><input type="checkbox" name="system.skills.primary.{{key}}.favored" {{#if favored}}checked{{/if}}> Favored</label>
+    </div>
+    {{/each}}
+  </div>
+  <h3 class="opd20-h3">Secondary Skills <span>— unlocked by Class/Career (p.154). Armor check penalty applies to STR/DEX secondary skills.</span></h3>
+  {{#if secondarySkills}}
+  <div class="opd20-skills">
+    {{#each secondarySkills}}
+    <div class="opd20-skill-row">
+      <button type="button" class="opd20-skill-roll" data-op="secondary" data-key="{{key}}">{{total}}</button>
+      <span class="opd20-skill-name">{{label}}</span>
+      <label>Rank<input type="number" name="system.skills.secondary.{{key}}.rank" data-dtype="Number" value="{{rank}}"></label>
+      <label>Attribute<select name="system.skills.secondary.{{key}}.attribute">{{#each attributeOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Misc<input type="number" name="system.skills.secondary.{{key}}.misc" data-dtype="Number" value="{{misc}}"></label>
+      <label class="opd20-check"><input type="checkbox" name="system.skills.secondary.{{key}}.favored" {{#if favored}}checked{{/if}}> Favored</label>
+      {{#if ../editable}}<button type="button" data-op="removeSecondary" data-key="{{key}}" title="Remove skill">✕</button>{{/if}}
+    </div>
+    {{/each}}
+  </div>
+  {{else}}<p class="opd20-hint">No secondary skills unlocked yet.</p>{{/if}}
+  {{#if editable}}
+  <div class="opd20-addline">
+    <select class="opd20-secondary-select">{{#each catalogRemaining}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
+    <button type="button" data-op="addSecondary">+ Unlock Secondary Skill</button>
+  </div>
+  {{/if}}
+  <p class="opd20-hint">Check = 1d20 + Rank + Attribute Modifier + Misc. Leveling: favored +1 rank every level (start 4), non-favored +1 rank every 2 levels (start 1). Six favored secondary skills at creation.</p>
+</section>
+{{else if isShip}}
+<section class="tab-panel" data-panel="skills"><p class="opd20-hint">Ships use the Klabautermann level instead of skills — see the Main tab.</p></section>
+{{else}}
+<section class="tab-panel" data-panel="skills"><p class="opd20-hint">See the Main tab for this item's values.</p></section>
+{{/if}}

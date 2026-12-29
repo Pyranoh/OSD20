@@ -1,26 +1,218 @@
-.opd20 .logbook {overflow:auto; padding:12px; font-size:14px; container-type:inline-size}
-.opd20 .logbook header,.opd20 .line {display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.opd20 .logbook header {border-bottom:3px double #b68b49;padding-bottom:12px}
-.opd20 .logbook header div,.opd20 .line>:first-child {flex:1}
-.opd20 .logbook header img {width:70px;height:70px;object-fit:cover;cursor:pointer;border:2px solid #b68b49;border-radius:50%}
-.opd20 .logbook small {letter-spacing:.18em}
-.opd20 .logbook header input {font:bold 23px Georgia;height:38px}
-.opd20 .entries,.opd20 .stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:12px 0}
-.opd20 .stats {grid-template-columns:repeat(3,1fr);text-align:center}
-.opd20 .stats input {font-weight:bold;text-align:center}
-.opd20 .stats button {width:100%;margin-top:4px;background:#193e51;color:white}
-.opd20 .logbook details,.opd20 .wide {grid-column:1/-1}
-.opd20 .logbook summary {background:#193e51;color:#ffe4ae;cursor:pointer;padding:7px 10px;font:bold 16px Georgia;margin:5px 0}
-.opd20 .logbook textarea {width:100%;min-height:75px}
-.opd20 .logbook input {width:100%;margin-top:4px}
-.opd20 .entries .entries {padding-left:12px;border-left:2px solid #b68b49}
-.opd20 .logbook .probe {display:grid;grid-template-columns:1.5fr .65fr 1.4fr .65fr 1fr;align-items:end;gap:7px;padding:7px 0;border-bottom:1px solid #b68b4966}
-.opd20 .probe strong {align-self:center}
-.opd20 .probe select {width:100%;margin-top:4px}
-.opd20 .vitals {align-items:end;grid-template-columns:repeat(4,1fr)}
-.opd20 .line {flex-wrap:wrap}
-.opd20 .line button {white-space:normal;height:auto;min-height:32px}
-@container (max-width:500px) {
-  .opd20 .logbook .probe,.opd20 .vitals {grid-template-columns:1fr 1fr}
-  .opd20 .probe strong {grid-column:1/-1}
+/* OP D20 1.0 — Wanted poster meets ship's logbook.
+   Palette: aged parchment #f3e5c3, deep sea ink #142c3a, compass brass #b68b49,
+   wanted red #8e2f26, logbook teal #1d5c63. Type: Georgia serif display, system sans body. */
+.opd20 {
+  --op-parchment: #f3e5c3;
+  --op-parchment-dark: #e8d5a8;
+  --op-ink: #142c3a;
+  --op-brass: #b68b49;
+  --op-red: #8e2f26;
+  --op-teal: #1d5c63;
+  --op-paper-line: rgba(20, 44, 58, 0.14);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--op-ink);
+}
+.opd20 .window-content {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(182, 139, 73, 0.18), transparent 55%),
+    linear-gradient(180deg, #f7ecd0 0%, var(--op-parchment) 45%, var(--op-parchment-dark) 100%);
+  padding: 0;
+}
+.opd20 form { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.opd20 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 14px 16px; }
+
+/* ---------- Header: wanted poster ---------- */
+.opd20-header {
+  display: flex; gap: 14px; align-items: stretch;
+  padding: 14px 16px 10px;
+  border-bottom: 3px double var(--op-brass);
+  background: linear-gradient(180deg, rgba(255, 250, 235, 0.75), rgba(255, 250, 235, 0.25));
+}
+.opd20-wanted {
+  flex: 0 0 118px; text-align: center;
+  background: #fbf3da; border: 2px solid var(--op-ink);
+  box-shadow: 3px 3px 0 rgba(20, 44, 58, 0.25);
+  padding: 6px 6px 8px; transform: rotate(-1.2deg);
+}
+.opd20-wanted-label {
+  font: 900 22px Georgia, serif; letter-spacing: 0.22em; color: var(--op-red);
+  border-bottom: 2px solid var(--op-red); margin-bottom: 6px; padding-bottom: 2px;
+}
+.opd20-portrait {
+  width: 104px; height: 104px; object-fit: cover; display: block; margin: 0 auto;
+  border: 1px solid var(--op-ink); cursor: pointer; background: #d9c48f;
+}
+.opd20-wanted .opd20-type, .opd20-type {
+  display: inline-block; margin-top: 5px; font: 700 10px Georgia, serif;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--op-teal);
+}
+.opd20-header-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.opd20-name {
+  font: 700 26px Georgia, serif; color: var(--op-ink);
+  background: transparent; border: none; border-bottom: 1px dashed var(--op-brass);
+  padding: 2px 2px 4px; width: 100%;
+}
+.opd20-name:focus { outline: none; border-bottom-color: var(--op-teal); background: rgba(255,255,255,0.35); }
+.opd20-item-header { align-items: center; }
+.opd20-item-header .opd20-portrait { width: 64px; height: 64px; }
+.opd20-subgrid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px 12px;
+}
+.opd20 label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: #3d4b55; display: flex; flex-direction: column; gap: 2px; }
+.opd20 input[type="text"], .opd20 input[type="number"], .opd20 select, .opd20 textarea {
+  background: rgba(255, 253, 245, 0.85);
+  border: 1px solid rgba(20, 44, 58, 0.35); border-radius: 3px;
+  padding: 3px 6px; font: 13px "Segoe UI", system-ui, sans-serif; color: var(--op-ink);
+}
+.opd20 input:focus, .opd20 select:focus, .opd20 textarea:focus { outline: 2px solid rgba(29, 92, 99, 0.55); outline-offset: 1px; }
+.opd20 .opd20-check { flex-direction: row; align-items: center; gap: 6px; font-weight: 600; }
+
+/* ---------- Tabs ---------- */
+.opd20-tabs {
+  display: flex; gap: 2px; padding: 8px 14px 0;
+}
+.opd20-tabs button {
+  flex: 1; font: 700 13px Georgia, serif; letter-spacing: 0.08em;
+  background: rgba(20, 44, 58, 0.12); color: var(--op-ink);
+  border: 1px solid rgba(20, 44, 58, 0.35); border-bottom: none;
+  border-radius: 6px 6px 0 0; padding: 7px 4px; cursor: pointer;
+}
+.opd20-tabs button:hover { background: rgba(182, 139, 73, 0.35); }
+.opd20-tabs button.active { background: #fff8e6; color: var(--op-red); box-shadow: inset 0 -3px 0 var(--op-red); }
+.tab-panel { display: none; padding-top: 12px; }
+.tab-panel.active { display: block; animation: opd20-in 0.18s ease-out; }
+@keyframes opd20-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .opd20 .tab-panel.active { animation: none; } }
+
+/* ---------- Shared layout ---------- */
+.opd20-parchment {
+  background: rgba(255, 250, 235, 0.6); border: 1px solid var(--op-brass); border-radius: 6px;
+  padding: 12px; box-shadow: inset 0 0 24px rgba(182, 139, 73, 0.25);
+}
+.opd20-vitals { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin-bottom: 12px; }
+.opd20-hp-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; align-content: start; }
+.opd20-hp-wrap small { grid-column: 1 / -1; color: #5a4632; }
+.opd20-vital-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; align-content: start; }
+.opd20-hpbar, .opd20-xp-track {
+  grid-column: 1 / -1; height: 12px; border: 1px solid var(--op-ink); border-radius: 6px;
+  background: rgba(20, 44, 58, 0.18); overflow: hidden;
+}
+.opd20-hpbar-fill { height: 100%; background: linear-gradient(90deg, #7a1f18, #b03a2c); transition: width 0.25s; }
+.opd20-xp-track { flex: 1; }
+.opd20-xp-fill { height: 100%; background: linear-gradient(90deg, var(--op-teal), #3aa79b); transition: width 0.25s; }
+.opd20-xpbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.opd20-xpbar label { width: 170px; }
+.opd20-xpbar button { white-space: nowrap; }
+.opd20 button {
+  font: 600 12px "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fdf6df, #ecd9a8);
+  border: 1px solid rgba(20, 44, 58, 0.5); border-radius: 4px;
+  padding: 5px 10px; cursor: pointer; color: var(--op-ink);
+}
+.opd20 button:hover { background: linear-gradient(180deg, #fffbe9, #f4e3b4); border-color: var(--op-teal); }
+.opd20 button:focus-visible { outline: 2px solid var(--op-teal); outline-offset: 1px; }
+.opd20-h3 {
+  font: 700 17px Georgia, serif; color: var(--op-ink);
+  border-bottom: 2px solid var(--op-brass); padding-bottom: 3px; margin: 18px 0 10px;
+}
+.opd20-h3 span { font: italic 400 11px Georgia, serif; color: #6b543a; letter-spacing: 0; }
+.opd20-hint { font-size: 12px; color: #5a4632; line-height: 1.45; }
+.opd20-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.opd20-panel { border: 1px solid var(--op-brass); border-radius: 6px; padding: 10px 12px 12px; margin: 0 0 12px; background: rgba(255, 250, 235, 0.45); }
+.opd20-panel legend { font: 700 13px Georgia, serif; color: var(--op-teal); padding: 0 6px; }
+.opd20-panel label { margin-bottom: 6px; }
+.opd20-wide { display: block; margin-bottom: 10px; }
+.opd20-wide-skill { grid-column: 1 / -1; }
+.opd20-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.opd20-addline { display: flex; gap: 8px; align-items: end; margin: 12px 0; }
+.opd20-addline select { flex: 1; }
+
+/* ---------- Attributes ---------- */
+.opd20-attributes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 6px; }
+.opd20-attr {
+  background: rgba(255, 250, 235, 0.7); border: 1px solid var(--op-ink); border-radius: 8px;
+  padding: 8px 10px; text-align: center; box-shadow: 2px 2px 0 rgba(20, 44, 58, 0.18);
+}
+.opd20-attr-abbr { display: block; font: 900 20px Georgia, serif; color: var(--op-red); letter-spacing: 0.06em; }
+.opd20-attr-name { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3d4b55; margin-bottom: 4px; }
+.opd20-attr input { width: 100%; text-align: center; font-size: 16px; font-weight: 700; }
+.opd20-attr small { font-size: 10px; color: #6b543a; text-transform: uppercase; letter-spacing: 0.06em; }
+.opd20-attr-mod {
+  display: block; width: 100%; margin-top: 4px; font: 900 20px Georgia, serif;
+  background: var(--op-ink); color: #ffe4ae; border-radius: 50%; aspect-ratio: 1; max-width: 52px; margin-inline: auto;
+}
+.opd20-attr-mod:hover { background: var(--op-teal); color: #fff; }
+.opd20-attr-val, .opd20-attr-bonus { margin-bottom: 0; }
+.opd20-resistances { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 8px; }
+.opd20-resistances label { width: 104px; }
+.opd20-derived { color: var(--op-teal); font-weight: 700; align-self: end; }
+
+/* ---------- Combat ---------- */
+.opd20-combat-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.opd20-combat-tile {
+  background: var(--op-ink); color: #f3e5c3; border-radius: 8px; padding: 10px; text-align: center;
+  display: flex; flex-direction: column; gap: 4px; align-items: center;
+}
+.opd20-combat-tile small { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #b68b49; }
+.opd20-combat-tile strong { font: 900 28px Georgia, serif; }
+.opd20-combat-tile button { font-size: 11px; }
+.opd20-dmgbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.opd20-dmgbar label { width: 130px; }
+.opd20-table { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.opd20-row {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255, 250, 235, 0.65); border: 1px solid rgba(20, 44, 58, 0.3);
+  border-radius: 5px; padding: 6px 8px;
+}
+.opd20-row-main { flex: 1; display: flex; align-items: center; gap: 8px; text-align: left; background: transparent; border: none; font-weight: 700; }
+.opd20-row-main:hover { background: rgba(182, 139, 73, 0.25); }
+.opd20-row-main img { width: 30px; height: 30px; border-radius: 3px; object-fit: cover; border: 1px solid rgba(20,44,58,0.4); }
+.opd20-row-main small { font-weight: 400; color: #5a4632; }
+.opd20-feat-cat { font-style: normal; font-weight: 800; padding: 1px 6px; border-radius: 8px; color: #fff; background: var(--op-teal); }
+.cat-DAMAGE { background: var(--op-red); } .cat-DEBUFF { background: #5b3a6e; }
+.cat-CRAFTING { background: #8a5a1e; } .cat-STANCE { background: #27548a; }
+.cat-"SKILL BONUS" { background: #2e7d4f; } .cat-"STAT BONUS" { background: #946b00; }
+
+/* ---------- Skills ---------- */
+.opd20-skills { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+.opd20-skill-row {
+  display: grid; grid-template-columns: 46px 1.4fr 0.7fr 1fr 1fr 0.6fr auto auto;
+  gap: 6px; align-items: end; padding: 6px 8px;
+  background: rgba(255, 250, 235, 0.55); border: 1px solid var(--op-paper-line); border-radius: 5px;
+}
+.opd20-skill-row.opd20-save { border-left: 4px solid var(--op-red); }
+.opd20-save-tag { background: var(--op-red); color: #fff; font-size: 9px; padding: 1px 5px; border-radius: 6px; letter-spacing: 0.08em; }
+.opd20-skill-roll {
+  font: 900 17px Georgia, serif; background: var(--op-ink); color: #ffe4ae;
+  border-radius: 50%; width: 44px; height: 44px; padding: 0;
+}
+.opd20-skill-roll:hover { background: var(--op-teal); color: #fff; }
+.opd20-skill-name { font: 700 14px Georgia, serif; align-self: center; }
+.opd20-skill-row label { font-size: 10px; }
+
+/* ---------- Ship ---------- */
+.opd20-klabautermann { background: rgba(29, 92, 99, 0.12); border-color: var(--op-teal); }
+.opd20-ship-feats { list-style: none; margin: 4px 0 10px; padding: 0; font-size: 13px; }
+.opd20-ship-feats li { padding: 2px 0; border-bottom: 1px dotted rgba(20,44,58,0.3); }
+.opd20-fruit-panel { border-color: var(--op-red); }
+
+/* ---------- Editors (prosemirror) ---------- */
+.opd20 .editor { min-height: 90px; background: rgba(255, 253, 245, 0.8); border: 1px solid rgba(20,44,58,0.35); border-radius: 4px; padding: 6px 8px; }
+.opd20 .prosemirror { min-height: 80px; }
+
+/* ---------- Responsive (sheet window can be narrow) ---------- */
+@container (max-width: 560px) {
+  .opd20-attributes { grid-template-columns: repeat(2, 1fr); }
+  .opd20-combat-stats { grid-template-columns: repeat(2, 1fr); }
+  .opd20-vitals, .opd20-grid2 { grid-template-columns: 1fr; }
+  .opd20-header { flex-direction: column; align-items: center; }
+  .opd20-skill-row { grid-template-columns: 46px 1fr 0.7fr; }
+  .opd20-skill-row .opd20-wide-skill { grid-column: auto; }
+}
+@media (max-width: 640px) {
+  .opd20-attributes { grid-template-columns: repeat(2, 1fr); }
+  .opd20-combat-stats { grid-template-columns: repeat(2, 1fr); }
+  .opd20-vitals, .opd20-grid2 { grid-template-columns: 1fr; }
+  .opd20-header { flex-wrap: wrap; }
+  .opd20-skill-row { grid-template-columns: 46px 1fr 0.7fr; }
 }
