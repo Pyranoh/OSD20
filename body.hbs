@@ -19,12 +19,13 @@
   {{/each}}
 {{/inline}}
 <header><img src="{{doc.img}}" data-edit="img" data-action="editImage" alt=""><div><small>Ocean Sovereigns D20 · {{sheetType}}</small><input name="name" value="{{doc.name}}" aria-label="Name" required>{{#if topline}}<p>{{topline}}</p>{{/if}}</div></header>
+{{#if references.length}}<details class="gl-sheet-section gl-source-details" data-section="book-sources" {{#unless actorSheet}}open{{/unless}}><summary>Book references</summary><ul>{{#each references}}<li>{{line}}</li>{{/each}}</ul></details>{{/if}}
 {{#if actorSheet}}
 {{#*inline "itemRows"}}
 {{#each items}}
 <div class="line op-item{{#if @root.editable}}{{#unless ../quick}} draggable{{/unless}}{{/if}}" {{#unless ../quick}}draggable="{{@root.editable}}" data-item-id="{{id}}"{{/unless}}>
   <img src="{{img}}" alt="" class="op-item-icon">
-  <button type="button" class="gl-item-name" data-op="open" data-key="{{id}}">{{name}}{{#unless ../quick}}{{#if quantity}} <small>×{{quantity}}</small>{{/if}}{{/unless}}</button>
+  <button type="button" class="gl-item-name" data-op="open" data-key="{{id}}" title="{{sourceHint}}">{{name}}{{#unless ../quick}}{{#if quantity}} <small>×{{quantity}}</small>{{/if}}{{/unless}}</button>
   {{#if equipped}}<span class="gl-equipped">Equipped</span>{{/if}}
   {{#if ../attacks}}
     {{#if weapon}}<button type="button" data-op="attack" data-item="{{id}}">Attack</button>{{/if}}
@@ -44,7 +45,7 @@
 {{#*inline "compactChecks"}}
   {{#each this}}
   <div class="probe gl-check-row">
-    <strong>{{label}}{{#if favored}} ★{{/if}}</strong>
+    <strong title="{{sourceHint}}">{{label}}{{#if favored}} ★{{/if}}</strong>
     <label>Rank<input name="{{@root.skillPath}}.{{key}}.rank" type="number" data-dtype="Number" value="{{rank}}"></label>
     {{#if hasAttribute}}
       <label>Attribute<select name="{{@root.skillPath}}.{{key}}.attribute.primary">
@@ -127,7 +128,7 @@
   </nav>
   <div data-gl-panel="combat" role="tabpanel">
     <section class="gl-sheet-section op-inventory">
-      <h3>Weapon Attacks</h3>
+      <h3>Weapon Attacks</h3><p class="gl-book-note">{{combatReference}}</p>
       {{#if combatWeapons.length}}{{> itemRows items=combatWeapons attacks=true quick=true}}{{else}}<p class="gl-empty">No weapons. Drop a weapon on the sheet or add one under Equipment.</p>{{/if}}
     </section>
     <section class="gl-sheet-section">
@@ -141,11 +142,11 @@
     </section>
     <section class="gl-sheet-section"><h3>Secondary Skills</h3>
       {{#each secondary}}
-        <div class="probe gl-secondary-row"><strong>{{label}}{{#if favored}} ★{{/if}}</strong><span>Rank {{rank}}</span><button type="button" data-op="secondary" data-key="{{index}}">d20 {{numberFormat bonus sign=true decimals=0}}</button></div>
+        <div class="probe gl-secondary-row"><strong title="{{sourceHint}}">{{label}}{{#if favored}} ★{{/if}}</strong><span>Rank {{rank}}</span><button type="button" data-op="secondary" data-key="{{index}}">d20 {{numberFormat bonus sign=true decimals=0}}</button></div>
       {{/each}}
       {{#each embeddedSkills}}
         <div class="probe gl-secondary-row{{#if @root.editable}} draggable{{/if}}" draggable="{{@root.editable}}" data-item-id="{{id}}">
-          <button type="button" class="gl-item-name" data-op="open" data-key="{{id}}">{{name}}{{#if favored}} ★{{/if}}</button>
+          <button type="button" class="gl-item-name" data-op="open" data-key="{{id}}" title="{{sourceHint}}">{{name}}{{#if favored}} ★{{/if}}</button>
           <span>Rank {{rank}}</span><button type="button" data-op="training" data-item="{{id}}">d20 {{numberFormat bonus sign=true decimals=0}}</button>
           {{#if @root.editable}}<button type="button" data-op="delete" data-key="{{id}}" aria-label="Delete {{name}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>{{/if}}
         </div>
@@ -236,9 +237,7 @@
 {{#if damage}}<button type="button" data-op="damage">Roll Damage</button>{{/if}}
 </div>
 {{#if priceUnknown}}<p>No purchase price is listed in the rulebook. Set a campaign price after importing this item.</p>{{/if}}
-<div class="op-rule-link">
-<label>Rulebook Page <input name="system.rulePage" type="number" data-dtype="Number" min="1" value="{{rulePage}}"></label>
-<button type="button" data-op="rulebook">Open PDF Rulebook</button></div>
+<details class="gl-sheet-section gl-source-details" data-section="manual-source"><summary>Reference settings</summary><label>PDF page override <input name="system.rulePage" type="number" data-dtype="Number" min="2" max="195" value="{{rulePage}}"></label></details>
 <div class="op-advanced"><h3>Item Details</h3><div class="entries">{{> rows fields}}</div></div>
 {{/if}}
 </section>

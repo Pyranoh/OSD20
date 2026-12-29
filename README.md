@@ -8,7 +8,7 @@ Place this checkout in your Foundry user-data directory as Data/systems/ocean-so
 
 The Actors directory includes PC, NPC, ship, and encounter creation tools. The Compendium Packs sidebar contains 19 packs under Ocean Sovereigns D20 Compendium and Ocean Sovereigns D20: Bestiary & Sea Legends. These include Power Fruits, vehicles, setting journals, 26 creatures, 16 legends, and linked roll tables.
 
-The project contains system code and package assets. It does not include world data, credentials, or the source rulebook PDF. For licensed personal use, the local Book link expects assets/OP_D20_2.0.1.pdf; do not commit that file.
+The project contains system code and package assets. It does not include world data, credentials, or the source rulebook PDF. Book references are shown in English as Ocean Sovereigns D20 · PDF page(s) · Section, using physical pages of the source edition. There is no PDF button or bundled PDF. Original campaign material is marked separately.
 
 Run node test.mjs to validate the system. Foundry runtime checks were run against version 14.371. The included combat benchmark models dice and damage, not movement, ship structure damage, or conditional powers.
 

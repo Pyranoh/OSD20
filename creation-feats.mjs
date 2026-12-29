@@ -447,7 +447,7 @@ export function createFeatItems(ids=[],granted=[],state={}) {
     const feat=candidates.find(f=>scoped(f,state))??candidates[0];
     const page=Number(raw?.page)||feat?.page||18;
     const fallback=raw?.label??raw?.name??String(raw);
-    const desc=raw?.description??raw?.notes??`Rules reference: OP D20 2.0.1, PDF page ${page}.`;
+    const desc=raw?.description??raw?.notes??`Rules reference: Ocean Sovereigns D20 · PDF page ${page}.`;
     const current=(copies[id]??0)+1;
     copies[id]=current;
     let label=raw?.label??feat?.label??translations[id]??fallback;

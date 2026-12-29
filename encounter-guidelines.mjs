@@ -1,7 +1,7 @@
-// Original GM worksheet for the OP D20 2.0.1 combat rules. English, importable JournalEntry sources.
+// Original GM worksheet for the Ocean Sovereigns D20 combat rules. English, importable JournalEntry sources.
 const p=(...lines)=>lines.map(x=>`<p>${x}</p>`).join("");
 const ul=(...lines)=>`<ul>${lines.map(x=>`<li>${x}</li>`).join("")}</ul>`;
-const source=(pages,body)=>body+p(`<strong>Rulebook:</strong> OP D20 2.0.1, PDF pp. ${pages}.`);
+const source=(pages,body)=>body+p(`<strong>Rulebook:</strong> Ocean Sovereigns D20, PDF pp. ${pages}.`);
 const homebrew=body=>p("<strong>Original GM advice:</strong> Not a published challenge rating, XP budget, or new combat rule.")+body;
 const sheets=[
  ["encounter-sizing","Encounter Sizing for the Grand Line",[

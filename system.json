@@ -11,7 +11,7 @@
       "name": "OP D20 — Foundry V14 rewrite"
     }
   ],
-  "version": "1.6.2",
+  "version": "1.6.3",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -62,7 +62,7 @@
       "name": "weapons",
       "label": "Weapons",
       "type": "Item",
-      "path": "packs/illustrated/weapons",
+      "path": "packs/references-163/weapons",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -75,7 +75,7 @@
       "name": "armor",
       "label": "Armor and Shields",
       "type": "Item",
-      "path": "packs/illustrated/armor",
+      "path": "packs/references-163/armor",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -88,7 +88,7 @@
       "name": "equipment",
       "label": "General Items and Career Kits",
       "type": "Item",
-      "path": "packs/illustrated/equipment",
+      "path": "packs/references-163/equipment",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -101,7 +101,7 @@
       "name": "advanced-equipment",
       "label": "Advanced Equipment, Dials and Shellcaster",
       "type": "Item",
-      "path": "packs/system-art/advanced-equipment",
+      "path": "packs/references-163/advanced-equipment",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -114,7 +114,7 @@
       "name": "feats",
       "label": "Feats",
       "type": "Item",
-      "path": "packs/system-art/feats",
+      "path": "packs/references-163/feats",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -127,7 +127,7 @@
       "name": "disadvantages",
       "label": "Disadvantages",
       "type": "Item",
-      "path": "packs/illustrated/disadvantages",
+      "path": "packs/references-163/disadvantages",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -140,7 +140,7 @@
       "name": "skills",
       "label": "Skills",
       "type": "Item",
-      "path": "packs/illustrated/skills",
+      "path": "packs/references-163/skills",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -153,7 +153,7 @@
       "name": "implants",
       "label": "Cyborg Implants",
       "type": "Item",
-      "path": "packs/illustrated/implants",
+      "path": "packs/references-163/implants",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -166,7 +166,7 @@
       "name": "creation-reference",
       "label": "Races, Classes and Careers",
       "type": "Item",
-      "path": "packs/system-art/creation-reference",
+      "path": "packs/references-163/creation-reference",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -179,7 +179,7 @@
       "name": "devil-fruits",
       "label": "Power Fruits",
       "type": "Item",
-      "path": "packs/system-art/devil-fruits",
+      "path": "packs/references-163/devil-fruits",
       "system": "ocean-sovereigns-d20",
       "banner": "systems/ocean-sovereigns-d20/assets/fruit-art/fruit-bazaar.webp",
       "ownership": {
@@ -192,7 +192,7 @@
       "name": "fruit-relics",
       "label": "Fruit-Bound Relics",
       "type": "Item",
-      "path": "packs/system-art/fruit-relics",
+      "path": "packs/references-163/fruit-relics",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -205,7 +205,7 @@
       "name": "ship-weapons",
       "label": "Ship Weapons",
       "type": "Item",
-      "path": "packs/illustrated/ship-weapons",
+      "path": "packs/references-163/ship-weapons",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -218,7 +218,7 @@
       "name": "ships",
       "label": "Ships and Vehicles",
       "type": "Actor",
-      "path": "packs/system-art/ships",
+      "path": "packs/references-163/ships",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -231,7 +231,7 @@
       "name": "rolltables",
       "label": "Random Tables",
       "type": "RollTable",
-      "path": "packs/system-art/rolltables",
+      "path": "packs/references-163/rolltables",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -244,7 +244,7 @@
       "name": "setting-journals",
       "label": "Setting Journals",
       "type": "JournalEntry",
-      "path": "packs/system-art/setting-journals",
+      "path": "packs/references-163/setting-journals",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -257,7 +257,7 @@
       "name": "faction-npcs",
       "label": "Faction NPCs",
       "type": "Actor",
-      "path": "packs/system-art/faction-npcs",
+      "path": "packs/references-163/faction-npcs",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -270,7 +270,7 @@
       "name": "tide-bestiary",
       "label": "Tide Bestiary",
       "type": "Actor",
-      "path": "packs/bestiary/tide-bestiary",
+      "path": "packs/references-163/tide-bestiary",
       "system": "ocean-sovereigns-d20",
       "banner": "systems/ocean-sovereigns-d20/assets/bestiary/tide-bestiary-banner.svg",
       "ownership": {
@@ -283,7 +283,7 @@
       "name": "sea-legends",
       "label": "Sea Legends",
       "type": "Actor",
-      "path": "packs/bestiary/sea-legends",
+      "path": "packs/references-163/sea-legends",
       "system": "ocean-sovereigns-d20",
       "banner": "systems/ocean-sovereigns-d20/assets/bestiary/sea-legends-banner.svg",
       "ownership": {
@@ -296,7 +296,7 @@
       "name": "bestiary-tables",
       "label": "Bestiary and Legend Tables",
       "type": "RollTable",
-      "path": "packs/bestiary/bestiary-tables",
+      "path": "packs/references-163/bestiary-tables",
       "system": "ocean-sovereigns-d20",
       "banner": "systems/ocean-sovereigns-d20/assets/bestiary/bestiary-tables-banner.svg",
       "ownership": {

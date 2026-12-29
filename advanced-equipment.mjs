@@ -1,4 +1,4 @@
-// Named equipment from OP D20 2.0.1, pp.127–142. No prices or crafting
+// Named equipment from Ocean Sovereigns D20, pp.127–142. No prices or crafting
 // instructions inferred. These are inventory references, not automated effects.
 const groups=[
  [127,"Equipment Examples",["Elbaf Breastplate","Sea King Skin Tunic","Sea-stone Barricade","Flame Dial Imbued Crossbow","Freeze Dial Imbued Hammer","Bracers of the Kuja"]],
@@ -19,5 +19,5 @@ const groups=[
 export const advancedEquipment=groups.flatMap(([rulePage,category,names])=>names.map(name=>{
  const id=`ocean-sovereigns-d20-buch-advanced-${rulePage}-${name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`;
  return [id,{name,type:"equipment",system:{name,rulePage,category,quantity:1,equipped:false,
-  description:`${category} reference. Rules and effects: OP D20 2.0.1, PDF page ${rulePage}.`},flags:{"ocean-sovereigns-d20":{bookEquipment:id}}}];
+  description:`${category} reference. Rules and effects: Ocean Sovereigns D20 · PDF page ${rulePage}.`},flags:{"ocean-sovereigns-d20":{bookEquipment:id}}}];
 }));

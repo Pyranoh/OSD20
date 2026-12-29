@@ -1,3 +1,4 @@
+import {sourceLine} from "./rule-references.mjs";
 import {displayTerm,displayFields} from "./terminology.mjs";
 import {illustratePackRow,illustratePage,bannerFor} from "./artwork-covers.mjs";
 import {fruitRelicRows,fruitRelicJournals} from "./fruit-relic.mjs";
@@ -17,7 +18,7 @@ import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 
 const pack=(name,label,rows,type="Item")=>({name,label,type,rows});
-const note=(p)=>`Rules reference: OP D20 2.0.1, PDF page ${p}.`;
+const note=(p)=>sourceLine(p);
 const item=(name,type,rulePage,system={},flags={})=>({name,type,system:{name,rulePage,description:note(rulePage),...system},flags});
 const power=(name,page,description)=>item(name,"power",page,{description});
 const knownPrice=(src)=>{const copy=structuredClone(src);if(copy.system.price===null)delete copy.system.price;return copy;};
@@ -71,7 +72,7 @@ export const catalogPacks=[...ordinaryPacks,
  pack("setting-journals","Setting Journals",journals,"JournalEntry"),
  pack("faction-npcs","Faction NPCs",factionNpcRows,"Actor")];
 function stableId(key){return createHash("sha256").update("strawhat-d20:"+key.replaceAll("ocean-sovereigns-d20-buch-","op"+"d20-buch-")).digest("base64url").replace(/[^a-zA-Z0-9]/g,"").slice(0,16);}
-const PACK_PATHS={"weapons":"packs/illustrated/weapons","armor":"packs/illustrated/armor","equipment":"packs/illustrated/equipment","advanced-equipment":"packs/system-art/advanced-equipment","feats":"packs/system-art/feats","disadvantages":"packs/illustrated/disadvantages","skills":"packs/illustrated/skills","implants":"packs/illustrated/implants","creation-reference":"packs/system-art/creation-reference","devil-fruits":"packs/system-art/devil-fruits","fruit-relics":"packs/system-art/fruit-relics","ship-weapons":"packs/illustrated/ship-weapons","ships":"packs/system-art/ships","rolltables":"packs/system-art/rolltables","setting-journals":"packs/system-art/setting-journals","faction-npcs":"packs/system-art/faction-npcs"};
+const PACK_PATHS={"weapons":"packs/references-163/weapons","armor":"packs/references-163/armor","equipment":"packs/references-163/equipment","advanced-equipment":"packs/references-163/advanced-equipment","feats":"packs/references-163/feats","disadvantages":"packs/references-163/disadvantages","skills":"packs/references-163/skills","implants":"packs/references-163/implants","creation-reference":"packs/references-163/creation-reference","devil-fruits":"packs/references-163/devil-fruits","fruit-relics":"packs/references-163/fruit-relics","ship-weapons":"packs/references-163/ship-weapons","ships":"packs/references-163/ships","rolltables":"packs/references-163/rolltables","setting-journals":"packs/references-163/setting-journals","faction-npcs":"packs/references-163/faction-npcs"};
 export const packManifest=()=>catalogPacks.map(({name,label,type})=>({name,label:displayTerm(label),type,path:PACK_PATHS[name],system:"ocean-sovereigns-d20",banner:name==="devil-fruits"?"systems/ocean-sovereigns-d20/assets/fruit-art/fruit-bazaar.webp":bannerFor(name),ownership:{PLAYER:"OBSERVER",TRUSTED:"OBSERVER",ASSISTANT:"OWNER"}}));
 export function packDocuments(name,rows,version){
  const stats={coreVersion:"14.371",systemId:"ocean-sovereigns-d20",systemVersion:version,createdTime:null,modifiedTime:null,lastModifiedBy:null,compendiumSource:null,duplicateSource:null,exportSource:null};

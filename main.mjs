@@ -1,3 +1,5 @@
+import {RACE,CLASSES} from "./creation-rules.mjs";
+import {actorSources,itemSources,skillReference,normalizedReferenceText,sourceLine} from "./rule-references.mjs";
 import {displayFields,displayTerm} from "./terminology.mjs";
 import {registerSystemArtwork} from "./system-art.mjs";
 import defaults from "./defaults.mjs";
@@ -71,7 +73,7 @@ const legacyLabels = {
   Knoten:"knots",Tonnen:"tons"
 };
 const skillTitle = value => skillAliases[value] ?? String(value ?? "").replace(/^Wissen\s*\(/,"Knowledge (");
-const rulebook = "systems/ocean-sovereigns-d20/assets/OP_D20_2.0.1.pdf";
+
 const nums = x => Number.isFinite(Number(x)) ? Number(x) : 0;
 const arrayTotal = x => Array.isArray(x) ? x.reduce((n,v)=>n+nums(v),0) : 0;
 const bonuses = x => nums(x?.race)+nums(x?.size)+arrayTotal(x?.other);
@@ -187,7 +189,7 @@ function fields(source, path="system", ship=false) {
   });
 }
 function itemSummary(i) {
-  return {id:i.id,name:displayTerm(i.name),img:i.img,kind:i.type,type:title(i.type),damage:!!(i.system.dmg || i.system.damage && typeof i.system.damage==="string"),weapon:i.type==="weapon",canThrow:i.type==="weapon" && canThrow(i),skill:i.type==="skill",quantity:i.system.quantity,
+  return {id:i.id,name:displayTerm(i.name),sourceHint:itemSources(i)[0]?.line,img:i.img,kind:i.type,type:title(i.type),damage:!!(i.system.dmg || i.system.damage && typeof i.system.damage==="string"),weapon:i.type==="weapon",canThrow:i.type==="weapon" && canThrow(i),skill:i.type==="skill",quantity:i.system.quantity,
     equip:["armor","weapon"].includes(i.type),equipped:i.system.equipped,sort:i.sort ?? 0};
 }
 async function sendRoll(formula, source, flavor) {
@@ -243,7 +245,7 @@ function formatFruitCard(card){
   const feats=Array.isArray(card.featList)?card.featList:[];
   const titles=new Map(feats.map(f=>[f.id,f.title]));
   const labels={automatic:"Automatic", "automatic-exempt":"Automatic · cap exempt", "normal-purchase":"Normal purchase", "eligible-purchase":"Eligible fruit feat"};
-  return {...displayFields(card),family:displayTerm(card.family),common:displayTerm(card.common),starterRules:displayTerm(card.starterRules),form:displayTerm(card.form),progressionRules:card.progressionRules?.map(displayTerm),featList:feats.map(f=>({...displayFields(f),acquisitionLabel:labels[f.acquisition]??String(f.acquisition??"").replaceAll("-"," "),prerequisiteLabel:(f.requires??[]).map(k=>titles.get(k)??k).join(", ")}))};
+  return {...displayFields(card),family:displayTerm(card.family),common:displayTerm(card.common),starterRules:displayTerm(card.starterRules),form:displayTerm(card.form),progressionRules:card.progressionRules?.map(v=>normalizedReferenceText(displayTerm(v))),featList:feats.map(f=>({...displayFields(f),acquisitionLabel:labels[f.acquisition]??String(f.acquisition??"").replaceAll("-"," "),prerequisiteLabel:(f.requires??[]).map(k=>titles.get(k)??k).join(", ")}))};
 }
 function groupProfile(sheetFields){
   const groups=[
@@ -272,18 +274,18 @@ function sheet(Base, actor) {
       const labels = doc.type==="character" ? "PC" : doc.type==="npc" ? "NPC" : "SHIP / VEHICLE";
       const attrKeys = Object.keys(data.attributes ?? {});
       const embeddedSkillNames = new Set(actor ? Array.from(doc.items).filter(i=>i.type==="skill").map(i=>normalized(i.name)) : []);
-      const secondary = secondarySkills(data).map((row,index)=>row && typeof row === "object" ? ({index,label:skillTitle(row.label ?? row.name ?? row.key ?? "Skill"), bonus:skillTotal(row,data,undefined,armorOn(doc)), mirrored:embeddedSkillNames.has(normalized(row.label ?? row.name ?? row.key)), favored:row.favored,rank:row.rank ?? 0}) : null).filter(Boolean);
+      const secondary = secondarySkills(data).map((row,index)=>row && typeof row === "object" ? ({index,sourceHint:skillReference(row.key,row.label??row.name),label:skillTitle(row.label ?? row.name ?? row.key ?? "Skill"), bonus:skillTotal(row,data,undefined,armorOn(doc)), mirrored:embeddedSkillNames.has(normalized(row.label ?? row.name ?? row.key)), favored:row.favored,rank:row.rank ?? 0}) : null).filter(Boolean);
       const checks=Object.entries(prim).map(([key,row])=>({
         key,label:title(key),rank:row.rank,extra:row.extra,favored:row.favored,bonus:skillTotal(row,data,key,armorOn(doc)),
         hasAttribute:!autoAttributes.has(key),
         options:attrKeys.filter(stat=>!data.generated || stat===row.attribute.primary || stat===row.attribute.secondary).map(stat=>({stat,label:title(stat),selected:row.attribute.primary===stat})),
-        fixedAttribute:key==="def" ? ({ "dex-wis":"Higher of Dexterity or Wisdom", "dex-int-wis":"Highest of Dexterity, Intelligence or Wisdom" }[data.defenseMode] ?? "Higher of Dexterity or Intelligence") : key==="initiative" ? "Higher of Dexterity or Intelligence" : title(row.attribute.primary),
+        sourceHint:skillReference(key,row.label),fixedAttribute:key==="def" ? ({ "dex-wis":"Higher of Dexterity or Wisdom", "dex-int-wis":"Highest of Dexterity, Intelligence or Wisdom" }[data.defenseMode] ?? "Higher of Dexterity or Intelligence") : key==="initiative" ? "Higher of Dexterity or Intelligence" : title(row.attribute.primary),
         category:row.category,hasCategory:Object.hasOwn(row,"category")
       }));
       const inventory=actor ? Array.from(doc.items,itemSummary).sort((a,b)=>a.sort-b.sort) : [];
       const sheetFields=fields(data,"system",ship);
       return {...context,actorSheet:actor,ship,doc:{name:doc.documentName==="Item"?displayTerm(doc.name):doc.name,img:doc.img,type:doc.type,system:data},editable,sheetType:actor ? labels : title(doc.type),
-        weapon:doc.type==="weapon",canThrow:doc.type==="weapon" && canThrow(doc),skillItem:doc.type==="skill",rulePage:data.rulePage ?? 1,rulebook, priceUnknown:Boolean(doc.getFlag?.("ocean-sovereigns-d20","bookEquipment"))&&!Number(data.price), fruitCard:doc.type==="devilFruit"?formatFruitCard(doc.getFlag?.("ocean-sovereigns-d20","fruitDesign")):null, fruitRelic:doc.type==="weapon"?displayFields(doc.getFlag?.("ocean-sovereigns-d20","fruitRelic")):null, generated:!!data.generated,
+        weapon:doc.type==="weapon",canThrow:doc.type==="weapon" && canThrow(doc),skillItem:doc.type==="skill",rulePage:Number(data.rulePage)>1?data.rulePage:"",references:actor?actorSources(doc,{races:RACE,classes:CLASSES,shipChoices}):itemSources(doc),combatReference:sourceLine("152–153, 170–173","Primary Skills, Defending, Resistances and Combat"), priceUnknown:Boolean(doc.getFlag?.("ocean-sovereigns-d20","bookEquipment"))&&!Number(data.price), fruitCard:doc.type==="devilFruit"?formatFruitCard(doc.getFlag?.("ocean-sovereigns-d20","fruitDesign")):null, fruitRelic:doc.type==="weapon"?displayFields(doc.getFlag?.("ocean-sovereigns-d20","fruitRelic")):null, generated:!!data.generated,
         skillPath:doc.type==="npc" ? "system.primarySkills" : "system.skills.primary",
         combatChecks:checks.filter(row=>!savingThrows.has(row.key)),saveChecks:checks.filter(row=>savingThrows.has(row.key)),
         secondary:secondary.filter(s=>!s.mirrored), embeddedSkills:actor ? Array.from(doc.items).filter(i=>i.type==="skill").map(i=>({...itemSummary(i),name:skillTitle(i.name),bonus:skillTotal(i.system,data,undefined,armorOn(doc)),rank:i.system.rank,favored:i.system.favored})).sort((a,b)=>a.name.localeCompare(b.name,"en")) : [],
@@ -357,11 +359,6 @@ function sheet(Base, actor) {
         button.onclick = async () => {
           const {op,key} = button.dataset;
           if (op==="open") return doc.items.get(key)?.sheet.render({force:true});
-          if (op==="rulebook") {
-            const page=Math.max(1,Number(doc.system.rulePage ?? 1));
-            window.open(foundry.utils.getRoute(rulebook)+"#page="+page,"_blank","noopener");
-            return;
-          }
           if (!this.isEditable) return;
           try {
             if (op==="create") {

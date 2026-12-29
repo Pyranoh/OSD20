@@ -1,3 +1,4 @@
+import {sourceLine} from "./rule-references.mjs";
 import { RACES, CLASSES, CAREERS, FRUIT_TYPES } from "./catalog.mjs";
 import { DISADVANTAGES } from "./creation-feats.mjs";
 import { shipChoices } from "./ship-generator.mjs";
@@ -14,7 +15,7 @@ const safePart = /^[a-zA-Z0-9_-]+$/;
 const uuidPattern = /^Compendium\.ocean-sovereigns-d20\.[A-Za-z0-9_-]+\.Item\.[A-Za-z0-9]{16}$/;
 const id = (table, index = 0) => "GLRoll" + table.toString(36).padStart(3, "0") + index.toString(36).padStart(7, "0");
 const escape = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const rule = page => `<p>OP D20 2.0.1, PDF page ${page}.</p>`;
+const rule = page => "<p>"+sourceLine(page)+"</p>";
 const textRows = (names, page) => names.map(name => ({ name, description: rule(page) }));
 const text = (value) => `<p>${escape(value)}</p>`;
 const fruitTypeNotes = {

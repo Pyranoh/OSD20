@@ -19,7 +19,7 @@ test("English setting journals contain 11 importable entries with stable embedde
       assert.equal(page.text.format,1);
       assert.match(page.text.content,/^<(p|ul)>/);
       assert.equal(page.sort,(i+1)*1000);
-      assert.match(page.text.content,page.flags["ocean-sovereigns-d20"].settingPage==="original"?/Original campaign material/:/Setting reference: OP D20 2\.0\.1/);
+      assert.match(page.text.content,page.flags["ocean-sovereigns-d20"].settingPage==="original"?/Original campaign material/:/Ocean Sovereigns D20 . PDF pages?/);
     });
   }
   assert.equal(ids.size,11+27);

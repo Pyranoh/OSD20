@@ -136,7 +136,7 @@ export function chooseStartingItem(row){
  const id=String(row.id??item.uuid??item.id??src._id??"");
  const price=src.system?.price;
  if(!id||!Number.isSafeInteger(price)||price<0||(!row.book&&price===0&&!row.explicitFree&&src.flags?.["ocean-sovereigns-d20"]?.freeStartingGear!==true))return null;
- return {id,name:String(src.name??""),img:src.img,price,src,group:row.packLabel??"OP D20 2.0.1"};
+ return {id,name:String(src.name??""),img:src.img,price,src,group:row.packLabel??"Ocean Sovereigns D20"};
 }
 export function getShopping(d,records,npc=false){
  const selected=[],errors=[];

@@ -1,12 +1,12 @@
-// OP D20 2.0.1, PDF pp. 121–126. The equipment tables provide no purchase
+// Ocean Sovereigns D20, PDF pp. 121–126. The equipment tables provide no purchase
 // prices. null means a GM price is required, never a free item.
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const kindLabel={weapon:"Weapons",armor:"Armor and Shields",equipment:"Items"};
 function record(type,id,name,rulePage,system={}) {
   const fullId=`ocean-sovereigns-d20-buch-${type}-${slug(id)}`;
-  return Object.freeze({id:fullId,book:true,packLabel:`OP D20 2.0.1 · ${kindLabel[type]}`,item:Object.freeze({
+  return Object.freeze({id:fullId,book:true,packLabel:`Ocean Sovereigns D20 · ${kindLabel[type]}`,item:Object.freeze({
     type,name,system:Object.freeze({name,rulePage,price:null,quantity:1,equipped:false,
-      description:`Rules reference: OP D20 2.0.1, PDF page ${rulePage}.`,...system}),
+      description:`Rules reference: Ocean Sovereigns D20 · PDF page ${rulePage}.`,...system}),
     flags:Object.freeze({"ocean-sovereigns-d20":{bookEquipment:fullId}})
   })});
 }
@@ -107,7 +107,7 @@ const combat=[
 ];
 const swords=new Set(["rapier","shortsword","bastard-sword","cutlass","falchion","katana","longsword","scimitar",
  "curve-blade","greatsword","two-bladed-sword"]);
-const customDescription=(page,note)=>note?`${note} OP D20 2.0.1, PDF page ${page}.`:`Rules reference: OP D20 2.0.1, PDF page ${page}.`;
+const customDescription=(page,note)=>note?`${note} Ocean Sovereigns D20 · PDF page ${page}.`:`Rules reference: Ocean Sovereigns D20 · PDF page ${page}.`;
 const weapons=combat.flatMap(([group,category,page,list])=>list.map(([id,name,dmg,critical,melee,range=0,reqStr=0,reload=0,note])=>{
   const [a,b]=critical.split("/");
   return record("weapon",id,name,page,{category,type:swords.has(id)?"Sword":id.includes("shield")?"Shield":"",dmg,

@@ -1,7 +1,7 @@
 import {actorArtwork} from "./system-art.mjs";
 import { SHIP_TYPES } from "./catalog.mjs";
 
-// OP D20 2.0.1, pp.143–147. All distances in generated weapon documents are feet.
+// Ocean Sovereigns D20, pp.143–147. All distances in generated weapon documents are feet.
 const mini = {
   Waver: { topSpeed: 20, maxCrew: 1, fuel: 0.5, page: 146 },
   "Small Boat": { topSpeed: 6, maxCrew: 4, fuel: 2, page: 146 },
@@ -181,7 +181,7 @@ const check = (d, key, label) => `<label><input type="hidden" name="${key}" valu
 export function renderShipStep(step, draft = {}, items = []) {
   const hull = Object.hasOwn(shipChoices, draft.shipType ?? "") ? shipChoices[draft.shipType] : null;
   if (step === 0) {
-    return `<p>Vehicle profiles from OP D20 2.0.1, pp. 143 and 146.</p><div class="entries">${[
+    return `<p>Vehicle profiles from Ocean Sovereigns D20, pp. 143 and 146.</p><div class="entries">${[
       input(draft, "name", "Vehicle Name", "text", "required"),
       select(draft, "shipType", "Vehicle Type", { "": "Choose a type", ...hullNames }),
       input(draft, "crewCount", "Current Crew Size", "number", 'min="0"', 0),
