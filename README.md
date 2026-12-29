@@ -4,6 +4,9 @@ Ocean Sovereigns D20 is ready to play in Foundry VTT v14.
 
 It’s built for nautical fantasy, but you can adapt it to other d20 campaigns. Its special sauce is the mix of ship combat, crew play, and strange powers. Start with a simple one-shot, see what your crew gets up to, and have fun out there!
 
+<img width="879" height="844" alt="image" src="https://github.com/user-attachments/assets/c7ca157b-39f6-4c23-b5e0-c137775f7fd0" />
+
+
 ## Repository activity
 
 [![Stars](https://img.shields.io/github/stars/Pyranoh/OSD20?style=flat-square&label=Stars)](https://github.com/Pyranoh/OSD20/stargazers)
