@@ -130,10 +130,12 @@
     </header>
     <section class="osd-simple-status" aria-label="Health, turn and carrying capacity">
       <div class="osd-simple-hp">
+        <div class="osd-hp-fields">
         <label><span>HP</span><input aria-label="Current health" type="number" name="system.hp" data-dtype="Number" value="{{doc.system.hp}}"></label>
         <label><span>Max HP</span><input aria-label="Maximum health" type="number" name="system.hpMax" data-dtype="Number" value="{{doc.system.hpMax}}"></label>
         <div class="osd-nonlethal"><span title="Nonlethal damage">Nonlethal</span><strong aria-label="Accumulated nonlethal damage">{{nonlethal}}</strong></div>
         {{#if editable}}<button type="button" class="osd-hp-heal" data-op="rulesHeal" data-osd-text aria-label="Heal / Rest" title="Heal / Rest"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></button>{{/if}}
+        </div>
         <progress aria-label="Health remaining" max="{{healthBarMax}}" value="{{healthBarValue}}"></progress>
       </div>
       {{#if editable}}

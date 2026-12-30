@@ -262,3 +262,11 @@ test("Carry limit input sits below the label with a capped field height",async()
  assert.match(css,/\.osd-carry-capacity>label\{display:grid;[^}]*gap:4px/);
  assert.match(css,/\.osd-carry-capacity>label>input\{[\s\S]*?height:18px!important;max-height:18px!important/);
 });
+
+test("HP captions, HP values and healing use separate layout slots",async()=>{
+ const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+ const css=await readFile(new URL("captains-log.css",import.meta.url),"utf8");
+ assert.match(h,/class="osd-hp-fields"[\s\S]*Current health[\s\S]*Maximum health[\s\S]*data-op="rulesHeal"[\s\S]*<\/div>\s*<progress/);
+ assert.match(css,/--osd-card-label-row:14px;--osd-card-value-row:20px/);
+ assert.match(css,/osd-hp-fields>label>input[\s\S]*?height:18px!important;max-height:18px!important/);
+});
