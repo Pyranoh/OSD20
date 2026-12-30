@@ -1,6 +1,7 @@
-<section class="gl-wizard-body">
+<section class="gl-wizard-body osd-generator-shell">
+  <header class="osd-generator-hero"><div><span class="osd-generator-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i> TIDEGLASS / CREATION</span><h2>{{title}}</h2></div>{{#unless variantOpen}}<span class="osd-generator-badge">Step {{stepNumber}} of {{stepCount}}</span>{{else}}<span class="osd-generator-badge">Variants</span>{{/unless}}</header>
   <nav class="gl-tabs gl-wizard-steps" aria-label="Creation steps">
-    {{#each titles}}<span {{#if active}}class="active" aria-current="step"{{/if}}>{{label}}</span>{{/each}}
+    {{#each titles}}<span class="osd-step{{#if active}} active{{/if}}{{#if complete}} complete{{/if}}" {{#if active}}aria-current="step"{{/if}}><span class="osd-step-number" aria-hidden="true">{{ordinal}}</span><span class="osd-step-label">{{label}}</span></span>{{/each}}
   </nav>
   {{#if failures}}<p role="status">{{failures}} compendium pack(s) could not be read.</p>{{/if}}
   {{#if errors.length}}<ul class="gl-wizard-errors" role="alert">{{#each errors}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
@@ -22,7 +23,7 @@
       {{#if variantReady}}<button type="button" data-action="variantUse">Use This Variant</button>{{/if}}
     </footer>
   {{else}}
-    <div class="gl-wizard-scroll">{{{markup}}}</div>
+    <div class="gl-wizard-scroll osd-generator-page">{{{markup}}}</div>
     <footer class="gl-wizard-footer">
       <button type="button" data-action="variants">Generate Variants</button>
       {{#if showFaction}}<button type="button" data-action="factionTemplate">Faction Template</button>{{/if}}

@@ -166,7 +166,7 @@ export function registerGenerators(){
   get isLast(){return this.step===this.titles.length-1;}
   async _prepareContext(o){
     const c=await super._prepareContext(o);
-    return {...c,title:modes[this.mode],showFaction: this.mode==="npc"&&this.isGM,titles:this.titles.map((label,i)=>({label,active:i===this.step})),errors:this.errors,
+    return {...c,title:modes[this.mode],showFaction: this.mode==="npc"&&this.isGM,stepNumber:this.step+1,stepCount:this.titles.length,titles:this.titles.map((label,i)=>({label,ordinal:i+1,active:i===this.step,complete:i<this.step})),errors:this.errors,
       previous:this.step>0,last:this.isLast,failures:this.failures,variantOpen:Boolean(this.variantAnchor),
       variantNumber:(this.variantIndex??0)+1,variantReady:Boolean(this.variantCandidate),variantRepeat:this.variantRepeat,
       variantMarkup:this.variantCandidate?(this.mode==="ship"

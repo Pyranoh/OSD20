@@ -692,3 +692,53 @@
 .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log .osd-log-meta dl .osd-profile-row dt{font-variant-numeric:tabular-nums}
 .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log .osd-log-meta dl .osd-profile-row dd{text-align:right;font-variant-numeric:tabular-nums}
 .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log .osd-log-meta dl .osd-profile-row dd.osd-profile-missing{font-style:italic}
+
+/* Tideglass generator shell: match the character sheet without changing the generation rules. */
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log :is(p,li,a,summary,label,input,textarea,select,span,small,dt,dd){text-shadow:none!important;-webkit-text-stroke:0 transparent!important}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log :is(p,li,a,summary,label,input,textarea,select){font-family:var(--osd-sans,"Segoe UI",system-ui,sans-serif);color:var(--osd-log-ink,#29444b)!important}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log a{text-decoration:underline;text-underline-offset:2px}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell{--sea-ink:#18373b;--sea-navy:#122f3d;--sea-paper:#f2ecdd;--sea-gold:#eccaa1;--sea-rule:#c7b690;--sea-text:.875rem;flex:1;min-width:0;min-height:0;gap:8px;padding:10px;background:#102633;color:#eaf4ed;font-family:"Segoe UI",system-ui,sans-serif;font-size:var(--sea-text);container-type:inline-size}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(h2,h3,h4,label,p,dd,dt,button,summary){text-shadow:none!important}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .osd-generator-hero{display:flex;justify-content:space-between;align-items:center;gap:9px;min-width:0;padding:9px 13px;border:1px solid #6c8c8a;border-radius:10px;background:linear-gradient(112deg,#183d49,#102d3a);color:#eaf4ed}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .osd-generator-hero h2{margin:2px 0 0;font:700 clamp(1.05rem,3cqi,1.55rem)/1.16 Georgia,serif;color:#f1ddba;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .osd-generator-kicker{display:flex;gap:6px;align-items:center;font-size:.67rem;font-weight:800;letter-spacing:.1em;color:#aedeD8}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .osd-generator-badge{align-self:center;white-space:nowrap;padding:4px 8px;border:1px solid #9a896b;border-radius:6px;color:#edcf9f;font-size:.71rem;font-weight:750}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-wizard-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:4px;margin:0;padding:0;border:0}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-wizard-steps .osd-step{display:flex;align-items:center;gap:4px;min-width:0;padding:4px;border:1px solid #466a70;border-radius:7px;background:#193943;color:#d1e5e0;font-size:.72rem;line-height:1.07}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-wizard-steps .osd-step>span{padding:0;background:transparent;color:inherit;min-width:0;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-wizard-steps .osd-step>.osd-step-number{display:grid;place-items:center;flex:none;width:17px;height:17px;border-radius:5px;border:1px solid #749896;font-size:.66rem;font-variant-numeric:tabular-nums}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-wizard-steps .osd-step.complete{background:#1b444a;color:#def3e9}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-wizard-steps .osd-step.active{background:#ead3ab;border-color:#e8c994;color:#173a3a}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-wizard-steps .osd-step.active>.osd-step-number{border-color:#9c875f}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(.gl-wizard-scroll,.gl-encounter-scroll){flex:1 1 auto;min-height:0;max-height:none;overflow:auto;padding:9px;background:var(--sea-paper);color:var(--sea-ink);border:1px solid var(--sea-rule);border-radius:9px;scrollbar-color:#6f9289 #e4dcc8}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(.gl-wizard-scroll,.gl-encounter-scroll) :is(h3,h4,legend,summary,dt,label,p){color:var(--sea-ink)}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(.gl-wizard-scroll,.gl-encounter-scroll) :is(small,dd,.gl-encounter-note,.gl-encounter-enemy span,.gl-encounter-pcs label span){color:#395553}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(fieldset,.gl-encounter-review,.gl-encounter-metrics div,.gl-encounter-pcs label){min-width:0;background:#f9f4e8;border:1px solid #c8b997;border-radius:8px;color:var(--sea-ink)}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(fieldset,.gl-encounter-review){padding:8px;margin:5px 0}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(.gl-wizard-attributes>div,.gl-wizard-gear,.gl-encounter-enemy){border-color:#c9ba99}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(input:not([type=checkbox]):not([type=hidden]),select,textarea){
+ min-width:0;min-height:29px;max-width:100%;padding:3px 6px;border:1px solid #9cafad!important;border-radius:6px!important;
+ background:#fffaf0!important;color:var(--sea-ink)!important;font:500 var(--sea-text)/1.2 "Segoe UI",system-ui,sans-serif;
+}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(select option,input::placeholder){color:#395553}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(input[type=checkbox],input[type=range]){accent-color:#28746f}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(label,.gl-wizard-choice){font-weight:620;min-width:0;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(button,.gl-wizard-tools button){
+ height:auto;min-height:29px;max-width:100%;padding:4px 8px;border:1px solid #72938f!important;border-radius:7px!important;
+ background:#204a52!important;color:#f4f3e7!important;font-size:.79rem;line-height:1.18;white-space:normal;
+}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell button:hover:not(:disabled){background:#2b5d65!important}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell button:is([data-action=next],[data-action=finish],[data-action=generate],[data-action=create],[data-action=variantUse]){
+ background:var(--sea-gold)!important;color:#173638!important;border-color:#b59570!important;font-weight:800;
+}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell button:is([data-action=next],[data-action=finish],[data-action=generate],[data-action=create],[data-action=variantUse]):hover:not(:disabled){background:#f2d8ab!important}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(button,input,select,textarea,summary):focus-visible{outline:2px solid #368d82;outline-offset:2px;box-shadow:none}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(.gl-wizard-footer,.gl-encounter-footer){display:flex;justify-content:flex-end;align-items:center;gap:5px;flex-wrap:wrap;padding:6px;border:1px solid #496d72;border-radius:8px;background:#142f3b}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(.gl-wizard-footer,.gl-encounter-footer)>button{flex:0 1 auto}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(.gl-wizard-errors,.gl-encounter-error){background:#572e37!important;color:#fff4ee!important;border-color:#a96e79!important}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-encounter-controls{margin:0;gap:7px}
+.ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-encounter-pcs{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+@container(max-width:455px){
+ .ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(.gl-wizard-grid,.gl-encounter-controls,.gl-wizard-attributes,.gl-wizard-gear){grid-template-columns:minmax(0,1fr)}
+ .ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-wizard-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

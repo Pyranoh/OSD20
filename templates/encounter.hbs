@@ -1,10 +1,11 @@
-<section class="gl-encounter">
+<section class="gl-encounter osd-generator-shell">
+  <header class="osd-generator-hero"><div><span class="osd-generator-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i> TIDEGLASS / SESSION TOOLS</span><h2>{{#if single}}Faction NPC Template{{else}}Encounter Builder{{/if}}</h2></div><span class="osd-generator-badge">GM</span></header>
   {{#if single}}<p>Build one faction NPC using the ordinary Ocean Sovereigns D20 character rules. Faction changes the preset and equipment, not its power budget.</p>
   {{else}}<p>Choose your crew and target difficulty. This estimate uses Ocean Sovereigns D20 combat rules. It is <strong>not an official challenge rating or XP budget</strong>.</p>{{/if}}
   {{#each errors}}<p role="alert" class="gl-encounter-error">{{this}}</p>{{/each}}
   <div class="gl-encounter-scroll">
    <div class="gl-encounter-inputs">
-    <div class="gl-encounter-controls">
+    <fieldset class="osd-encounter-setup"><legend>{{#if single}}NPC Setup{{else}}Encounter Setup{{/if}}</legend><div class="gl-encounter-controls">
      <label>{{#if single}}NPC Name{{else}}Encounter Name{{/if}}<input name="name" value="{{data.name}}" maxlength="120" placeholder="Optional"></label>
      <label>Faction<select name="faction">{{#each factions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
      {{#if single}}
@@ -16,7 +17,7 @@
       <label>Maximum Enemies<input name="maxEnemies" type="number" min="1" max="8" value="{{data.maxEnemies}}"></label>
       <label class="gl-encounter-rest"><input name="rested" value="1" type="checkbox" {{#if data.rested}}checked{{/if}}>Estimate with full HP instead of current HP</label>
      {{/if}}
-    </div>
+    </div></fieldset>
     {{#unless single}}
      <fieldset><legend>Player Characters</legend>
       <button type="button" data-action="assigned">Select Assigned Player Characters</button>

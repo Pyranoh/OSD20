@@ -17,3 +17,16 @@ test("Kompendium enthält nur erlaubte Typen und meldet nicht lesbare Packs", as
  assert.ok(records.some(x=>x.id==="Compendium.world.ausruestung.Item.i"));
  assert.ok(!records.some(x=>x.item?.type==="unsupported"));
 });
+
+test("Wizard and encounter use the Tideglass shell and keep their original actions",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const w=await readFile(new URL("templates/grand-line-wizard.hbs",import.meta.url),"utf8");
+ const e=await readFile(new URL("templates/encounter.hbs",import.meta.url),"utf8");
+ assert.match(w,/osd-generator-hero[\s\S]*Step {{stepNumber}} of {{stepCount}}/);
+ assert.match(w,/aria-current="step"/);
+ assert.match(w,/data-action="finish"/);
+ assert.match(w,/data-action="factionTemplate"/);
+ assert.match(e,/osd-generator-hero[\s\S]*Encounter Builder/);
+ assert.match(e,/data-action="generate"/);
+ assert.match(e,/data-action="create"/);
+});
