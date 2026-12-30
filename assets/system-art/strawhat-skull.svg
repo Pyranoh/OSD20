@@ -1,20 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-<defs><linearGradient id="o" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#173d52"/><stop offset="1" stop-color="#0a182e"/></linearGradient><pattern id="w" width="32" height="16" patternUnits="userSpaceOnUse"><path d="M-16 16a16 16 0 0 1 32 0m0 0a16 16 0 0 1 32 0M-10 16a10 10 0 0 1 20 0m12 0a10 10 0 0 1 20 0" fill="none" stroke="#7cf2dc" stroke-opacity=".28"/></pattern></defs>
-<rect x="3" y="3" width="250" height="250" rx="38" fill="url(#o)" stroke="#d4ab60" stroke-width="4"/>
-<circle cx="128" cy="127" r="105" fill="none" stroke="#72dec8" stroke-opacity=".55" stroke-dasharray="3 7" stroke-width="2"/>
-<path d="M12 173Q54 140 95 166t93 4q27-11 56 1v47q0 26-28 26H37q-25 0-25-25Z" fill="#176275"/><path d="M12 173Q54 140 95 166t93 4q27-11 56 1v47q0 26-28 26H37q-25 0-25-25Z" fill="url(#w)"/>
-<path d="m31 124 5-13 5 13 13 5-13 5-5 13-5-13-13-5zm185-20 4-11 4 11 11 4-11 4-4 11-4-11-11-4zM118 226l10-10 10 10-10 10z" fill="#f3cd81"/>
-<g stroke="#0a1322" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M48 193q28-20 41 2 11 19 39 15 28 4 39-15 13-22 41-2-26 7-24 19-24 10-56 3-32 7-56-3 2-12-24-19Z" fill="#65c7ba"/>
-<path d="M69 121c0-34 25-55 59-55s59 21 59 55c0 25-13 42-32 48l-4 22q-23 15-46 0l-4-22c-19-6-32-23-32-48Z" fill="#fff1ce"/>
-<path d="M71 112c35 17 80 20 115 4l-2 14c-29 20-83 15-111-4Z" fill="#dbb993" stroke="none"/>
-<path d="M116 192v-10m12 13v-11m12 9v-11" fill="none" stroke-width="3"/>
-<path d="M126 152q2-3 4 0l6 9h-16Z" fill="#18354b" stroke="none"/>
-<path d="M82 130q20-13 36 2-6 18-21 17-13-1-15-19m92 0q-20-13-36 2 6 18 21 17 13-1 15-19" fill="#0b1c2f" stroke="none"/>
-<path d="M79 91q4-23 10-44 35-26 77-3l11 48Z" fill="#e5a545"/>
-<path d="M91 50q34-18 68-5l5 8q-40-7-74 12Z" fill="#ffe49a" stroke="none"/>
-<path d="M84 70q38 14 87-3l8 24-101 3Z" fill="#cf483f"/>
-<path d="M45 94q23-13 80-9 58-10 86 5 8 14-13 22-40 12-84 10-58-2-73-14-6-6 4-14Z" fill="#ffd37a"/>
-<path d="M51 104q59 17 149-4-22 18-87 18-44-1-62-14Z" fill="#ce8438" stroke="none"/>
-<path d="m58 99 17 3m17-8 17 2m25-3 11-1m24-1 16-3" stroke="#a86432" stroke-width="2"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Tideglass compass and anchor">
+<defs><radialGradient id="t"><stop stop-color="#21535a"/><stop offset="1" stop-color="#09232f"/></radialGradient></defs>
+<rect width="160" height="160" rx="22" fill="url(#t)"/>
+<circle cx="80" cy="80" r="63" fill="none" stroke="#719a99" stroke-width="1.5"/>
+<circle cx="80" cy="80" r="53" fill="none" stroke="#365d64" stroke-width="1"/>
+<path d="M80 17l-5 15h10zm0 126-5-15h10zM17 80l15-5v10zm126 0-15-5v10z" fill="#e4bd7f"/>
+<path d="M80 53v63m-16-47h32m-48 18c0 20 15 31 32 31s32-11 32-31m-64 0-7 11 13-1m58-10 7 11-13-1" fill="none" stroke="#f4d49b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80" cy="48" r="8" fill="#173e48" stroke="#f4d49b" stroke-width="4"/>
+</svg>

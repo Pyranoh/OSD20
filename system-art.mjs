@@ -1,6 +1,6 @@
 import {catalogArtwork} from "./compendium-art.mjs";
 const path="systems/ocean-sovereigns-d20/assets/";
-export const STRAWHAT_PORTRAIT=path+"system-art/strawhat-skull.svg";
+export const TIDEGLASS_PORTRAIT=path+"system-art/tideglass-compass.svg";
 const defaults=/^(?:icons\/svg\/(?:mystery-man|item-bag|book|dice-target|d20|explosion|chest|blank)\.svg|icons\/containers\/bags\/sack-simple-leather-brown\.webp)$/i;
 export const needsArtwork=img=>!String(img??"").trim()||defaults.test(img);
 const itemPacks={weapon:"weapons",armor:"armor",equipment:"equipment",feat:"feats",disadvantage:"disadvantages",skill:"skills",power:"feats"};
@@ -12,7 +12,7 @@ export function itemArtwork(item){
 }
 export function actorArtwork(actor,{generated=false}={}){
  const ship=actor.type==="ship";
- const fallback=ship?catalogArtwork("ships",{name:actor.system?.shipType||actor.name}):STRAWHAT_PORTRAIT;
+ const fallback=ship?catalogArtwork("ships",{name:actor.system?.shipType||actor.name}):TIDEGLASS_PORTRAIT;
  const img=(generated&&!ship)||needsArtwork(actor.img)?fallback:actor.img;
  const prototypeToken={...actor.prototypeToken,texture:{...actor.prototypeToken?.texture}};
  if(needsArtwork(prototypeToken.texture.src))prototypeToken.texture.src=img;

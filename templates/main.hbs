@@ -70,7 +70,7 @@
       <label>Land Speed<input type="number" value="{{system.speed.land}}" disabled></label>
       <label>Swim<input type="number" name="system.speed.swim" data-dtype="Number" value="{{system.speed.swim}}"></label>
       <label>Fly<input type="number" name="system.speed.fly" data-dtype="Number" value="{{system.speed.fly}}"></label>
-      <label>Beli (฿)<input type="number" name="system.currency" data-dtype="Number" min="0" value="{{system.currency}}"></label>
+      <label>Crowns (฿)<input type="number" name="system.currency" data-dtype="Number" min="0" value="{{system.currency}}"></label>
       <label>Carrying Capacity<input type="number" name="system.capacity" data-dtype="Number" min="0" value="{{system.capacity}}"></label>
     </div>
   </div>
@@ -141,8 +141,8 @@
     <label>STR Required<input type="number" name="system.reqStr" data-dtype="Number" value="{{system.reqStr}}"></label>
     <label>Reload<input type="number" name="system.reload" data-dtype="Number" value="{{system.reload}}"></label>
     <label>Attack Bonus<input type="number" name="system.attackBonus" data-dtype="Number" value="{{system.attackBonus}}"></label>
-    <label>Price (Beli)<input type="number" name="system.price" data-dtype="Number" value="{{system.price}}"></label>
-    <label>Dial<input type="text" name="system.dial" value="{{system.dial}}"></label>
+    <label>Price (Crowns)<input type="number" name="system.price" data-dtype="Number" value="{{system.price}}"></label>
+    <label>Resonance Shell<input type="text" name="system.dial" value="{{system.dial}}"></label>
     <label>Quantity<input type="number" name="system.quantity" data-dtype="Number" value="{{system.quantity}}"></label>
     <label class="ocean-sovereigns-d20-check"><input type="checkbox" name="system.proficient" {{#if system.proficient}}checked{{/if}}> Proficient (−4 if not)</label>
     <label class="ocean-sovereigns-d20-check"><input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}> Equipped</label>
@@ -156,7 +156,7 @@
     <label>Max Dex Bonus<input type="number" name="system.maxDexBonus" data-dtype="Number" value="{{system.maxDexBonus}}"></label>
     <label>Armor Check Penalty<input type="number" name="system.armPenalty" data-dtype="Number" value="{{system.armPenalty}}"></label>
     <label>Speed Adjustment (ft)<input type="number" name="system.speedPenalty" data-dtype="Number" value="{{system.speedPenalty}}"></label>
-    <label>Price (Beli)<input type="number" name="system.price" data-dtype="Number" value="{{system.price}}"></label>
+    <label>Price (Crowns)<input type="number" name="system.price" data-dtype="Number" value="{{system.price}}"></label>
     <label class="ocean-sovereigns-d20-check"><input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}> Equipped</label>
     {{#each resistanceFields}}<label>{{label}} Resistance<input type="number" name="system.resistances.{{key}}" data-dtype="Number" value="{{value}}"></label>{{/each}}
   </div>
@@ -182,7 +182,7 @@
   {{/if}}
   {{#unless isWeapon}}{{#unless isArmor}}{{#unless isFeat}}{{#unless isSkillItem}}
   <div class="ocean-sovereigns-d20-grid2">
-    <label>Price (Beli)<input type="number" name="system.price" data-dtype="Number" value="{{system.price}}"></label>
+    <label>Price (Crowns)<input type="number" name="system.price" data-dtype="Number" value="{{system.price}}"></label>
     <label>Quantity<input type="number" name="system.quantity" data-dtype="Number" value="{{system.quantity}}"></label>
   </div>
   {{/unless}}{{/unless}}{{/unless}}{{/unless}}

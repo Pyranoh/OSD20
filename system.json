@@ -8,7 +8,7 @@
       "url": "https://github.com/Pyranoh/OSD20"
     }
   ],
-  "version": "1.7.3",
+  "version": "1.7.4",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -98,7 +98,7 @@
     },
     {
       "name": "advanced-equipment",
-      "label": "Advanced Equipment, Dials and Shellcaster",
+      "label": "Advanced Equipment, Resonance Shells and Shellcasters",
       "type": "Item",
       "path": "packs/references-163/advanced-equipment",
       "system": "ocean-sovereigns-d20",
@@ -350,5 +350,5 @@
   ],
   "url": "https://github.com/Pyranoh/OSD20",
   "manifest": "https://github.com/Pyranoh/OSD20/releases/latest/download/system.json",
-  "download": "https://github.com/Pyranoh/OSD20/releases/download/v1.7.3/ocean-sovereigns-d20.zip"
+  "download": "https://github.com/Pyranoh/OSD20/releases/download/v1.7.4/ocean-sovereigns-d20.zip"
 }

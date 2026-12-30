@@ -292,3 +292,13 @@ test("Logbook labels and values share the biography type scale and do not inheri
  assert.match(css,/:is\(\.osd-prose,\.osd-empty,summary,h3,label,dt,dd\)\{[\s\S]*?text-shadow:none!important/);
  assert.match(css,/\.osd-profile-row :is\(dt,dd,dd\.osd-profile-missing\)\{[\s\S]*?font-size:var\(--osd-log-text-size\)/);
 });
+
+test("sheet race editor shares creator labels and selects legacy or current stored values once",()=>{
+ for(const value of ["Fishman","Tidekin","Fischmensch"]){
+  const [field]=mod.fields({race:value},"system");
+  assert.deepEqual(field.choices.filter(x=>x.selected),[{key:"Fishman",label:"Tidekin",selected:true}]);
+  assert.equal(field.choices.filter(x=>x.label==="Tidekin").length,1);
+ }
+ const [custom]=mod.fields({race:"Testfolk"},"system");
+ assert.equal(custom.choices.find(x=>x.selected).label,"Testfolk");
+});

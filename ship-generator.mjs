@@ -1,3 +1,4 @@
+import {displayTerm} from "./terminology.mjs";
 import {actorArtwork} from "./system-art.mjs";
 import { SHIP_TYPES } from "./catalog.mjs";
 
@@ -157,7 +158,7 @@ export function buildShip(draft = {}, items = []) {
   const crewCount = int(draft.crewCount, "Current Crew Size", { max: hull.maxCrew });
   const cargoCapacity = hull.cargo ?? 0;
   const cargo = trimmed(draft.cargo);
-  const info = !auxiliary ? "" : `Page 146: The rulebook does not specify HP, DR, or cargo capacity for this vehicle type. Fuel capacity: ${hull.fuel === 0.5 ? "½ barrel for a fuel-powered Waver; Dial propulsion is also possible" : "2 barrels"}.`;
+  const info = !auxiliary ? "" : `Page 146: The rulebook does not specify HP, DR, or cargo capacity for this vehicle type. Fuel capacity: ${hull.fuel === 0.5 ? "½ barrel for a fuel-powered Skimrunner; resonance-shell propulsion is also possible" : "2 barrels"}.`;
   const notes = [trimmed(draft.notes), info].filter(Boolean).join("\n\n");
   const extra = selectedGear(draft, items);
   return actorArtwork({
@@ -176,7 +177,7 @@ export const shipSteps = ["Vehicle and Crew", "Materials and Upgrades", "Armamen
 const h = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const input = (d, key, label, type = "text", attrs = "", fallback = "") => `<label>${h(label)} <input name="${key}" type="${type}" value="${h(d[key] ?? fallback)}" ${attrs}></label>`;
 const select = (d, key, label, choices) => `<label>${h(label)} <select name="${key}">${Object.entries(choices).map(([value, name]) =>
-  `<option value="${h(value)}"${d[key] === value ? " selected" : ""}>${h(name)}</option>`).join("")}</select></label>`;
+  `<option value="${h(value)}"${d[key] === value ? " selected" : ""}>${h(displayTerm(name))}</option>`).join("")}</select></label>`;
 const check = (d, key, label) => `<label><input type="hidden" name="${key}" value="0"><input type="checkbox" name="${key}" value="1"${ticked(d[key]) ? " checked" : ""}> ${h(label)}</label>`;
 export function renderShipStep(step, draft = {}, items = []) {
   const hull = Object.hasOwn(shipChoices, draft.shipType ?? "") ? shipChoices[draft.shipType] : null;

@@ -38,11 +38,11 @@
   <h3 class="ocean-sovereigns-d20-h3">Equipment</h3>
   {{#each equipment}}
   <div class="ocean-sovereigns-d20-row">
-    <button type="button" class="ocean-sovereigns-d20-row-main" data-op="open" data-key="{{id}}"><img src="{{img}}" alt=""> {{name}} <small>×{{system.quantity}}{{#if system.price}} · {{system.price}} Beli{{/if}}</small></button>
+    <button type="button" class="ocean-sovereigns-d20-row-main" data-op="open" data-key="{{id}}"><img src="{{img}}" alt=""> {{name}} <small>×{{system.quantity}}{{#if system.price}} · {{system.price}} Crowns{{/if}}</small></button>
     {{#if ../editable}}<button type="button" data-op="delete" data-key="{{id}}">✕</button>{{/if}}
   </div>
   {{/each}}
-  {{#unless equipment}}<p class="ocean-sovereigns-d20-hint">Starting money: 100,000 Beli. Weapons are managed on the Combat tab; armor equipped there applies Defensa bonuses automatically.</p>{{/unless}}
+  {{#unless equipment}}<p class="ocean-sovereigns-d20-hint">Starting money: 100,000 Crowns. Weapons are managed on the Combat tab; armor equipped there applies Defensa bonuses automatically.</p>{{/unless}}
 
   {{#if editable}}
   <div class="ocean-sovereigns-d20-addline">
@@ -50,7 +50,7 @@
     <button type="button" data-op="createItem">+ Add</button>
   </div>
   {{/if}}
-  <p class="ocean-sovereigns-d20-hint">Starting kit suggestion (p.18): career kit + class weapon. Beli balance is on the Main tab.</p>
+  <p class="ocean-sovereigns-d20-hint">Starting kit suggestion (p.18): career kit + class weapon. Crowns balance is on the Main tab.</p>
 </section>
 {{else if isShip}}
 <section class="tab-panel" data-panel="gear">

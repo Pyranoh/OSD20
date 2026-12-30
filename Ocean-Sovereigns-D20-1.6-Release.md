@@ -14,7 +14,7 @@ For a Leviathan King, use a map with room to turn the ship around. Give the crew
 
 ## Artwork
 
-Generated characters and NPCs now start with a straw-hat skull portrait and token. Ships get hull art, and creatures and legends keep their individual portraits. This release also adds pack banners, item art, and illustrations for 36 journal pages. All 98 Power Fruit illustrations are still here.
+Generated characters and NPCs now start with a nautical portrait and token. Ships get hull art, and creatures and legends keep their individual portraits. This release also adds pack banners, item art, and illustrations for 36 journal pages. All 98 Power Fruit illustrations are still here.
 
 ## How much harder are escorts?
 

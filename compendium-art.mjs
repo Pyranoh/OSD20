@@ -43,8 +43,8 @@ const implants=[
  [/legs/,"greaves"],[/propeller/,"propeller"],[/woofer/,"signal"],[/flail/,"gauntlet"]
 ];
 const reference=[
- [/human race/,"human"],[/merfolk race/,"merfolk"],[/fishman race/,"fishman"],[/giant race/,"giant"],
- [/sky tribesman race/,"sky"],[/kuja race/,"ranger"],[/cyborg race/,"visor"],[/longarm tribesman race/,"longarm"],[/longleg tribesman race/,"longleg"],
+ [/human race/,"human"],[/(?:merfolk|ribbonfin) race/,"merfolk"],[/(?:fishman|tidekin) race/,"fishman"],[/giant race/,"giant"],
+ [/(?:sky tribesman|cloudwing) race/,"sky"],[/(?:kuja|serpent isles) race/,"ranger"],[/cyborg race/,"visor"],[/(?:longarm tribesman|spanhand) race/,"longarm"],[/(?:longleg tribesman|causeway strider) race/,"longleg"],
  [/brawler class/,"gauntlet"],[/marksman class/,"target"],[/rogue class/,"mask"],[/specialist class/,"tools"],
  [/swordsman class/,"sword"],[/warrior class/,"shield"],[/bounty hunter career/,"warning"],[/chef career/,"pan"],[/doctor career/,"mend"],
  [/marine career/,"anchor"],[/musician career/,"music"],[/navigator career/,"compass"],[/pirate career/,"sails"],

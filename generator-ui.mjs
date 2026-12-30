@@ -1,4 +1,4 @@
-import {displayTerm} from "./terminology.mjs";
+import {displayTerm,raceIdentity,raceLabel} from "./terminology.mjs";
 import {ATTR,ALIGN,SIZE,RACE,SKY,PRIMARY,SKILL_LABELS,CLASSES,CAREERS,BIO,KNOWLEDGE,IMPLANTS,sizesFor,skillsFor,budget,baseCap,featCap,levelOf,spentPoints,autoAttributes,autoFavored,featState,deriveCharacter,buildCharacter,validateCharacter,chooseStartingItem,getShopping,quickDraft} from "./creation-rules.mjs";
 import {FEATS,DISADVANTAGES,featPrereqIssues,featChoiceSpec} from "./creation-feats.mjs";
 import {shipChoices,shipSteps,renderShipStep,buildShip} from "./ship-generator.mjs";
@@ -59,11 +59,11 @@ function tablePrices(d,rows,gm){
 export function renderCharacterStep(index,draft,type,records,canApprove=false){
  const d=normalized(draft), n=levelOf(d,type), gear=tablePrices(d,records,canApprove);
  if(index===0){
-  const origin=map(Object.fromEntries(Object.entries(RACE).filter(([k])=>k!=="Cyborg")),x=>x[0]);
+  const origin=map(Object.fromEntries(Object.entries(RACE).filter(([k])=>k!=="Cyborg")),(_,key)=>raceLabel(key));
   const s=sizesFor(d);
   return (type==="npc"?`<p>Quick and random presets can be edited before creation.</p><div class="gl-wizard-tools">${button("quick","Quick Fill")}${button("random","Randomize")}</div>`:"")+
    grid(input(d,"name","Name",{attrs:'required maxlength="200"'}) +(type==="npc"?input(d,"level","Level",{type:"number",attrs:'min="1" max="99"',fallback:"1"}):"")+
-   dropdown(d,"alignment","Alignment",ALIGN)+dropdown(d,"race","Race",map(RACE,x=>x[0]))+
+   dropdown(d,"alignment","Alignment",ALIGN)+dropdown(d,"race","Race",map(RACE,(_,key)=>raceLabel(key)))+
    (d.race==="Cyborg"?dropdown(d,"originRace","Original Race",origin):"")+
    (d.race==="Sky Tribesman"?dropdown(d,"subrace","Sky Tribe",map(SKY,(_,k)=>k)):"")+
    (d.race==="Merfolk"?dropdown(d,"traitSex","Racial Traits",{male:"Male",female:"Female"}):"")+
@@ -103,13 +103,13 @@ export function renderCharacterStep(index,draft,type,records,canApprove=false){
   const demands=[...new Set(chosen)].map(id=>[id,FEATS.find(row=>row.id===id)]).filter(x=>x[1]);
   return `<p>${h(CLASSES[d.class]?.[0])}: free class feats are added automatically. Feat allowance: ${chosen.length} / ${cap}. Select prerequisite feats first.</p>
    <div class="entries">${Array.from({length:count},(_,i)=>dropdown(d,"pickedFeat_"+i,"Feat "+(i+1),options,{prompt:"Unused"})).join("")}</div>
-   ${demands.map(([id,row])=>{const notes=featPrereqIssues(row,{...f,selected:chosen}).filter(x=>x.manual);const spec=featChoiceSpec(id,f), key="featChoice_"+id;return (spec?`<fieldset><legend>${h(displayTerm(row.label))} · ${h(spec.label)} (${spec.count})</legend><input type="hidden" name="${h(key)}" value="">${spec.options.map(x=>check(d,key,x.key,x.label)).join("")}</fieldset>`:"")+(notes.length?`<p>${h(displayTerm(row.label))}: ${notes.map(x=>h(x.reason)).join("; ")}</p>`+(canApprove?`<input type="hidden" name="approve_${h(id)}" value="0">${check(d,"approve_"+id,"1","GM: Prerequisite for "+row.label+" confirmed")}`:"<small>Only the GM can confirm this prerequisite.</small>"):"")}).join("")}
+   ${demands.map(([id,row])=>{const notes=featPrereqIssues(row,{...f,selected:chosen}).filter(x=>x.manual);const spec=featChoiceSpec(id,f), key="featChoice_"+id;return (spec?`<fieldset><legend>${h(displayTerm(row.label))} · ${h(spec.label)} (${spec.count})</legend><input type="hidden" name="${h(key)}" value="">${spec.options.map(x=>check(d,key,x.key,x.label)).join("")}</fieldset>`:"")+(notes.length?`<p>${h(displayTerm(row.label))}: ${notes.map(x=>h(displayTerm(x.reason))).join("; ")}</p>`+(canApprove?`<input type="hidden" name="approve_${h(id)}" value="0">${check(d,"approve_"+id,"1","GM: Prerequisite for "+row.label+" confirmed")}`:"<small>Only the GM can confirm this prerequisite.</small>"):"")}).join("")}
    ${d.race==="Cyborg"?`<fieldset><legend>Cyborg Implants</legend><input type="hidden" name="implants" value="">${IMPLANTS.map(i=>check(d,"implants",i.id,i.label,"p. "+i.page)).join("")}</fieldset>`:""}
    <fieldset><legend>Disadvantages ${type==="character"?"(at least three)":""}</legend><input type="hidden" name="disadvantages" value=""><label>Filter <input type="search" data-gl-filter></label><div class="gl-wizard-list">${DISADVANTAGES.map(x=>check(d,"disadvantages",x.id,x.label)).join("")}</div></fieldset>`;
  }
  if(index===4){
   const shopping=getShopping(d,gear,type==="npc"), priced=new Map(shopping.rows.map(x=>[x.id,x]));
-  return `<p data-money-live role="status">Cost: ${money(shopping.cost)} Beli · Remaining: ${money(shopping.balance)} Beli</p>
+  return `<p data-money-live role="status">Cost: ${money(shopping.cost)} Crowns · Remaining: ${money(shopping.balance)} Crowns</p>
   <p>Prices come from the item entries. When the rulebook gives no price, only the GM can enter a campaign price.</p>
   <input type="hidden" name="gear" value=""><input type="hidden" name="npcAbilities" value="">
   <fieldset><legend>Compendiums and Rulebook Catalog</legend><label>Filter <input type="search" data-gl-filter></label><div class="gl-wizard-list">
@@ -120,21 +120,21 @@ export function renderCharacterStep(index,draft,type,records,canApprove=false){
    if(!["equipment","armor","weapon"].includes(src.type)||src.flags?.["ocean-sovereigns-d20"]?.vehicleWeapon)return "";
    const item=priced.get(id);
    return `<div class="gl-wizard-gear" data-search-text="${h(src.name+" "+row.packLabel)}">
-    ${item||canApprove?check(d,"gear",id,src.name,row.packLabel+(item?" · "+money(item.price)+" Beli":" · no listed price")):`<span>${h(src.name)} <small>No confirmed price</small></span>`}
+    ${item||canApprove?check(d,"gear",id,src.name,row.packLabel+(item?" · "+money(item.price)+" Crowns":" · no listed price")):`<span>${h(displayTerm(src.name))} <small>No confirmed price</small></span>`}
     ${item||canApprove?input(d,"qty_"+id,"Quantity",{type:"number",attrs:'min="1" max="999"',fallback:1}):""}
-    ${canApprove&&(row.book||!item||d["price_"+id]!=null)?input(d,"price_"+id,"Campaign Price (Beli)",{type:"number",attrs:'min="0" step="1"'}):""}</div>`;
+    ${canApprove&&(row.book||!item||d["price_"+id]!=null)?input(d,"price_"+id,"Campaign Price (Crowns)",{type:"number",attrs:'min="0" step="1"'}):""}</div>`;
   }).join("")||"<p>No eligible items are available.</p>"}</div></fieldset>`;
  }
  const v=deriveCharacter(d,type,gear), errors=validateCharacter(d,type,gear);
- return `<dl><dt>Name</dt><dd>${h(d.name)}</dd>${d.biography?`<dt>Biography</dt><dd>${h(d.biography)}</dd>`:""}<dt>Race / Size</dt><dd>${h(displayTerm(RACE[d.race]?.[0]))} / ${h(SIZE[d.size])}</dd>
+ return `<dl><dt>Name</dt><dd>${h(d.name)}</dd>${d.biography?`<dt>Biography</dt><dd>${h(d.biography)}</dd>`:""}<dt>Race / Size</dt><dd>${h(raceIdentity(d))} / ${h(SIZE[d.size])}</dd>
   <dt>Class / Career / Level</dt><dd>${h(CLASSES[d.class]?.[0])} / ${h(CAREERS[d.career]?.[0])} / ${n}</dd>
   <dt>Health Points · DR</dt><dd>${v.hp} · ${v.dr}</dd><dt>Defense · Initiative</dt><dd>${signed(v.defenseBonus)} · ${signed(v.initiativeBonus)}</dd>
   <dt>Attributes</dt><dd>${Object.entries(v.attributes).map(([k,x])=>h(ATTR[k])+" "+x.value+" ("+signed(x.mod)+")").join(", ")}</dd>
   <dt>Skills</dt><dd>${[...Object.values(v.primary),...v.secondary].map(x=>h(x.label)+" "+x.rank+(x.favored?" ★":"")).join(", ")}</dd>
-  <dt>Selected Feats</dt><dd>${d.feats.map(k=>h(FEATS.find(x=>x.id===k)?.label??k)).join(", ")||"None"}</dd>
+  <dt>Selected Feats</dt><dd>${d.feats.map(k=>h(displayTerm(FEATS.find(x=>x.id===k)?.label??k))).join(", ")||"None"}</dd>
   <dt>Disadvantages</dt><dd>${a(d.disadvantages).map(k=>h(DISADVANTAGES.find(x=>x.id===k)?.label??k)).join(", ")||"None"}</dd>
-  <dt>Purchases / Remaining Beli</dt><dd>${v.shopping.selected.map(x=>x.qty+" × "+h(x.name)).join(", ")||"None"} · ${money(v.shopping.balance)} Beli</dd></dl>
-  ${errors.length?`<ul role="alert">${errors.map(e=>`<li>${h(e)}</li>`).join("")}</ul>`:""}`;
+  <dt>Purchases / Remaining Crowns</dt><dd>${v.shopping.selected.map(x=>x.qty+" × "+h(displayTerm(x.name))).join(", ")||"None"} · ${money(v.shopping.balance)} Crowns</dd></dl>
+  ${errors.length?`<ul role="alert">${errors.map(e=>`<li>${h(displayTerm(e))}</li>`).join("")}</ul>`:""}`;
 }
 
 export function registerGenerators(){
@@ -166,7 +166,7 @@ export function registerGenerators(){
   get isLast(){return this.step===this.titles.length-1;}
   async _prepareContext(o){
     const c=await super._prepareContext(o);
-    return {...c,title:modes[this.mode],showFaction: this.mode==="npc"&&this.isGM,stepNumber:this.step+1,stepCount:this.titles.length,titles:this.titles.map((label,i)=>({label,ordinal:i+1,active:i===this.step,complete:i<this.step})),errors:this.errors,
+    return {...c,title:modes[this.mode],showFaction: this.mode==="npc"&&this.isGM,stepNumber:this.step+1,stepCount:this.titles.length,titles:this.titles.map((label,i)=>({label,ordinal:i+1,active:i===this.step,complete:i<this.step})),errors:this.errors.map(displayTerm),
       previous:this.step>0,last:this.isLast,failures:this.failures,variantOpen:Boolean(this.variantAnchor),
       variantNumber:(this.variantIndex??0)+1,variantReady:Boolean(this.variantCandidate),variantRepeat:this.variantRepeat,
       variantMarkup:this.variantCandidate?(this.mode==="ship"
@@ -298,7 +298,7 @@ export function registerGenerators(){
     if(this.mode==="ship"||![1,4].includes(this.step))return;
     this.capture();
     if(this.step===1){const b=budget(this.draft,levelOf(this.draft,this.mode));this.element.querySelector("[data-budget-live]").textContent="Remaining: "+(b-spentPoints(this.draft))+" / "+b+" points";}
-    if(this.step===4){const d=normalized(this.draft),s=getShopping(d,tablePrices(d,this.records,this.isGM),this.mode==="npc");this.element.querySelector("[data-money-live]").textContent="Cost: "+money(s.cost)+" Beli · Remaining: "+money(s.balance)+" Beli";}
+    if(this.step===4){const d=normalized(this.draft),s=getShopping(d,tablePrices(d,this.records,this.isGM),this.mode==="npc");this.element.querySelector("[data-money-live]").textContent="Cost: "+money(s.cost)+" Crowns · Remaining: "+money(s.balance)+" Crowns";}
   }
  }
  const open=async (mode,draft={})=>{
@@ -310,7 +310,7 @@ export function registerGenerators(){
  };
  game.OP.generator=open;
  game.OP.generatorSources=async()=>{
-    const values=Object.keys(RACE).flatMap(race=>Object.keys(CLASSES).filter(cls=>race!=="Giant"||cls!=="Rogue").map(cls=>buildCharacter({...quickDraft({race,class:cls,name:"Test "+race+" "+cls}),disadvantages:DISADVANTAGES.slice(0,3).map(x=>x.id)},"character")));
+    const values=Object.keys(RACE).flatMap(race=>Object.keys(CLASSES).filter(cls=>race!=="Giant"||cls!=="Rogue").map(cls=>buildCharacter({...quickDraft({race,class:cls,name:"Test "+raceLabel(race)+" "+cls}),disadvantages:DISADVANTAGES.slice(0,3).map(x=>x.id)},"character")));
     return [...values,buildCharacter(quickDraft({name:"NPC Test",level:8}),"npc"),buildShip({name:"Ship Test",shipType:"Sloop"})];
  };
  const directoryButtons=(app,html)=>{

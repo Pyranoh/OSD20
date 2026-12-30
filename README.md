@@ -95,3 +95,7 @@ The compendiums include **26 creatures and 16 sea legends**. The [bestiary notes
 To run the automated tests from the repository root with Node.js 24, use `node --test *.test.mjs`.
 
 AI tools helped with coding, debugging, writing, content adaptation, and artwork. See the [MIT license](LICENSE) for terms.
+
+### Ancestry labels
+
+The character creator, sheet and compendium use the same OSD20 names, including Tidekin, Ribbonfin and Cloudwing. Characters created with older versions retain their existing rules and bonuses; no world migration is required for these labels.

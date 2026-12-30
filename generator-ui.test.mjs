@@ -1,3 +1,5 @@
+import {raceIdentity} from "./terminology.mjs";
+import {buildCharacter} from "./creation-rules.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { renderCharacterStep,collectEquipment } from "./generator-ui.mjs";
@@ -29,4 +31,17 @@ test("Wizard and encounter use the Tideglass shell and keep their original actio
  assert.match(e,/osd-generator-hero[\s\S]*Encounter Builder/);
  assert.match(e,/data-action="generate"/);
  assert.match(e,/data-action="create"/);
+});
+
+test("OSD20 ancestry labels match in the creator and the saved actor identity",()=>{
+ for(const [race,label] of [["Fishman","Tidekin"],["Merfolk","Ribbonfin"],["Kuja","Serpent Isles"],["Longarm Tribesman","Spanhand"],["Longleg Tribesman","Causeway Strider"],["Sky Tribesman","Cloudwing"]]){
+  const draft=quickDraft({name:"Sample",race});
+  const step=renderCharacterStep(0,draft,"npc",[]);
+  const selected=step.split('name="race"')[1].split("</select>")[0];
+  assert.ok(selected.includes('<option value="'+race+'" selected>'+label+"</option>"));
+  const actor=buildCharacter(draft,"npc");
+  assert.equal(actor.system.race,race);
+  assert.ok(raceIdentity(actor.system).startsWith(label));
+  assert.ok(renderCharacterStep(5,draft,"npc",[]).includes(raceIdentity(actor.system)));
+ }
 });

@@ -1,9 +1,9 @@
 import {damageTypes,resistanceTypes,resistanceValue,customResistanceRows,updateCustomResistance,accumulatedNonlethal,injuryStates,resolveAttackDamage,healDamage,stabilizationStep,takeOnCheck,saveEffect} from "./combat-rules.mjs";
 import {registerCrewDeck,openCrewDeck} from "./crew-deck.mjs";
 import {FRUIT_FAMILIES,powerVegetableText,normalizeFamilyField} from "./fruit-families.mjs";
-import {RACE,CLASSES} from "./creation-rules.mjs";
+import {RACE,SKY,CLASSES} from "./creation-rules.mjs";
 import {actorSources,itemSources,skillReference,normalizedReferenceText,sourceLine} from "./rule-references.mjs";
-import {displayFields,displayTerm} from "./terminology.mjs";
+import {displayFields,displayTerm,displayRichText,raceIdentity,raceOptions} from "./terminology.mjs";
 import {registerSystemArtwork} from "./system-art.mjs";
 import defaults from "./defaults.mjs";
 import {registerGenerators} from "./generator-ui.mjs";
@@ -43,7 +43,7 @@ const names = {
   str:"Strength",dex:"Dexterity",con:"Constitution",int:"Intelligence",wis:"Wisdom",cha:"Charisma",
   level:"Level",hp:"Health Points",dr:"Damage Reduction",race:"Race",class:"Class",career:"Career",
   description:"Description",biography:"Biography",fruit:"Power Vegetable",age:"Age",gender:"Gender",
-  island:"Island",faction:"Faction",alignment:"Alignment",currency:"Beli",speed:"Movement",dmg:"Damage Formula",
+  island:"Island",faction:"Faction",alignment:"Alignment",currency:"Crowns",speed:"Movement",dmg:"Damage Formula",
   skills:"Skills",resistances:"Resistances",bonuses:"Bonuses",attributes:"Attributes",name:"Legacy System Name",
   crew:"Crew",cargo:"Cargo",notes:"Notes",rank:"Rank",category:"Category",type:"Type",price:"Price",
   weapon:"Weapon",armor:"Armor",item:"Item",equipment:"Equipment",devilFruit:"Power Vegetable",skill:"Skill",feat:"Feat",disadvantage:"Disadvantage",power:"Ability",
@@ -168,7 +168,8 @@ export class OPActor extends foundry.documents.Actor {
 
 const hiddenKeys = new Set(["generated","hp","hpMax","hpNonlethal","initiativeBonus","defenseBonus","defenseMode","name","rulePage","primarySkills","items","feats","abilities","disadvantages","proficiencies","shipFeats","dial","key","label"]);
 const choicesFor = {
-  race:["Human","Merfolk","Fishman","Giant","Sky Tribesman","Kuja","Cyborg","Longarm Tribesman","Longleg Tribesman"],
+  race:Object.keys(RACE),
+  originRace:Object.keys(RACE).filter(key=>key!=="Cyborg"),subrace:Object.keys(SKY),
   class:["Brawler","Marksman","Rogue","Specialist","Swordsman","Warrior"],
   career:["Bounty Hunter","Chef","Doctor","Marine","Musician","Navigator","Pirate","Scientist","Shipwright"],
   size:["Small","Medium","Large","Huge","Gargantuan","Colossal"], attackAttribute:["str","dex","wis","int","con","cha"],
@@ -190,7 +191,8 @@ export function fields(source, path="system", ship=false, docType="") {
     const family=key==="fruitType"||(key==="type"&&(docType==="devilFruit"||/\.(?:devilFruit|fruit)$/.test(path)));
     if(family)value=normalizeFamilyField(value);
     else if(docType==="devilFruit"&&typeof value==="string")value=powerVegetableText(value);
-    const choices=family ? selectList(FRUIT_FAMILIES,value) : (path==="system" && typeof value==="string" && choicesFor[key] && !(ship && key==="size") ? selectList(choicesFor[key],value) : null);
+    const rootRace=path==="system"&&(key==="race"||key==="originRace");
+    const choices=rootRace ? raceOptions(choicesFor[key],value) : family ? selectList(FRUIT_FAMILIES,value) : (path==="system" && typeof value==="string" && choicesFor[key] && !(ship && key==="size") ? selectList(choicesFor[key],value) : null);
     return [{name,label:family?"Power Vegetable Family":key==="race" && path!=="system" ? "Racial Modifier" : title(key),value,choices,flag:typeof value==="boolean", number:typeof value==="number", section:name,
       long:["biography","description","notes","cargo","crew","benefit","prerequisites"].includes(key)}];
   });
@@ -528,7 +530,7 @@ function folioContext(document, data, sheetFields, checks) {
   return {
     identityFields, legacyAbilityFields, biographyText, biographyRows, biographyField:biographyRows.length>0, notesRows, notesText, profileGroups,combatFieldGroups,
     extraFields:sheetFields.filter(row=>!claimed.has(row.section.slice(7))),
-    identityTags:[data.race,data.class,data.career].filter(Boolean).map(x=>legacyLabels[x]??x),
+    identityTags:[raceIdentity(data),data.class,data.career].filter(Boolean).map(x=>displayTerm(legacyLabels[x]??x)),
     quickCombatChecks:checks.filter(row=>!savingThrows.has(row.key)&&!["def","initiative"].includes(row.key)),hasFootprint:data.space!=null&&data.reach!=null,
     capacityField,resistanceReadout:[...resistanceTypes.filter(key=>nums(data.resistances?.[key])!==0).map(key=>({label:title(key),value:nums(data.resistances?.[key])})),...actorCustomResistances(document).map(row=>({...row,custom:true}))],
     hasXP:data.xp!=null,defenseCheck:checks.some(row=>row.key==="def"),
@@ -623,7 +625,7 @@ function sheet(Base, actor) {
       const labels = doc.type==="character" ? "PC" : doc.type==="npc" ? "NPC" : "SHIP / VEHICLE";
       const attrKeys = Object.keys(data.attributes ?? {});
       const embeddedSkillNames = new Set(actor ? Array.from(doc.items).filter(i=>i.type==="skill").map(i=>normalized(i.name)) : []);
-      const secondary = secondarySkills(data).map((row,index)=>row && typeof row === "object" ? ({index,sourceHint:skillReference(row.key,row.label??row.name),label:skillTitle(row.label ?? row.name ?? row.key ?? "Skill"), bonus:skillTotal(row,data,undefined,armorOn(doc)), mirrored:embeddedSkillNames.has(normalized(row.label ?? row.name ?? row.key)), favored:row.favored,rank:row.rank ?? 0}) : null).filter(Boolean);
+      const secondary = secondarySkills(data).map((row,index)=>row && typeof row === "object" ? ({index,sourceHint:skillReference(row.key,row.label??row.name),label:displayTerm(skillTitle(row.label ?? row.name ?? row.key ?? "Skill")), bonus:skillTotal(row,data,undefined,armorOn(doc)), mirrored:embeddedSkillNames.has(normalized(row.label ?? row.name ?? row.key)), favored:row.favored,rank:row.rank ?? 0}) : null).filter(Boolean);
       const checks=Object.entries(prim).map(([key,row])=>({
         key,label:title(key),rank:row.rank,extra:row.extra,favored:row.favored,bonus:skillTotal(row,data,key,armorOn(doc)),
         hasAttribute:!autoAttributes.has(key),
@@ -634,14 +636,17 @@ function sheet(Base, actor) {
       const inventory=actor ? Array.from(doc.items,itemSummary).sort((a,b)=>a.sort-b.sort) : [];
       const view=doc.type==="devilFruit"?vegetableDisplay(doc):null;
       if(view?.look&&typeof data.description==="string")data.description=powerVegetableText(view.description??data.description);
+      if(!actor){
+        for(const key of ["description","benefit","prerequisites","notes"])if(typeof data[key]==="string")data[key]=displayRichText(data[key]);
+      }
       const sheetFields=fields(data,"system",ship,doc.type);
       return {...context,actorSheet:actor,ship,doc:{name:view?.name??(doc.documentName==="Item"?displayTerm(doc.name):doc.name),img:doc.img,type:doc.type,system:data},editable,sheetType:actor ? labels : title(doc.type),
         weapon:doc.type==="weapon",canThrow:doc.type==="weapon" && canThrow(doc),skillItem:doc.type==="skill",rulePage:Number(data.rulePage)>1?data.rulePage:"",references:actor?actorSources(doc,{races:RACE,classes:CLASSES,shipChoices}):itemSources(doc),combatReference:sourceLine("152–153, 170–173","Primary Skills, Defending, Resistances and Combat"), priceUnknown:Boolean(doc.getFlag?.("ocean-sovereigns-d20","bookEquipment"))&&!Number(data.price), fruitCard:doc.type==="devilFruit"?formatFruitCard(view?.card):null, fruitRelic:doc.type==="weapon"?displayFields(doc.getFlag?.("ocean-sovereigns-d20","fruitRelic")):null, generated:!!data.generated,
         skillPath:doc.type==="npc" ? "system.primarySkills" : "system.skills.primary",
         combatChecks:checks.filter(row=>!savingThrows.has(row.key)),saveChecks:checks.filter(row=>savingThrows.has(row.key)),
-        secondary:secondary.filter(s=>!s.mirrored), embeddedSkills:actor ? Array.from(doc.items).filter(i=>i.type==="skill").map(i=>({...itemSummary(i),name:skillTitle(i.name),bonus:skillTotal(i.system,data,undefined,armorOn(doc)),rank:i.system.rank,favored:i.system.favored})).sort((a,b)=>a.name.localeCompare(b.name,"en")) : [],
+        secondary:secondary.filter(s=>!s.mirrored), embeddedSkills:actor ? Array.from(doc.items).filter(i=>i.type==="skill").map(i=>({...itemSummary(i),name:displayTerm(skillTitle(i.name)),bonus:skillTotal(i.system,data,undefined,armorOn(doc)),rank:i.system.rank,favored:i.system.favored})).sort((a,b)=>a.name.localeCompare(b.name,"en")) : [],
         shipStats:ship ? [
-          {key:"shipType",label:"Ship / Vehicle Type",value:data.shipType,choices:[...new Set(["",...Object.keys(shipChoices),data.shipType])].map(key=>({key,label:key ? (legacyLabels[key] ?? key) : "Not specified",selected:key===data.shipType}))},
+          {key:"shipType",label:"Ship / Vehicle Type",value:data.shipType,choices:[...new Set(["",...Object.keys(shipChoices),data.shipType])].map(key=>({key,label:key ? displayTerm(legacyLabels[key] ?? key) : "Not specified",selected:key===data.shipType}))},
           {key:"size",label:"Size Category",value:data.size,choices:[{key:"",label:"Not specified"},{key:"S",label:"Small"},{key:"M",label:"Medium"},{key:"L",label:"Large"}].map(x=>({...x,selected:x.key===data.size}))},
           {key:"speed",label:"Top Speed"+(data.speedUnit ? " ("+(legacyLabels[data.speedUnit] ?? data.speedUnit)+")" : " (knots)"),value:data.speed,number:true,step:"any"},
           {key:"maxCrew",label:"Max Crew Size",value:data.maxCrew,number:true},
@@ -660,7 +665,7 @@ function sheet(Base, actor) {
         types:systemTypes.map(key=>({key,label:title(key)})),
         legacyNotes:legacyEntries(data.abilities,data.items,data.feats,data.disadvantages),
         legacyAbilities:legacyEntries(data.abilities,data.feats,data.disadvantages,data.fruit?[data.fruit]:[]),legacyEquipment:legacyEntries(data.items),
-        topline:ship ? "" : [data.race,data.class,data.career].filter(Boolean).map(x=>legacyLabels[x] ?? x).join(" · ")
+        topline:ship ? "" : [raceIdentity(data),data.class,data.career].filter(Boolean).map(x=>displayTerm(legacyLabels[x] ?? x)).join(" · ")
       };
     }
     async _onRender(context, options) {

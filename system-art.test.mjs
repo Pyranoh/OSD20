@@ -5,16 +5,16 @@ import {buildCharacter,quickDraft} from "./creation-rules.mjs";
 import {buildFactionNpc} from "./faction-npcs.mjs";
 import {DISADVANTAGES} from "./creation-feats.mjs";
 import {buildShip} from "./ship-generator.mjs";
-import {actorArtwork,itemArtwork,STRAWHAT_PORTRAIT} from "./system-art.mjs";
+import {actorArtwork,itemArtwork,TIDEGLASS_PORTRAIT} from "./system-art.mjs";
 import {displayFields,displayTerm} from "./terminology.mjs";
 const pathOf=s=>new URL(s.replace("systems/ocean-sovereigns-d20/",""),import.meta.url);
 test("PC, NPC and faction generators set the illustrated actor portrait and their native token",async()=>{
  const pc=buildCharacter({...quickDraft({name:"PC"}),disadvantages:DISADVANTAGES.slice(0,3).map(x=>x.id)},"character");
  for(const data of [pc,buildCharacter(quickDraft({name:"NPC"}),"npc"),buildFactionNpc()]){
-  assert.equal(data.img,STRAWHAT_PORTRAIT);assert.equal(data.prototypeToken.texture.src,STRAWHAT_PORTRAIT);
+  assert.equal(data.img,TIDEGLASS_PORTRAIT);assert.equal(data.prototypeToken.texture.src,TIDEGLASS_PORTRAIT);
   assert.ok(data.items.length);assert.ok(data.items.every(i=>i.img?.startsWith("systems/ocean-sovereigns-d20/assets/")));
  }
- await access(pathOf(STRAWHAT_PORTRAIT));
+ await access(pathOf(TIDEGLASS_PORTRAIT));
 });
 test("ship art and custom portrait or token paths are preserved separately",async()=>{
  const a=buildShip({name:"Test Waver",shipType:"Waver"});assert.match(a.img,/waver-/);await access(pathOf(a.img));

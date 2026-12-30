@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Tideglass compass and anchor">
+<defs><radialGradient id="t"><stop stop-color="#21535a"/><stop offset="1" stop-color="#09232f"/></radialGradient></defs>
+<rect width="160" height="160" rx="22" fill="url(#t)"/>
+<circle cx="80" cy="80" r="63" fill="none" stroke="#719a99" stroke-width="1.5"/>
+<circle cx="80" cy="80" r="53" fill="none" stroke="#365d64" stroke-width="1"/>
+<path d="M80 17l-5 15h10zm0 126-5-15h10zM17 80l15-5v10zm126 0-15-5v10z" fill="#e4bd7f"/>
+<path d="M80 53v63m-16-47h32m-48 18c0 20 15 31 32 31s32-11 32-31m-64 0-7 11 13-1m58-10 7 11-13-1" fill="none" stroke="#f4d49b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80" cy="48" r="8" fill="#173e48" stroke="#f4d49b" stroke-width="4"/>
+</svg>
