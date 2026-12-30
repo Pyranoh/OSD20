@@ -176,7 +176,7 @@ const choicesFor = {
 function selectList(values, value) {
   return [...new Set(["",...values,value ?? ""])].map(key=>({key,label:key ? displayTerm(legacyLabels[key] ?? title(key)) : "—",selected:key===(value ?? "")}));
 }
-function fields(source, path="system", ship=false, docType="") {
+export function fields(source, path="system", ship=false, docType="") {
   return Object.entries(source).flatMap(([key,value]) => {
     const name=path+"."+key;
     if (path==="system" && (hiddenKeys.has(key) || key==="attributes" || (key==="skills") || (ship && ["shipType","size","dr","speed","topSpeed","cargo","crew","maxCrew","cannons","cargoCapacity","crewCount","speedUnit","cargoUnit"].includes(key)))) return [];
@@ -188,8 +188,8 @@ function fields(source, path="system", ship=false, docType="") {
     const family=key==="fruitType"||(key==="type"&&(docType==="devilFruit"||/\.(?:devilFruit|fruit)$/.test(path)));
     if(family)value=normalizeFamilyField(value);
     else if(docType==="devilFruit"&&typeof value==="string")value=powerVegetableText(value);
-    const choices=family?selectList(FRUIT_FAMILIES,value):choicesFor[key] && !(ship && key==="size") ? selectList(choicesFor[key],value) : null;
-    return [{name,label:family?"Power Vegetable Family":title(key),value,choices,flag:typeof value==="boolean", number:typeof value==="number", section:name,
+    const choices=family ? selectList(FRUIT_FAMILIES,value) : (path==="system" && typeof value==="string" && choicesFor[key] && !(ship && key==="size") ? selectList(choicesFor[key],value) : null);
+    return [{name,label:family?"Power Vegetable Family":key==="race" && path!=="system" ? "Racial Modifier" : title(key),value,choices,flag:typeof value==="boolean", number:typeof value==="number", section:name,
       long:["biography","description","notes","cargo","crew","benefit","prerequisites"].includes(key)}];
   });
 }
@@ -264,6 +264,73 @@ function groupProfile(sheetFields){
     {label:"Other Statistics",advanced:true,rows:sheetFields.filter(f=>!matched.has(f.section.slice(7))&&!["system.currency","system.dr"].includes(f.section))}
   ].filter(g=>g.rows.length);
 }
+
+// Foundry renders system window controls outside the sheet body. Keep native controls
+// and their click handlers; only provide accessible labels and restore core styling.
+export function labelWindowControls(applicationRoot) {
+  const header = applicationRoot?.querySelector?.(".window-header");
+  if (!header) return;
+  const labels = {
+    close:"Close Window",minimize:"Minimize Window",maximize:"Maximize Window",
+    configure:"Configure Sheet",configureSheet:"Configure Sheet",
+    "configure-sheet":"Configure Sheet",copy:"Copy",edit:"Edit",
+    "toggle-sheet":"Configure Sheet", "toggleSheet":"Configure Sheet"
+  };
+  for (const control of header.querySelectorAll("button")) {
+    const action = control.dataset.action ?? control.dataset.control ?? "";
+    const tooltip = control.getAttribute("aria-label") || control.getAttribute("data-tooltip") || control.getAttribute("title");
+    const localized = tooltip && globalThis.game?.i18n?.localize ? game.i18n.localize(tooltip) : tooltip;
+    const label = labels[action] ?? localized ?? (action ? action.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/[-_]/g," ") : "");
+    if (label) {
+      control.title = label;
+      if (!control.hasAttribute("aria-label")) control.setAttribute("aria-label",label);
+      if (!control.hasAttribute("data-tooltip")) control.dataset.tooltip = label;
+    }
+  }
+}
+
+export function decorateSheetButtons(root) {
+  const actions = {
+    attack:["fa-crosshairs","Roll Weapon Attack"],
+    throw:["fa-bullseye","Roll Thrown Attack"],
+    throwdamage:["fa-burst","Roll Thrown Damage"],
+    damage:["fa-burst","Roll Damage"],
+    equip:["fa-shield-halved","Equip Item"],
+    delete:["fa-trash-can","Delete Item"],
+    create:["fa-plus","Add Item"],
+    unarmed:["fa-hand-fist","Roll Unarmed Damage"],
+    initiative:["fa-stopwatch","Roll Initiative"]
+  };
+  const rollLabels = {check:"Roll Attribute Check",training:"Roll Skill Check",secondary:"Roll Secondary Skill"};
+  for (const button of root.querySelectorAll("button[data-op]")) {
+    const op = button.dataset.op;
+    if (op==="open") {
+      const current=button.getAttribute("title");
+      if (!current) button.title="Open Item Details";
+      continue;
+    }
+    const rollTitle=rollLabels[op];
+    if (rollTitle) {
+      button.title=rollTitle;
+      button.dataset.tooltip=rollTitle;
+      if (!button.hasAttribute("aria-label")) button.setAttribute("aria-label",rollTitle+" "+button.textContent.trim());
+      continue; // Retain the rolled bonus (e.g. d20 +3) as visible text.
+    }
+    if (!Object.hasOwn(actions,op)) continue;
+    const [icon,defaultLabel]=actions[op];
+    const label=op==="equip" ? (button.getAttribute("aria-pressed")==="true" ? "Unequip Item" : "Equip Item")
+      : op==="delete" ? (button.getAttribute("aria-label") ?? defaultLabel) : defaultLabel;
+    const graphic=document.createElement("i");
+    graphic.className="fa-solid "+icon;
+    graphic.setAttribute("aria-hidden","true");
+    button.replaceChildren(graphic);
+    button.classList.add("gl-icon-action");
+    button.setAttribute("title",label);
+    button.setAttribute("aria-label",label);
+    button.dataset.tooltip=label;
+  }
+}
+
 const autoAttributes = new Set(["def","initiative","fsave","rsave","wsave"]);
 function sheet(Base, actor) {
   return class extends HandlebarsApplicationMixin(Base) {
@@ -362,6 +429,8 @@ function sheet(Base, actor) {
         if(this.openSections.has(field.dataset.section)) field.open=true;
         field.ontoggle=()=>field.open ? this.openSections.add(field.dataset.section) : this.openSections.delete(field.dataset.section);
       }
+      decorateSheetButtons(root);
+      labelWindowControls(this.element);
       for (const button of root.querySelectorAll("[data-op]")) {
         button.onclick = async () => {
           const {op,key} = button.dataset;
