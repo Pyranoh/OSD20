@@ -44,16 +44,20 @@ Open **Scenes → Ocean Sovereigns Crew Deck** as GM. The first click creates a 
 
 ## At the table
 
+*Current Tideglass layout rendered with example character data.*
+
+[Controls and rule references](docs/Tideglass-rulebook-preview.md).
+
 <table>
 <tr>
 <td width="48%" valign="top">
-<a href="https://github.com/user-attachments/assets/9ca8cf1b-ebbf-44a5-98cc-bce323280ee8"><img width="100%" src="https://github.com/user-attachments/assets/9ca8cf1b-ebbf-44a5-98cc-bce323280ee8" alt="Milo Reefward the Wayfinder’s character sheet showing attributes, defenses, and combat actions"></a>
+![Tideglass character sheet with status cards, combat actions and bottom navigation](docs/tideglass-character-sheet.png)
 </td>
 <td valign="top">
 
 ### Build your crew
 
-Generate a character, choose their gear, and explore the strange abilities a Power Fruit can grant. When trouble starts, open **Combat** to roll attacks and damage.
+Generate a character, choose their gear, and explore the strange abilities a Power Vegetable can grant. When trouble starts, open **Combat** to roll attacks and damage.
 
 ### Take the helm
 
