@@ -109,6 +109,10 @@
       <div class="osd-simple-identity"><small class="tideglass-brand"><svg width="26" height="17" viewBox="0 0 26 17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12c4.2 0 5.2-5 9.5-5 3.8 0 4 4 7.7 4 2.8 0 4.1-1.6 6.8-1.6M1 16c4.2 0 5.2-4 9.5-4 3.8 0 4 4 7.7 4 2.8 0 4.1-1.6 6.8-1.6M17 7V2l3-1 3 1v4"/></svg>OCEAN SOVEREIGNS D20<span> / {{sheetType}}</span></small>
         <input name="name" value="{{doc.name}}" aria-label="Character name" title="{{doc.name}}" required>
         <div class="osd-simple-tags">{{#each identityTags}}<span>{{this}}</span>{{else}}<span>Unassigned identity</span>{{/each}}</div>
+        {{#if editable}}<div class="osd-identity-actions" role="group" aria-label="Damage actions">
+          <button type="button" data-op="rulesDamage" data-osd-text><i class="fa-solid fa-heart-crack" aria-hidden="true"></i> Apply Damage</button>
+          <button type="button" data-op="unarmed" data-osd-text><i class="fa-solid fa-hand-fist" aria-hidden="true"></i> Unarmed Damage</button>
+        </div>{{/if}}
       </div>
       <div class="osd-simple-level"><span>Level</span><strong>{{doc.system.level}}</strong>{{#if hasXP}}<small>{{doc.system.xp}} XP</small>{{/if}}</div>
     </header>
@@ -117,6 +121,7 @@
         <label><span>HP</span><input aria-label="Current health" type="number" name="system.hp" data-dtype="Number" value="{{doc.system.hp}}"></label>
         <label><span>Max HP</span><input aria-label="Maximum health" type="number" name="system.hpMax" data-dtype="Number" value="{{doc.system.hpMax}}"></label>
         <div class="osd-nonlethal"><span title="Nonlethal damage">Nonlethal</span><strong aria-label="Accumulated nonlethal damage">{{nonlethal}}</strong></div>
+        {{#if editable}}<button type="button" class="osd-hp-heal" data-op="rulesHeal" data-osd-text aria-label="Heal / Rest" title="Heal / Rest"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></button>{{/if}}
         <progress aria-label="Health remaining" max="{{healthBarMax}}" value="{{healthBarValue}}"></progress>
       </div>
       {{#if editable}}
@@ -160,10 +165,8 @@
     <div class="osd-simple-tools">
       <section class="osd-simple-shortcuts" aria-label="Quick actions">
         <span>Quick rolls</span>
-        <button type="button" data-op="rulesDamage">Apply Damage</button>
-        <button type="button" data-op="rulesHeal">Heal / Rest</button>{{#if dying}}<button type="button" data-op="rulesStabilize">Stabilization</button>{{/if}}
+        {{#if dying}}<button type="button" data-op="rulesStabilize">Stabilization</button>{{/if}}
         {{#each readyWeapons}}<button type="button" class="osd-simple-weapon" data-op="attack" data-item="{{id}}" data-osd-text aria-label="Roll attack with {{name}}">{{name}}</button>{{/each}}
-        <button type="button" data-op="unarmed" data-osd-text>Unarmed Damage</button>
         {{#if damage}}<button type="button" data-op="damage" data-osd-text>Damage</button>{{/if}}
       </section>
       {{#if statEditor}}

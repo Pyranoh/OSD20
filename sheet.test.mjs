@@ -230,3 +230,12 @@ test("Attribute summary shows names and modifiers without the secondary score li
  assert.match(row,/numberFormat mod/);
  assert.doesNotMatch(row,/Score \{\{value\}\}/);
 });
+
+test("Identity has the damage actions and the health card has the accessible Heal / Rest button",async()=>{
+ const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+ const head=h.match(/<header class="osd-simple-hero"[\s\S]+?<\/header>/)?.[0]??"";
+ const hp=h.match(/<div class="osd-simple-hp"[\s\S]+?<progress[^>]+><\/progress>/)?.[0]??"";
+ assert.match(head,/osd-simple-tags[\s\S]*data-op="rulesDamage"[\s\S]*data-op="unarmed"/);
+ assert.match(hp,/data-op="rulesHeal"[^>]+aria-label="Heal \/ Rest"/);
+ assert.equal((h.match(/data-op="rulesHeal"/g)??[]).length,1);
+});
