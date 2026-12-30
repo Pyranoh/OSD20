@@ -494,6 +494,12 @@ function formatFruitCard(card){
   return {...displayFields(card),family:displayTerm(card.family),common:displayTerm(card.common),starterRules:displayTerm(card.starterRules),form:displayTerm(card.form),progressionRules:card.progressionRules?.map(v=>normalizedReferenceText(displayTerm(v))),featList:feats.map(f=>({...displayFields(f),acquisitionLabel:labels[f.acquisition]??String(f.acquisition??"").replaceAll("-"," "),prerequisiteLabel:(f.requires??[]).map(k=>titles.get(k)??k).join(", ")}))};
 }
 // The folio moves existing model fields. Each field is bound to the form at most once.
+export function profileReadout(row, group) {
+  const value=row.value;
+  const missing=value==null || (typeof value==="string" && !value.trim()) || (group==="appearance" && value===0);
+  const selected=row.choices?.find(option=>option.selected)?.label;
+  return {label:row.label,missing,value:missing?"Not set":(selected??value)};
+}
 function folioContext(document, data, sheetFields, checks) {
   const claimed=new Set(["currency","dr"]);
   const pick=(...keys)=>keys.flatMap(key=>{
@@ -513,7 +519,7 @@ function folioContext(document, data, sheetFields, checks) {
   const profileGroups=[
     {key:"allegiance",label:"Origin & Allegiance",rows:pick("island","faction","fame","alignment")},
     {key:"appearance",label:"Appearance",rows:pick("age","gender","height","weight","skinColor","eyeColor","hairColor")}
-  ].filter(group=>group.rows.length).map(group=>({...group,visible:group.rows.filter(row=>row.value!==undefined && row.value!=="" && row.value!==null && (group.key!=="appearance" || row.value!==0))}));
+    ].filter(group=>group.rows.length).map(group=>({...group,readout:group.rows.map(row=>profileReadout(row,group.key))}));
   const combatFieldGroups=[
     {label:"Movement & Reach",rows:pick("size","space","reach","speed","movement")},
     {label:"Resistances & Modifiers",rows:pick("resistances","bonuses")}

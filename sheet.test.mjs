@@ -275,3 +275,13 @@ test("Only the status cards use the reduced value type size",async()=>{
  const css=await readFile(new URL("captains-log.css",import.meta.url),"utf8");
  assert.match(css,/\.osd-simple-status\{\s*--osd-card-label-row:14px;[^\n]*\n\s*--osd-status-value:\.90rem;/);
 });
+
+test("Logbook preserves saved profile values, includes unset fields and keeps numeric zero where valid",async()=>{
+ assert.deepEqual(mod.profileReadout({label:"Faction",value:"Cindermist Guard"},"allegiance"),{label:"Faction",missing:false,value:"Cindermist Guard"});
+ assert.equal(mod.profileReadout({label:"Fame",value:0},"allegiance").value,0);
+ assert.equal(mod.profileReadout({label:"Age",value:0},"appearance").value,"Not set");
+ assert.equal(mod.profileReadout({label:"Age",value:"  "},"appearance").missing,true);
+ assert.equal(mod.profileReadout({label:"Age",value:21},"appearance").value,21);
+ const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+ assert.match(h,/{{#each readout}}<div class="osd-profile-row"><dt>{{label}}<\/dt><dd{{#if missing}}/);
+});

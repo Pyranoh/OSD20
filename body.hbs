@@ -290,7 +290,7 @@
       </section>
       <div class="osd-log-meta">
         {{#each profileGroups}}<section><h3>{{label}}</h3>
-          {{#if visible.length}}<dl>{{#each visible}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>{{else}}<p class="osd-empty">Nothing recorded.</p>{{/if}}
+          <dl>{{#each readout}}<div class="osd-profile-row"><dt>{{label}}</dt><dd{{#if missing}} class="osd-profile-missing"{{/if}}>{{value}}</dd></div>{{/each}}</dl>
           {{#if @root.editable}}<details data-section="folio-{{key}}"><summary>Edit {{label}}</summary><div class="entries">{{> rows rows}}</div></details>{{/if}}
         </section>{{/each}}
       </div>
