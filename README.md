@@ -51,7 +51,8 @@ Open **Scenes → Ocean Sovereigns Crew Deck** as GM. The first click creates a 
 <table>
 <tr>
 <td width="48%" valign="top">
-![Tideglass character sheet with status cards, combat actions and bottom navigation](docs/tideglass-character-sheet.png)
+!<img width="1008" height="765" alt="image" src="https://github.com/user-attachments/assets/4b32384e-1194-42f2-8eee-56c6cabf0c6d" />
+
 </td>
 <td valign="top">
 
