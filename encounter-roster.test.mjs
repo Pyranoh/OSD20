@@ -38,3 +38,16 @@ test("role selection uses canonical compendium statblocks in dice simulation",()
  assert.ok(result.enemies.every(e=>e.role==="diver"));
  for(const e of result.enemies)assert.deepEqual(e.source.system,buildRosterNpc("wild-waters",e.role,e.level).system);
 });
+
+test("near-crew and exact levels do not silently fall back to level one",()=>{
+ const crew=[encounterNpcProfile(buildRosterNpc("marines","guard",10)),encounterNpcProfile(buildRosterNpc("marines","sharpshooter",10)),encounterNpcProfile(buildRosterNpc("marines","diver",10))];
+ const base={party:crew,difficulty:"standard",maxEnemies:4,faction:"wild-waters",trials:200,candidateCount:22};
+ const near=recommendSimulatedEncounter({...base,enemyLevel:"near"});
+ assert.deepEqual(near.levelRange,{min:8,max:12});
+ assert.equal(near.screenedProfiles,50);
+ assert.ok(near.enemies.every(x=>x.level>=8&&x.level<=12));
+ const exact=recommendSimulatedEncounter({...base,enemyLevel:"10",roleFocus:"breaker"});
+ assert.deepEqual(exact.levelRange,{min:10,max:10});
+ assert.ok(exact.enemies.every(x=>x.source.system.level===10&&x.profile.level===10));
+ assert.throws(()=>recommendEncounter({...base,enemyLevel:"21"}),RangeError);
+});

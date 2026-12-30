@@ -21,6 +21,7 @@ const cleanName=s=>String(s??"").trim().slice(0,120);
 export function layoutEncounter(result){
  const m=result.metrics??{};
  const values=[
+  ["Enemy Levels Searched",result.levelRange?(result.levelRange.min===result.levelRange.max?String(result.levelRange.min):result.levelRange.min+" to "+result.levelRange.max):null],
   ["NPC Profiles Screened",metric(result.screenedProfiles)],
   ["Lineups Dice-Tested",metric(result.testedRosters)],
   ["Crew / Enemies",m.partySize!=null?metric(m.partySize)+" / "+metric(m.enemySize):null],
@@ -61,7 +62,7 @@ export function registerEncounters({weaponAttack,weaponDamageBonus}={}){
   constructor({mode="encounter",name="",level=2,faction="marines"}={}){
    super();
    this.single=mode==="single";
-   this.data={name:String(name??""),level:+level||2,faction:Object.hasOwn(factionProfiles,faction)?faction:"marines",role:"guard",roleFocus:"",difficulty:"standard",maxEnemies:8,rested:false,targeting:"focus",seed:0};
+   this.data={name:String(name??""),level:+level||2,faction:Object.hasOwn(factionProfiles,faction)?faction:"marines",role:"guard",roleFocus:"",enemyLevel:"near",difficulty:"standard",maxEnemies:8,rested:false,targeting:"focus",seed:0};
    this.selected=[];this.manual=[];this.result=null;this.signature=null;this.error="";this.busy=false;
   }
   get title(){return this.single?"Ocean Sovereigns D20 · Faction NPC Template":"Ocean Sovereigns D20 · Encounter Builder";}
@@ -69,7 +70,7 @@ export function registerEncounters({weaponAttack,weaponDamageBonus}={}){
   capture(){
    if(!(this.element instanceof HTMLFormElement))return;
    const form=new FormData(this.element);
-   for(const k of ["name","faction","role","roleFocus","level","difficulty","maxEnemies","targeting"]){
+   for(const k of ["name","faction","role","roleFocus","enemyLevel","level","difficulty","maxEnemies","targeting"]){
     if(form.has(k))this.data[k]=form.get(k);
    }
    if(!this.single){
@@ -99,7 +100,7 @@ export function registerEncounters({weaponAttack,weaponDamageBonus}={}){
    if(!active.length)throw Error("Select at least one PC with positive HP or enter a manual player profile.");
    if(active.length>12)throw Error("The estimate supports up to 12 active player characters.");
    const warnings=all.flatMap(p=>p.hp<=0?[`${p.name}: excluded at 0 HP.`]:(p.warnings??[]).map(w=>p.name+": "+w));
-   return {name:cleanName(d.name),party:active,difficulty:d.difficulty,faction:d.faction,seed:d.seed,roleFocus:d.roleFocus,maxEnemies:cap,targeting:d.targeting,warnings};
+   return {name:cleanName(d.name),party:active,difficulty:d.difficulty,faction:d.faction,seed:d.seed,roleFocus:d.roleFocus,enemyLevel:d.enemyLevel,maxEnemies:cap,targeting:d.targeting,warnings};
   }
   async generate(){
    if(this.busy||!canCreate())return;
@@ -155,7 +156,7 @@ export function registerEncounters({weaponAttack,weaponDamageBonus}={}){
    const manual=this.manual.map((row,i)=>({i,ordinal:i+1,fields:fields.map(([key,label,type,min,max,step])=>({key,label,type,min,max,step,name:"manual_"+i+"_"+key,value:row[key],numeric:type==="number"})),
     damages:damageTypes.map(k=>({id:k,label:asLabel(k),selected:row.damageType===k}))}));
    return {...context,single:this.single,data:d,pcs,manual,errors:this.error?[this.error]:[],
-    factions:options(factionProfiles,d.faction),roles:options(npcRoles,d.role),roleFilters:options({"":"Any role",...npcRoles},d.roleFocus),maxNpcLevel:ENCOUNTER_MAX_LEVEL,targetModes:options({focus:"Focus vulnerable targets",random:"Random target selection"},d.targeting),
+    factions:options(factionProfiles,d.faction),roles:options(npcRoles,d.role),roleFilters:options({"":"Any role",...npcRoles},d.roleFocus),maxNpcLevel:ENCOUNTER_MAX_LEVEL,enemyLevels:[["near","Near crew level"],["any","Any level (1 to "+ENCOUNTER_MAX_LEVEL+")"],...Array.from({length:ENCOUNTER_MAX_LEVEL},(_,i)=>[String(i+1),"Exactly level "+(i+1)])].map(([id,label])=>({id,label,selected:id===d.enemyLevel})),targetModes:options({focus:"Focus vulnerable targets",random:"Random target selection"},d.targeting),
     difficulties:ENC_DIFFICULTIES.map(x=>({...x,selected:x.id===d.difficulty})),
     result:this.result?layoutEncounter(this.result):null};
   }

@@ -240,12 +240,12 @@ function tuningCost(s,goal,candidate) {
  */
 export function recommendSimulatedEncounter({
  party,difficulty="standard",faction="marines",seed=0,maxEnemies,trials=600,
- candidateCount=22,roleFocus="",maxRounds=24,targeting="focus",criticalHits=true,trace=false
+ candidateCount=22,roleFocus="",enemyLevel="any",maxRounds=24,targeting="focus",criticalHits=true,trace=false
 }={}) {
  const n=assertRange(trials,"Trials",minTrials,maxTrials,true);
  const wanted=assertRange(candidateCount,"Candidate count",1,36,true);
  const maxCandidates=Math.min(wanted,party?.length>16?12:36);
- const anchor=recommendEncounter({party,difficulty,faction,seed,maxEnemies,roleFocus,alternativeCount:maxCandidates-1});
+ const anchor=recommendEncounter({party,difficulty,faction,seed,maxEnemies,roleFocus,enemyLevel,alternativeCount:maxCandidates-1});
  const {alternatives=[],...base}=anchor;
  const all=[{enemies:base.enemies,metrics:base.metrics},...alternatives];
  const goal=SIMULATION_TARGETS[base.selectedDifficulty];
@@ -257,7 +257,7 @@ export function recommendSimulatedEncounter({
  const simulation=simulateEncounter({party,enemies:picked.enemies,trials:n,seed:String(seed)+":validate",maxRounds,targeting,criticalHits,trace});
  const estimatedDifficulty=labelSimulation(simulation);
  const warnings=[...simulation.warnings,"Difficulty labels are campaign tuning targets, not official challenge ratings or predictions for a single fight."];
- if(estimatedDifficulty==="inconclusive")warnings.push("Too many trials reached the round cap to classify the encounter. Try different weapons, fewer opponents or a longer round cap.");
+ if(estimatedDifficulty==="inconclusive")warnings.push("Too many trials reached the round cap to classify the encounter. Try different weapons, an adjusted enemy level, fewer opponents or a longer round cap.");
  else if(estimatedDifficulty!==base.selectedDifficulty)warnings.push("The nearest tested roster plays like "+estimatedDifficulty+", not "+base.selectedDifficulty+". Consider changing the enemy cap, roster or tactical assumptions.");
  if(simulation.anyPcKnockoutRate>=0.50&&simulation.partyWinRate>=0.80)warnings.push("The party often wins, but at least one member still goes down in many trials.");
  if(simulation.partyWinRate>=0.98 && simulation.anyPcKnockoutRate<=0.05 && ["standard","hard","deadly"].includes(base.selectedDifficulty))warnings.push("These baseline faction loadouts do not meaningfully threaten the party in the selected model. Review the party’s DR and the opponents’ actual weapon or ability damage before using this roster.");

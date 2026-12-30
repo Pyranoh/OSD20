@@ -263,18 +263,29 @@ function rolePatterns(count,seed,roles,focus) {
     ...(count>1 ? [Array(count).fill(role)] : [])
   ]);
 }
-function optionsFor(party,maxEnemies) {
+export function encounterLevelRange(party,selection="any") {
+  if(selection==="any") return {min:1,max:ENCOUNTER_MAX_LEVEL};
+  if(selection==="near") {
+    const levels=party.map(p=>p.level).sort((a,b)=>a-b);
+    const middle=Math.floor(levels.length/2);
+    const median=bound(Math.round((levels[middle]+levels[Math.floor((levels.length-1)/2)])/2),1,ENCOUNTER_MAX_LEVEL);
+    return {min:bound(median-2,1,ENCOUNTER_MAX_LEVEL),max:bound(median+2,1,ENCOUNTER_MAX_LEVEL)};
+  }
+  const exact=inputNumber(selection,"Enemy level",{min:1,max:ENCOUNTER_MAX_LEVEL,integer:true});
+  return {min:exact,max:exact};
+}
+function optionsFor(party,maxEnemies,range) {
   const levels=party.map(p=>p.level).sort((a,b)=>a-b);
   const median=levels[Math.floor((levels.length-1)/2)];
   const offsets=[-8,-5,-3,-2,-1,0,1,2,3,5,8,12];
-  const anchors=[...new Set([1,median,levels[0],levels.at(-1),...offsets.map(x=>median+x)].map(x=>bound(x,1,ENCOUNTER_MAX_LEVEL)))].sort((a,b)=>a-b);
+  const anchors=[...new Set([range.min,range.max,median,levels[0],levels.at(-1),...offsets.map(x=>median+x)].map(x=>bound(x,range.min,range.max)))].sort((a,b)=>a-b);
   // Keep the search finite for large parties without excluding the supplied cap.
   const stride=Math.floor(maxEnemies/14)||1;
   const counts=[...new Set([1,...Array.from({length:Math.floor(maxEnemies/stride)},(_,i)=>(i+1)*stride),maxEnemies])];
   return {anchors,counts};
 }
 const relativeTierCost=(score,target)=>Math.abs(Math.log((score+0.025)/(target+0.025)));
-export function recommendEncounter({party,difficulty="standard",faction="marines",seed=0,maxEnemies,alternativeCount=0,roleFocus=""}={}) {
+export function recommendEncounter({party,difficulty="standard",faction="marines",seed=0,maxEnemies,alternativeCount=0,roleFocus="",enemyLevel="any"}={}) {
   const {verified,living}=availableParty(party);
   const selectedDifficulty=ENC_DIFFICULTIES.find(d=>d.id===normalizeLabel(difficulty));
   if(!selectedDifficulty) throw RangeError("Unknown difficulty. Choose Trivial, Easy, Standard, Hard or Deadly.");
@@ -285,7 +296,8 @@ export function recommendEncounter({party,difficulty="standard",faction="marines
   const rolesAvailable=focus?[focus]:Object.keys(npcRoles);
   const extra=inputNumber(alternativeCount,"Alternative count",{min:0,max:36,integer:true});
   const cap=inputNumber(maxEnemies??Math.min(16,Math.max(4,living.length+4)),"Maximum enemies",{min:1,max:maxEnemySize,integer:true});
-  const {anchors,counts}=optionsFor(living,cap);
+  const levelRange=encounterLevelRange(living,enemyLevel);
+  const {anchors,counts}=optionsFor(living,cap,levelRange);
   const chosenProfile=factionProfiles[factionId];
   const candidates=[], cache=new Map(), match=pairMemo();
   function getCandidate(role,level) {
@@ -310,12 +322,12 @@ export function recommendEncounter({party,difficulty="standard",faction="marines
   }
   // Score every exact role/level profile against the current party before
   // exploring mixed lineups near the party's range.
-  for(const role of rolesAvailable)for(let level=1;level<=ENCOUNTER_MAX_LEVEL;level++)
+  for(const role of rolesAvailable)for(let level=levelRange.min;level<=levelRange.max;level++)
     screen([[role,level]]);
   for(const count of counts.filter(n=>n>1))for(const roles of rolePatterns(count,seed,rolesAvailable,focus))for(const base of anchors)for(const spread of [0,1,2,3]) {
     const members=roles.map((role,i)=>{
       const mix=spread===1?(i===0?0:-2):spread===2?(i%2===0?0:-3):spread===3?(i===0?1:-1):0;
-      return [role,bound(base+(role==="captain"?2:role==="skirmisher"?-1:0)-(i>living.length?1:0)+mix,1,ENCOUNTER_MAX_LEVEL)];
+      return [role,bound(base+(role==="captain"?2:role==="skirmisher"?-1:0)-(i>living.length?1:0)+mix,levelRange.min,levelRange.max)];
     });
     screen(members);
   }
@@ -392,5 +404,5 @@ export function recommendEncounter({party,difficulty="standard",faction="marines
   if(metrics.peakEnemyBurst>=0.25) warnings.push("One opponent has at least a 25% chance of dropping one party member in a modeled round at the supplied average damage per hit.");
   if(metrics.oneRoundFocus>=0.75) warnings.push("If enemies can all concentrate fire, one party member may be overwhelmed even if the group estimate looks manageable.");
   if(estimatedDifficulty!==selectedDifficulty.id) warnings.push("The closest supported roster is "+estimatedDifficulty+", not "+selectedDifficulty.id+". Review levels, gear and the enemy cap before using it.");
-  return {screenedProfiles:cache.size,screenedLineups:candidates.length,faction:factionId,factionLabel:chosenProfile.label,selectedDifficulty:selectedDifficulty.id,estimatedDifficulty,metrics,enemies,warnings,...(extra?{alternatives}:{})};
+  return {levelRange,screenedProfiles:cache.size,screenedLineups:candidates.length,faction:factionId,factionLabel:chosenProfile.label,selectedDifficulty:selectedDifficulty.id,estimatedDifficulty,metrics,enemies,warnings,...(extra?{alternatives}:{})};
 }
