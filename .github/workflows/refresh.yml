@@ -1,0 +1,25 @@
+name: Refresh Foundry packages
+on:
+  push:
+    branches: [publish/refresh-packages]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for tag in v1.6.4 v1.6.5 v1.6.8 v1.6.9; do
+            cd packages/$tag
+            unzip -tq ocean-sovereigns-d20.zip
+            unzip -p ocean-sovereigns-d20.zip system.json | cmp - system.json
+            gh release upload "$tag" ocean-sovereigns-d20.zip system.json --clobber
+            cd ../..
+          done

@@ -1,0 +1,352 @@
+{
+  "id": "ocean-sovereigns-d20",
+  "title": "Ocean Sovereigns D20",
+  "description": "English nautical fantasy D20 rules with native character, NPC and ship generators for Foundry VTT 14.",
+  "authors": [
+    {
+      "name": "Ocean Sovereigns D20",
+      "url": "https://github.com/Pyranoh/OSD20"
+    }
+  ],
+  "version": "1.6.8",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "npc": {},
+      "ship": {}
+    },
+    "Item": {
+      "weapon": {},
+      "armor": {},
+      "equipment": {},
+      "devilFruit": {},
+      "feat": {},
+      "disadvantage": {},
+      "skill": {},
+      "power": {}
+    }
+  },
+  "esmodules": [
+    "main.mjs"
+  ],
+  "styles": [
+    "sheet.css"
+  ],
+  "initiative": "1d20 + @initiativeBonus",
+  "grid": {
+    "distance": 5,
+    "units": "ft"
+  },
+  "primaryTokenAttribute": "hp",
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch (Ocean Sovereigns D20: English)",
+      "path": "lang/de.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "weapons",
+      "label": "Weapons",
+      "type": "Item",
+      "path": "packs/references-163/weapons",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/weapons-banner.svg"
+    },
+    {
+      "name": "armor",
+      "label": "Armor and Shields",
+      "type": "Item",
+      "path": "packs/references-163/armor",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/armor-banner.svg"
+    },
+    {
+      "name": "equipment",
+      "label": "General Items and Career Kits",
+      "type": "Item",
+      "path": "packs/references-163/equipment",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/equipment-banner.svg"
+    },
+    {
+      "name": "advanced-equipment",
+      "label": "Advanced Equipment, Dials and Shellcaster",
+      "type": "Item",
+      "path": "packs/references-163/advanced-equipment",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/advanced-equipment-banner.svg"
+    },
+    {
+      "name": "feats",
+      "label": "Feats",
+      "type": "Item",
+      "path": "packs/power-vegetables-164/feats",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/feats-banner.svg"
+    },
+    {
+      "name": "disadvantages",
+      "label": "Disadvantages",
+      "type": "Item",
+      "path": "packs/references-163/disadvantages",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/disadvantages-banner.svg"
+    },
+    {
+      "name": "skills",
+      "label": "Skills",
+      "type": "Item",
+      "path": "packs/references-163/skills",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/skills-banner.svg"
+    },
+    {
+      "name": "implants",
+      "label": "Cyborg Implants",
+      "type": "Item",
+      "path": "packs/references-163/implants",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/implants-banner.svg"
+    },
+    {
+      "name": "creation-reference",
+      "label": "Races, Classes and Careers",
+      "type": "Item",
+      "path": "packs/references-163/creation-reference",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/creation-reference-banner.svg"
+    },
+    {
+      "name": "devil-fruits",
+      "label": "Power Vegetables",
+      "type": "Item",
+      "path": "packs/branding-165/devil-fruits",
+      "system": "ocean-sovereigns-d20",
+      "banner": "systems/ocean-sovereigns-d20/assets/fruit-art/vegetable-market.svg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "fruit-relics",
+      "label": "Crop-Bound Relics",
+      "type": "Item",
+      "path": "packs/power-vegetables-164/fruit-relics",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/fruit-relics-banner.svg"
+    },
+    {
+      "name": "ship-weapons",
+      "label": "Ship Weapons",
+      "type": "Item",
+      "path": "packs/references-163/ship-weapons",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/ship-weapons-banner.svg"
+    },
+    {
+      "name": "ships",
+      "label": "Ships and Vehicles",
+      "type": "Actor",
+      "path": "packs/references-163/ships",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/ships-banner.svg"
+    },
+    {
+      "name": "rolltables",
+      "label": "Random Tables",
+      "type": "RollTable",
+      "path": "packs/power-vegetables-164/rolltables",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/rolltables-banner.svg"
+    },
+    {
+      "name": "setting-journals",
+      "label": "Setting Journals",
+      "type": "JournalEntry",
+      "path": "packs/branding-165/setting-journals",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/setting-journals-banner.svg"
+    },
+    {
+      "name": "faction-npcs",
+      "label": "Faction NPCs",
+      "type": "Actor",
+      "path": "packs/power-vegetables-164/faction-npcs",
+      "system": "ocean-sovereigns-d20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/ocean-sovereigns-d20/assets/system-art/faction-npcs-banner.svg"
+    },
+    {
+      "name": "tide-bestiary",
+      "label": "Tide Bestiary",
+      "type": "Actor",
+      "path": "packs/branding-165/tide-bestiary",
+      "system": "ocean-sovereigns-d20",
+      "banner": "systems/ocean-sovereigns-d20/assets/bestiary/tide-bestiary-banner.svg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sea-legends",
+      "label": "Sea Legends",
+      "type": "Actor",
+      "path": "packs/branding-165/sea-legends",
+      "system": "ocean-sovereigns-d20",
+      "banner": "systems/ocean-sovereigns-d20/assets/bestiary/sea-legends-banner.svg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bestiary-tables",
+      "label": "Bestiary and Legend Tables",
+      "type": "RollTable",
+      "path": "packs/references-163/bestiary-tables",
+      "system": "ocean-sovereigns-d20",
+      "banner": "systems/ocean-sovereigns-d20/assets/bestiary/bestiary-tables-banner.svg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Ocean Sovereigns D20 Compendium",
+      "sorting": "a",
+      "packs": [
+        "weapons",
+        "armor",
+        "equipment",
+        "advanced-equipment",
+        "feats",
+        "disadvantages",
+        "skills",
+        "implants",
+        "creation-reference",
+        "devil-fruits",
+        "fruit-relics",
+        "ship-weapons",
+        "ships",
+        "rolltables",
+        "setting-journals",
+        "faction-npcs"
+      ]
+    },
+    {
+      "name": "Ocean Sovereigns D20: Bestiary & Sea Legends",
+      "sorting": "a",
+      "packs": [
+        "tide-bestiary",
+        "sea-legends",
+        "bestiary-tables"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "type": "cover",
+      "url": "systems/ocean-sovereigns-d20/assets/osd20-cover.webp"
+    },
+    {
+      "type": "setup",
+      "url": "systems/ocean-sovereigns-d20/assets/osd20-cover.webp"
+    }
+  ],
+  "url": "https://github.com/Pyranoh/OSD20",
+  "manifest": "https://github.com/Pyranoh/OSD20/releases/latest/download/system.json",
+  "download": "https://github.com/Pyranoh/OSD20/releases/download/v1.6.8/ocean-sovereigns-d20.zip"
+}
