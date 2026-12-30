@@ -11,7 +11,7 @@
       "name": "Ocean Sovereigns D20 · Foundry VTT v14 rewrite"
     }
   ],
-  "version": "1.6.5",
+  "version": "1.6.6",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -337,6 +337,16 @@
         "sea-legends",
         "bestiary-tables"
       ]
+    }
+  ],
+  "media": [
+    {
+      "type": "cover",
+      "url": "systems/ocean-sovereigns-d20/assets/osd20-cover.webp"
+    },
+    {
+      "type": "setup",
+      "url": "systems/ocean-sovereigns-d20/assets/osd20-cover.webp"
     }
   ]
 }
