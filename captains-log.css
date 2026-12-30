@@ -605,3 +605,13 @@
  .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-level-tools .osd-simple-edit>summary{gap:3px;padding:3px;font-size:.56rem}
  .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-level-tools .osd-simple-edit>summary i{font-size:.53rem}
 }
+
+/* Keep the capacity input below its label instead of letting the input cover it. */
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-carry-capacity:has(input){grid-template-rows:auto;align-content:center;padding-block:4px}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-carry-capacity>label{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;justify-items:center;align-items:center;gap:4px;width:100%;margin:0;min-width:0}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-carry-capacity>label>span{display:block;position:relative;z-index:1;line-height:1.16;white-space:nowrap;color:#d9ece9}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-carry-capacity>label>input{
+ grid-row:auto;box-sizing:border-box;min-height:0!important;height:18px!important;max-height:18px!important;
+ width:72%;max-width:62px;min-width:32px;margin:0!important;padding:0 3px!important;
+ border-radius:5px!important;line-height:1.1!important;font-size:.81rem!important;
+}

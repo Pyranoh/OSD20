@@ -256,3 +256,9 @@ test("Edit Scores stays a native disclosure underneath Level",async()=>{
  assert.equal((h.match(/data-section="simple-scores"/g)??[]).length,1);
  assert.match(head,/name="system.attributes.{{key}}.value"/);
 });
+
+test("Carry limit input sits below the label with a capped field height",async()=>{
+ const css=await readFile(new URL("captains-log.css",import.meta.url),"utf8");
+ assert.match(css,/\.osd-carry-capacity>label\{display:grid;[^}]*gap:4px/);
+ assert.match(css,/\.osd-carry-capacity>label>input\{[\s\S]*?height:18px!important;max-height:18px!important/);
+});
