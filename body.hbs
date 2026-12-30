@@ -148,10 +148,10 @@
       {{#each stats}}
         {{#if @root.editable}}
           <button type="button" data-op="check" data-key="{{key}}" aria-label="Roll {{label}}" title="{{label}}">
-            <span>{{short}}</span><strong>{{numberFormat mod sign=true decimals=0}}</strong><small>Score {{value}}</small>
+            <span>{{short}}</span><strong>{{numberFormat mod sign=true decimals=0}}</strong>
           </button>
         {{else}}
-          <div><span>{{short}}</span><strong>{{numberFormat mod sign=true decimals=0}}</strong><small>Score {{value}}</small></div>
+          <div><span>{{short}}</span><strong>{{numberFormat mod sign=true decimals=0}}</strong></div>
         {{/if}}
       {{/each}}
     </section>

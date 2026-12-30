@@ -222,3 +222,11 @@ test("Carrying capacity is the last top status card with one existing field bind
  const js=await readFile(new URL("main.mjs",import.meta.url),"utf8");
  assert.match(js,/capacityField=pick\("capacity"\)/);
 });
+
+test("Attribute summary shows names and modifiers without the secondary score line",async()=>{
+ const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+ const row=h.match(/<section class="osd-simple-stats"[\s\S]+?<\/section>/)?.[0]??"";
+ assert.match(row,/\{\{short\}\}/);
+ assert.match(row,/numberFormat mod/);
+ assert.doesNotMatch(row,/Score \{\{value\}\}/);
+});

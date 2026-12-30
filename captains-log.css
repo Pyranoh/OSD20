@@ -516,3 +516,5 @@
   .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
   .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status>.osd-carry-capacity{grid-column:3}
 }
+
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-stats> :is(button,div){min-height:31px;grid-template-columns:auto auto;align-content:center;align-items:center;justify-content:center;gap:4px;padding-block:4px;line-height:1.04}
