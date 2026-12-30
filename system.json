@@ -35,7 +35,8 @@
   ],
   "styles": [
     "sheet.css",
-    "crew-deck.css"
+    "crew-deck.css",
+    "captains-log.css"
   ],
   "initiative": "1d20 + @initiativeBonus",
   "grid": {
@@ -177,7 +178,7 @@
       "name": "devil-fruits",
       "label": "Power Vegetables",
       "type": "Item",
-      "path": "packs/branding-165/devil-fruits",
+      "path": "packs/source-rules-201/devil-fruits",
       "system": "ocean-sovereigns-d20",
       "banner": "systems/ocean-sovereigns-d20/assets/fruit-art/vegetable-market.svg",
       "ownership": {
@@ -188,7 +189,7 @@
     },
     {
       "name": "fruit-relics",
-      "label": "Crop-Bound Relics",
+      "label": "Optional Campaign · Crop-Bound Relics",
       "type": "Item",
       "path": "packs/power-vegetables-164/fruit-relics",
       "system": "ocean-sovereigns-d20",
@@ -229,7 +230,7 @@
       "name": "rolltables",
       "label": "Random Tables",
       "type": "RollTable",
-      "path": "packs/power-vegetables-164/rolltables",
+      "path": "packs/source-rules-201/rolltables",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",

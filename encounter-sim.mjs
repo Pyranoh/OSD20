@@ -80,7 +80,8 @@ function rollBase(p,rng) {
  if(!p.exact)return floorHit(p,chanceRounded(p.constant,rng));
  return floorHit(p,p.constant+sum(p.dice.map(x=>x.sign*die(x.sides,rng))));
 }
-const damageReduction=(m,target)=>m.damageType==="physical"?target.dr:Math.max(0,Number(target.resistances[m.damageType])||0);
+const damageReduction=(m,target)=>m.damageType==="physical"?target.dr:(Number(target.resistances[m.damageType])||0);
+const adjustedDamage=(raw,reduction)=>reduction<0?raw+Math.min(raw,-reduction):Math.max(0,raw-reduction);
 function hit(a,d,attBonus,defBonus){
  if(a===1)return false;
  return a===20||d===1||(d!==20&&a+attBonus>=d+defBonus);
@@ -93,9 +94,9 @@ function modeAgainst(attacker,target) {
  for(const mode of attacker.modes) {
   const reduction=damageReduction(mode,target);
   if(!isThreat(mode,reduction))continue;
-  if(!mode.expectations.has(reduction))mode.expectations.set(reduction,averageDamageAfterReduction(mode.profile.source,mode.profile.avg,reduction));
+  if(!mode.expectations.has(reduction))mode.expectations.set(reduction,reduction<0?adjustedDamage(mode.profile.avg,reduction):averageDamageAfterReduction(mode.profile.source,mode.profile.avg,reduction));
   const regular=mode.expectations.get(reduction);
-  const critical=Math.max(0,mode.profile.avg*mode.criticalMultiplier-reduction)*0.035;
+  const critical=adjustedDamage(mode.profile.avg*mode.criticalMultiplier,reduction)*0.035;
   const average=Math.max(0.001,regular+critical);
   const score=mode.offsets.reduce((n,offset)=>n+opposedHitProbability(mode.attack+offset,target.defense)*average,0);
   if(score>impact){impact=score;best=mode;}
@@ -157,7 +158,7 @@ function simulateFight(party,enemies,seed,maxRounds,policy,keepTrace,maxCritical
      if(maxCritical && a===20 && d===1) multiple++;
      if(multiple>1)criticalHits++;
      for(let i=0;i<multiple;i++)rawDamage+=rollBase(mode.profile,rng);
-     hpLoss=Math.max(0,rawDamage-damageReduction(mode,target));
+     hpLoss=adjustedDamage(rawDamage,damageReduction(mode,target));
      target.hp=Math.max(0,target.hp-hpLoss);
     }
     if(keepTrace&&trace.length<60)trace.push({round,attacker:unit.name,target:target.name,weapon:mode.name,

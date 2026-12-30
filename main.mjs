@@ -1,3 +1,4 @@
+import {damageTypes,accumulatedNonlethal,injuryStates,resolveAttackDamage,healDamage,stabilizationStep,takeOnCheck,saveEffect} from "./combat-rules.mjs";
 import {registerCrewDeck,openCrewDeck} from "./crew-deck.mjs";
 import {FRUIT_FAMILIES,powerVegetableText,normalizeFamilyField} from "./fruit-families.mjs";
 import {RACE,CLASSES} from "./creation-rules.mjs";
@@ -198,13 +199,122 @@ function itemSummary(i) {
   return {id:i.id,name:i.type==="devilFruit"?vegetableDisplay(i).name:displayTerm(i.name),sourceHint:itemSources(i)[0]?.line,img:i.img,kind:i.type,type:title(i.type),damage:!!(i.system.dmg || i.system.damage && typeof i.system.damage==="string"),weapon:i.type==="weapon",canThrow:i.type==="weapon" && canThrow(i),skill:i.type==="skill",quantity:i.system.quantity,
     equip:["armor","weapon"].includes(i.type),equipped:i.system.equipped,sort:i.sort ?? 0};
 }
-async function sendRoll(formula, source, flavor) {
+const chatDamageScope = "ocean-sovereigns-d20";
+const chatDamageFlag = "linkedDamage";
+
+async function sendRoll(formula, source, flavor, {followUp=null, inheritVisibility=null}={}) {
   const roll = new foundry.dice.Roll(formula, source?.getRollData() ?? {});
   await roll.evaluate();
-  const speaker = foundry.documents.ChatMessage.getSpeaker(source ? {actor:source} : {});
-  await roll.toMessage({speaker, flavor:foundry.utils.escapeHTML(String(flavor))});
+  const ChatMessage = foundry.documents.ChatMessage;
+  const speaker = ChatMessage.getSpeaker(source ? {actor:source} : {});
+  const data = {speaker, flavor:foundry.utils.escapeHTML(String(flavor))};
+  if(followUp) data.flags = {[chatDamageScope]:{[chatDamageFlag]:followUp}};
+  if(!inheritVisibility) return roll.toMessage(data);
+  // Follow-up rolls keep the exact recipients and blindness of the attack.
+  const messageData = await roll.toMessage(data,{create:false});
+  messageData.whisper = Array.from(inheritVisibility.whisper ?? [], user=>typeof user==="string" ? user : user.id);
+  messageData.blind = Boolean(inheritVisibility.blind);
+  return ChatMessage.create(messageData);
 }
 const signed = n => "(" + nums(n) + ")";
+// Player-triggered, rulebook actions. The selected character is always the actor
+// whose sheet was opened; no automatic damage is applied from a chat roll.
+const rulesName=()=>String(game.system.title || "D20");
+const coreRuleScope=()=>game.system.id;
+function characterVitals(s,doc){
+ const hp=nums(s.hp),hpMax=nums(s.hpMax),nonlethal=accumulatedNonlethal(hpMax,s.hpNonlethal);
+ const states=injuryStates({hp,maxHp:hpMax,nonlethal,constitution:s.attributes?.con?.value,stabilized:doc?.flags?.[coreRuleScope()]?.stabilized===true});
+ return {nonlethal,injury:states.join(" · "),dying:states.includes("Dying")};
+}
+async function rulesDialog(title,content,read,label="Apply"){
+ return foundry.applications.api.DialogV2.wait({
+  window:{title:rulesName()+" · "+title},content,
+  buttons:[{action:"apply",label,default:true,callback:(_e,_b,dialog)=>read(dialog.element)},{action:"cancel",label:"Cancel",callback:()=>null}],
+  rejectClose:false
+ });
+}
+const field=(node,name)=>node.querySelector('[name="'+name+'"]');
+const numberInput=(name,label,min=0)=>'<label>'+label+' <input name="'+name+'" type="number" step="1" min="'+min+'" value=""></label>';
+async function manageCharacterDamage(actor){
+ const ask=await rulesDialog("Apply damage · pp. 172, 184–185",
+  '<p>Enter one already-confirmed hit, split by damage type. Resistance applies separately to each component. Use the same dialog again for a separate hit.</p><div class="form-group">'+
+   damageTypes.map(key=>numberInput(key,title(key))).join("")+
+  '</div><label>Damage kind <select name="kind"><option value="lethal">Lethal</option><option value="nonlethal">Nonlethal</option></select></label>',
+  node=>({components:damageTypes.map(key=>[key,Number(field(node,key)?.value||0)]),nonlethal:field(node,"kind")?.value==="nonlethal"}),
+  "Apply Hit");
+ if(!ask||!actor.isOwner)return;
+ const result=resolveAttackDamage(actor.system,ask.components,ask);
+ if(result.total<=0){ui.notifications.info("No damage after reductions.");return;}
+ if(!ask.nonlethal)result.update["flags."+coreRuleScope()+".stabilized"]=false;
+ await actor.update(result.update);
+ const outcome=[result.total+(ask.nonlethal?" nonlethal":" lethal")+" damage applied.",...result.states];
+ if(result.massiveDamage)outcome.push("Massive damage: Fortitude DC 15. Failure is fatal.");
+ ui.notifications.info(outcome.join(" · "));
+}
+async function manageHealing(actor){
+ const ask=await rulesDialog("Healing · pp. 184–185",
+  '<p>Choose only rest or healing that has already happened. An interrupted night does not qualify.</p><label>Method <select name="kind">'+
+   '<option value="manual">Other healing, amount already determined</option><option value="magical">Spell or power, amount already determined</option>'+
+   '<option value="night">Full night of rest (8 hours)</option><option value="bed">Complete day and night of bed rest</option>'+
+   '<option value="nonlethal">Recover nonlethal damage by hours</option></select></label>'+
+   numberInput("amount","Amount for other healing or magic")+numberInput("hours","Hours for nonlethal recovery"),
+  node=>({kind:field(node,"kind")?.value,amount:Number(field(node,"amount")?.value||0),hours:Number(field(node,"hours")?.value||0)}),
+  "Apply Healing");
+ if(!ask||!actor.isOwner)return;
+ const s=actor.system;
+ if(injuryStates({hp:nums(s.hp),maxHp:nums(s.hpMax),constitution:s.attributes?.con?.value}).includes("Dead")){
+  ui.notifications.warn("Ordinary healing does not revive a dead character.");return;
+ }
+ const result=healDamage(s,ask);
+ if(result.blocked){ui.notifications.warn(result.blocked);return;}
+ if(result.stable)result.update["flags."+coreRuleScope()+".stabilized"]=true;
+ if(Object.keys(result.update).length)await actor.update(result.update);
+ ui.notifications.info("Recovered "+result.restored+" HP and "+result.healedNonlethal+" nonlethal damage."+(result.stable?" Stabilized.":""));
+}
+async function stabilizeCharacter(actor){
+ if(!actor.isOwner||!characterVitals(actor.system,actor).dying)return;
+ const choice=await rulesDialog("Stabilization · p. 184",
+  '<p>Roll only on an eligible turn. Choose Heal only after someone has already passed the DC 15 Heal check.</p><label>Method <select name="method"><option value="roll">Roll d100 (10% chance)</option><option value="heal">Confirm successful Heal check</option></select></label>',
+  node=>field(node,"method")?.value,"Resolve");
+ if(!choice||!actor.isOwner||!characterVitals(actor.system,actor).dying)return;
+ const roll=choice==="roll"?await new Roll("1d100").evaluate():null;
+ const result=stabilizationStep(actor.system,roll?.total??1);
+ await actor.update({"system.hp":result.hp,["flags."+coreRuleScope()+".stabilized"]:result.stabilized});
+ const detail=result.stabilized?"Stabilized":"Lost 1 HP";
+ if(roll)await roll.toMessage({speaker:ChatMessage.getSpeaker({actor}),flavor:"Stabilization · "+detail});
+ ui.notifications.info(detail);
+}
+async function fixedCheck(actor,kind){
+ const values=kind==="initiative"?[10]:[10,15,20];
+ const text=kind==="initiative"?"Take 10 is the only fixed initiative result (p. 153)."
+  :"Take 15: −5 on all attacks next turn. Take 20: no attacks next turn. These are fixed results, not natural rolls (pp. 153, 170).";
+ const pick=await rulesDialog(kind==="initiative"?"Take Initiative":"Take Defense",
+  '<p>'+text+'</p><label>Fixed result <select name="take">'+values.map(x=>'<option value="'+x+'">'+x+'</option>').join("")+'</select></label>',
+  node=>Number(field(node,"take")?.value),"Send to Chat");
+ if(!pick||!actor.isOwner)return;
+ const bonus=kind==="initiative"?nums(actor.system.initiativeBonus):nums(actor.system.defenseBonus);
+ const result=takeOnCheck(kind,pick,bonus);
+ return sendRoll(String(result.total),actor,(kind==="initiative"?"Initiative":"Defense")+" · Take "+pick+" (fixed). "+result.consequence);
+}
+async function resolveSaveAgainstDC(actor,key){
+ const row=primarySkills(actor.system)[key];
+ if(!row||!["fsave","rsave","wsave"].includes(key))return;
+ const dc=await rulesDialog("Saving throw vs. DC · p. 171",'<p>Use the DC stated by the effect. The effect itself defines what partial success means.</p>'+numberInput("dc","Difficulty Class"),node=>{
+  const v=field(node,"dc")?.value;
+  return v!=null&&v.trim()!=="" ? Number(v) : null;
+ },"Roll Save");
+ if(dc==null||!actor.isOwner)return;
+ if(!Number.isSafeInteger(dc)||dc<0)throw Error("Enter the effect’s whole-number DC.");
+ const bonus=skillTotal(row,actor.system,key,armorOn(actor));
+ const roll=new foundry.dice.Roll("1d20 + "+signed(bonus),actor.getRollData());
+ await roll.evaluate();
+ const natural=roll.dice?.[0]?.total;
+ const outcome=saveEffect(natural,roll.total,dc);
+ const label={full:"Failure: full effect",partial:"Success: use the effect’s partial result",none:"No effect: beat the DC by 20 or more"}[outcome];
+ return roll.toMessage({speaker:foundry.documents.ChatMessage.getSpeaker({actor}),flavor:foundry.utils.escapeHTML(title(key)+" · DC "+dc+" · "+label)});
+}
+
+
 const useBrawlerDamage = actor => normalized(actor?.system?.class)==="brawler" && !armorOn(actor).some(i=>/medium|heavy|mittel|schwer/.test(armorClass(i)));
 async function unarmedBase(actor) {
   if(!useBrawlerDamage(actor)) return "1d3";
@@ -212,6 +322,105 @@ async function unarmedBase(actor) {
   const level=Math.max(1,Math.min(BRAWLER_DAMAGE.length,Math.floor(nums(actor.system.level))));
   return BRAWLER_DAMAGE[level-1] ?? "1d3";
 }
+const getDamageFormula = item => item?.system.dmg || (typeof item?.system.damage === "string" ? item.system.damage : "");
+
+async function rollItemDamage(item, actor, throwing=false, inheritVisibility=null) {
+  let formula=getDamageFormula(item);
+  if(!formula) return false;
+  if(actor?.system.generated && item.type==="weapon" && !mounted(item)){
+    if(/U\.?S\.?/i.test(formula) && martial(item)) formula=formula.replace(/U\.?S\.?/gi,"("+await unarmedBase(actor)+")");
+    formula=formula.trim()==="0"?"0":"{("+formula+" + "+signed(weaponDamageBonus(item,actor,throwing))+"),1}kh";
+  }
+  await sendRoll(formula,actor,(throwing ? "Thrown Damage: " : "Damage: ")+item.name,{inheritVisibility});
+  return true;
+}
+async function rollUnarmedDamage(actor, inheritVisibility=null) {
+  const data=actor.system;
+  const stat=useBrawlerDamage(actor) ? (primarySkills(data).uatk?.attribute?.primary ?? "str") : "str";
+  return sendRoll("{("+await unarmedBase(actor)+" + "+signed(data.attributes?.[stat]?.mod)+"),1}kh",actor,"Unarmed Damage",{inheritVisibility});
+}
+async function sendWeaponAttack(item,actor,throwing=false,flavor="Weapon Attack") {
+  const followUp=item.type==="weapon" && item.uuid && getDamageFormula(item) ?
+    {kind:"weapon",weaponUuid:item.uuid,actorUuid:actor?.uuid??null,throwing:Boolean(throwing)} : null;
+  return sendRoll("1d20 + "+signed(weaponAttack(item,actor,throwing)),actor,flavor+": "+item.name,{followUp});
+}
+
+function skillDamageOptions(actor,key){
+  if(!actor || !["watk","ratk"].includes(key)) return [];
+  return Array.from(actor.items?.values()??[]).flatMap(item=>{
+    if(item.documentName!=="Item" || item.type!=="weapon" || !item.isOwner || mounted(item) || !getDamageFormula(item)) return [];
+    if(key===weaponSkill(item,false)) return [{item,throwing:false}];
+    if(key==="ratk" && canThrow(item) && weaponSkill(item,true)==="ratk") return [{item,throwing:true}];
+    return [];
+  }).sort((a,b)=>Number(!!b.item.system.equipped)-Number(!!a.item.system.equipped)||a.item.name.localeCompare(b.item.name));
+}
+async function chooseSkillDamage(actor,key,message){
+  const options=skillDamageOptions(actor,key);
+  if(!options.length){
+    ui.notifications.warn(key==="ratk" ? "No ranged or throwable weapon with a damage formula was found." : "No matching melee weapon with a damage formula was found.");
+    return;
+  }
+  let selected=options[0];
+  if(options.length>1){
+    const escape=foundry.utils.escapeHTML;
+    const choices=options.map(({item,throwing},index)=>'<option value="'+index+'">'+escape(item.name)
+      +(throwing?" · Thrown":"")+(item.system.equipped?" · Equipped":"")+"</option>").join("");
+    const pick=await foundry.applications.api.DialogV2.wait({
+      window:{title:"Select Damage Weapon"},
+      content:'<label>Weapon <select name="osd20-damage-weapon">'+choices+'</select></label>',
+      buttons:[
+        {action:"roll",label:"Roll Damage",default:true,callback:(_event,_button,dialog)=>dialog.element.querySelector("[name=osd20-damage-weapon]")?.value},
+        {action:"cancel",label:"Cancel",callback:()=>null}
+      ],rejectClose:false
+    });
+    if(typeof pick!=="string" || !/^\d+$/.test(pick)) return;
+    selected=options[Number(pick)];
+  }
+  if(!selected || !actor.isOwner || !selected.item.isOwner || actor.items.get(selected.item.id)!==selected.item) return;
+  return rollItemDamage(selected.item,actor,selected.throwing,message);
+}
+
+function renderDamageAction(message, html) {
+  if(!message.isRoll || !message.isContentVisible || !(message.isAuthor || game.user.isGM)) return;
+  const link=message.getFlag(chatDamageScope,chatDamageFlag);
+  if(!link || !["weapon","unarmed","weaponSkill"].includes(link.kind) || (link.actorUuid!=null && typeof link.actorUuid!=="string")) return;
+  if(link.kind==="weapon" && (typeof link.weaponUuid!=="string" || typeof link.throwing!=="boolean")) return;
+  if(link.kind==="unarmed" && !link.actorUuid) return;
+  if(link.kind==="weaponSkill" && (!link.actorUuid || !["watk","ratk"].includes(link.key))) return;
+  if(html.querySelector(".osd20-chat-damage")) return;
+  const doc=html.ownerDocument;
+  const container=doc.createElement("div");
+  container.className="osd20-chat-damage";
+  const button=doc.createElement("button");
+  button.type="button";
+  button.textContent=link.kind==="unarmed" ? "Roll Unarmed Damage" : link.throwing ? "Roll Thrown Damage" : "Roll Damage";
+  button.addEventListener("click",async()=>{
+    if(button.disabled || !message.isContentVisible || !(message.isAuthor || game.user.isGM)) return;
+    button.disabled=true;
+    try {
+      const actor=link.actorUuid ? await foundry.utils.fromUuid(link.actorUuid) : null;
+      if(link.actorUuid && !(actor?.documentName==="Actor" && actor.isOwner)) {
+        ui.notifications.warn("You do not have access to the attacker for this roll.");
+        return;
+      }
+      if(link.kind==="unarmed") return await rollUnarmedDamage(actor,message);
+      if(link.kind==="weaponSkill") return await chooseSkillDamage(actor,link.key,message);
+      const item=await foundry.utils.fromUuid(link.weaponUuid);
+      const matchesActor=(item?.actor?.uuid??null)===(actor?.uuid??null);
+      if(!item?.isOwner || item.documentName!=="Item" || item.type!=="weapon" || (!matchesActor && !mounted(item))) {
+        ui.notifications.warn("The weapon is no longer available for this roll.");
+        return;
+      }
+      if(!await rollItemDamage(item,actor,link.throwing,message)) ui.notifications.warn("No damage formula is set for this weapon.");
+    } catch (error) {
+      console.error("Ocean Sovereigns D20 | Linked weapon damage",error);
+      ui.notifications.error("The damage roll could not be completed.");
+    } finally { button.disabled=false; }
+  });
+  container.append(button);
+  (html.querySelector(".message-content")??html).append(container);
+}
+
 async function chooseGunner() {
   const candidates = new Map();
   const tokenActors = Array.from(canvas?.tokens?.controlled ?? [],t=>t.actor).filter(Boolean);
@@ -240,6 +449,7 @@ const savingThrows=new Set(["fsave","rsave","wsave"]);
 export function groupActorItems(inventory){
   const sections=kind=>itemSections[kind].map(([key,label])=>({key,label,items:inventory.filter(i=>i.kind===key)}));
   return {abilityGroups:sections("abilities"),equipmentGroups:sections("equipment"),
+    readyWeapons:inventory.filter(i=>i.kind==="weapon"&&i.equipped).slice(0,4),
     combatWeapons:inventory.filter(i=>i.kind==="weapon").sort((a,b)=>Number(!!b.equipped)-Number(!!a.equipped)),
     abilityTypes:itemSections.abilities.map(([key])=>({key,label:title(key)})),
     equipmentTypes:itemSections.equipment.map(([key])=>({key,label:title(key)})),
@@ -253,19 +463,41 @@ function formatFruitCard(card){
   const labels={automatic:"Automatic", "automatic-exempt":"Automatic · cap exempt", "normal-purchase":"Normal purchase", "eligible-purchase":"Eligible fruit feat"};
   return {...displayFields(card),family:displayTerm(card.family),common:displayTerm(card.common),starterRules:displayTerm(card.starterRules),form:displayTerm(card.form),progressionRules:card.progressionRules?.map(v=>normalizedReferenceText(displayTerm(v))),featList:feats.map(f=>({...displayFields(f),acquisitionLabel:labels[f.acquisition]??String(f.acquisition??"").replaceAll("-"," "),prerequisiteLabel:(f.requires??[]).map(k=>titles.get(k)??k).join(", ")}))};
 }
-function groupProfile(sheetFields){
-  const groups=[
-    ["Identity",["race","class","career","level","xp","size","originRace","subrace","alignment","island","faction","fame"]],
-    ["Appearance",["age","gender","height","weight","skinColor","eyeColor","hairColor"]],
-    ["Biography",["biography","notes"]]
-  ];
-  const matched=new Set(groups.flatMap(([,keys])=>keys));
-  return [
-    ...groups.map(([label,keys])=>({label,rows:keys.map(k=>sheetFields.find(f=>f.section==="system."+k)).filter(Boolean)})),
-    {label:"Other Statistics",advanced:true,rows:sheetFields.filter(f=>!matched.has(f.section.slice(7))&&!["system.currency","system.dr"].includes(f.section))}
-  ].filter(g=>g.rows.length);
+// The folio moves existing model fields. Each field is bound to the form at most once.
+function folioContext(document, data, sheetFields, checks) {
+  const claimed=new Set(["currency","dr"]);
+  const pick=(...keys)=>keys.flatMap(key=>{
+    const row=sheetFields.find(f=>f.section==="system."+key);
+    if (!row) return [];
+    claimed.add(key);
+    return [row];
+  });
+  const identityFields=pick("race","class","career","level","xp","originRace","subrace");
+  const biographyRows=pick("biography","description");
+  const biographyText=data.biography || data.description || "";
+  const legacyAbilityFields=pick("fruit","devilFruit");
+  const notesRows=pick("notes");
+  const notesText=notesRows.length ? data.notes : (document.getFlag?.("ocean-sovereigns-d20","captainsLogNotes") ?? "");
+  if (!notesRows.length) notesRows.push({label:"Session Notes",name:"flags.ocean-sovereigns-d20.captainsLogNotes",value:notesText,long:true});
+  const profileGroups=[
+    {key:"allegiance",label:"Origin & Allegiance",rows:pick("island","faction","fame","alignment")},
+    {key:"appearance",label:"Appearance",rows:pick("age","gender","height","weight","skinColor","eyeColor","hairColor")}
+  ].filter(group=>group.rows.length).map(group=>({...group,visible:group.rows.filter(row=>row.value!==undefined && row.value!=="" && row.value!==null && (group.key!=="appearance" || row.value!==0))}));
+  const combatFieldGroups=[
+    {label:"Movement & Reach",rows:pick("size","space","reach","speed","movement")},
+    {label:"Resistances & Modifiers",rows:pick("resistances","bonuses")}
+  ].filter(group=>group.rows.length);
+  // A legacy fruit value is a display note here; the editable legacy field is left intact.
+  return {
+    identityFields, legacyAbilityFields, biographyText, biographyRows, biographyField:biographyRows.length>0, notesRows, notesText, profileGroups,combatFieldGroups,
+    extraFields:sheetFields.filter(row=>!claimed.has(row.section.slice(7))),
+    identityTags:[data.race,data.class,data.career].filter(Boolean).map(x=>legacyLabels[x]??x),
+    quickCombatChecks:checks.filter(row=>!savingThrows.has(row.key)&&!["def","initiative"].includes(row.key)),hasFootprint:data.space!=null&&data.reach!=null,
+    resistanceReadout:Object.entries(data.resistances??{}).filter(([,value])=>nums(value)!==0).map(([key,value])=>({label:title(key),value:nums(value)})),
+    hasXP:data.xp!=null,defenseCheck:checks.some(row=>row.key==="def"),
+    healthBarMax:Math.max(1,nums(data.hpMax)),healthBarValue:Math.max(0,Math.min(nums(data.hp),nums(data.hpMax)))
+  };
 }
-
 // Foundry renders system window controls outside the sheet body. Keep native controls
 // and their click handlers; only provide accessible labels and restore core styling.
 export function labelWindowControls(applicationRoot) {
@@ -305,6 +537,7 @@ export function decorateSheetButtons(root) {
   const rollLabels = {check:"Roll Attribute Check",training:"Roll Skill Check",secondary:"Roll Secondary Skill"};
   for (const button of root.querySelectorAll("button[data-op]")) {
     const op = button.dataset.op;
+    if (button.hasAttribute("data-osd-text")) continue;
     if (op==="open") {
       const current=button.getAttribute("title");
       if (!current) button.title="Open Item Details";
@@ -337,6 +570,12 @@ function sheet(Base, actor) {
   return class extends HandlebarsApplicationMixin(Base) {
     static DEFAULT_OPTIONS = {classes:["ocean-sovereigns-d20"],position:{width:actor?720:670,height:740},form:{submitOnChange:true,closeOnSubmit:false}};
     static PARTS = {body:{template:"systems/ocean-sovereigns-d20/body.hbs",scrollable:[""]}};
+    async _onFirstRender(context, options) {
+      await super._onFirstRender(context,options);
+      if (actor && this.document.type!=="ship" && this.hasFrame) {
+        this.setPosition({width:Math.min(990,Math.max(300,(globalThis.innerWidth??1140)-38))});
+      }
+    }
     async _prepareContext(options) {
       const context = await super._prepareContext(options);
       const doc = this.document;
@@ -377,10 +616,10 @@ function sheet(Base, actor) {
         ].map(x=>({...x,unspecified:(doc.getFlag?.("ocean-sovereigns-d20","shipProfile")?.unspecified ?? []).includes(x.key) && !x.value})) : [],
         shipFlag:ship ? (doc.getFlag?.("ocean-sovereigns-d20","shipProfile")?.unspecified ?? []) : [],
         movement:!ship && data.speed ? Math.max(0,nums(data.speed.land)-armorOn(doc).reduce((sum,i)=>sum+Math.abs(nums(i.speedPenalty)),0)) : null,
-        ...groupActorItems(inventory),profileGroups:actor&&!ship ? groupProfile(sheetFields) : [],
-        stats:Object.entries(data.attributes ?? {}).map(([key,s])=>({key,label:title(key),...s})),
+        ...groupActorItems(inventory),...characterVitals(data,doc),logbookCharacter:actor&&!ship,statEditor:attrKeys.length>0 || !data.generated,canRollDefense:editable && checks.some(row=>row.key==="def"),...(actor&&!ship ? folioContext(doc,data,sheetFields,checks) : {}),
+        stats:Object.entries(data.attributes ?? {}).map(([key,s])=>({key,label:title(key),short:key.toUpperCase(),...s})),
         fields:sheetFields,damage:!!(data.dmg || typeof data.damage === "string" && data.damage),
-        inventory,skillTypes:[{key:"skill",label:"Skill"}],hasCurrency:data.currency!=null,
+        inventory,hasCurrency:data.currency!=null,
         types:systemTypes.map(key=>({key,label:title(key)})),
         legacyNotes:legacyEntries(data.abilities,data.items,data.feats,data.disadvantages),
         legacyAbilities:legacyEntries(data.abilities,data.feats,data.disadvantages,data.fruit?[data.fruit]:[]),legacyEquipment:legacyEntries(data.items),
@@ -397,11 +636,13 @@ function sheet(Base, actor) {
         const panels=[...root.querySelectorAll("[data-gl-panel]")];
         const activate=(key,focus=false)=>{
           if (!tabs.some(t=>t.dataset.glTab===key)) key=tabs[0]?.dataset.glTab;
+          const changed=this.glActiveTab!==undefined && this.glActiveTab!==key;
           this.glActiveTab=key;
+          if(changed) root.querySelector(".osd-folio")?.scrollTo({top:0});
           for(const t of tabs){
             const active=t.dataset.glTab===key;
             t.classList.toggle("active",active); t.setAttribute("aria-selected",String(active)); t.tabIndex=active?0:-1;
-            if(active && focus) t.focus();
+            if(active && focus) t.focus({preventScroll:true});
           }
           for(const panel of panels) panel.hidden=panel.dataset.glPanel!==key;
         };
@@ -423,7 +664,7 @@ function sheet(Base, actor) {
             if(next){event.preventDefault();activate(next.dataset.glTab,true);}
           };
         });
-        activate(this.glActiveTab ?? tabs[0]?.dataset.glTab);
+        activate(this.glActiveTab ?? (doc.type==="ship" ? "overview" : "combat"));
       }
       for(const field of root.querySelectorAll("details")) {
         this.openSections ??= new Set();
@@ -439,7 +680,7 @@ function sheet(Base, actor) {
           if (!this.isEditable) return;
           try {
             if (op==="create") {
-              const type=button.closest("[data-gl-panel]")?.querySelector(".op-type")?.value;
+              const type=button.dataset.itemType==="skill"?"skill":button.closest("[data-gl-panel]")?.querySelector(".op-type")?.value;
               if(!systemTypes.includes(type)) return;
               const [item]=await doc.createEmbeddedDocuments("Item",[{type,name:title(type)}]);
               return item?.sheet.render({force:true});
@@ -450,32 +691,33 @@ function sheet(Base, actor) {
               if(item && ["weapon","armor"].includes(item.type)) return item.update({"system.equipped":!item.system.equipped});
               return;
             }
+            if(actor && doc.type!=="ship"){
+              if(op==="rulesDamage")return await manageCharacterDamage(doc);
+              if(op==="rulesHeal")return await manageHealing(doc);
+              if(op==="rulesStabilize")return await stabilizeCharacter(doc);
+              if(op==="takeInitiative" || op==="takeDefense")return await fixedCheck(doc,op==="takeInitiative"?"initiative":"defense");
+              if(op==="saveAgainstDC")return await resolveSaveAgainstDC(doc,key);
+            }
             const source=actor ? doc : doc.actor;
             const target=actor && button.dataset.item ? doc.items.get(button.dataset.item) : doc;
             if(!target) return;
-            if (op==="damage" || op==="throwdamage") {
-              let formula=target.system.dmg || (typeof target.system.damage === "string" ? target.system.damage : "");
-              if (formula && source?.system.generated && target.type==="weapon" && !mounted(target)) {
-                if (/U\.?S\.?/i.test(formula) && martial(target)) formula=formula.replace(/U\.?S\.?/gi,"("+await unarmedBase(source)+")");
-                formula=formula.trim()==="0"?"0":"{("+formula+" + "+signed(weaponDamageBonus(target,source,op==="throwdamage"))+"),1}kh";
-              }
-              if (formula) return await sendRoll(formula,source,"Damage: "+target.name);
-              return;
-            }
+            if (op==="damage" || op==="throwdamage") return await rollItemDamage(target,source,op==="throwdamage");
             if (op==="attack" || op==="throw") {
               if (mounted(target) && (!source || source.type==="ship")) {
                 const gunner=await chooseGunner();
-                if(gunner) return await sendRoll("1d20 + "+signed(weaponAttack(target,gunner)),gunner,"Cannon Attack: "+target.name);
+                if(gunner) return await sendWeaponAttack(target,gunner,false,"Cannon Attack");
                 return;
               }
               if (source?.system.generated && source.type!=="ship" && nums(target.system.reqStr)>nums(source.system.attributes?.str?.value)) {
                 return ui.notifications.warn("The Strength requirement for this weapon is not met.");
               }
-              return await sendRoll("1d20 + "+signed(weaponAttack(target,source,op==="throw")),source,"Weapon Attack: "+target.name);
+              return await sendWeaponAttack(target,source,op==="throw",op==="throw" ? "Thrown Attack" : "Weapon Attack");
             }
             if (op==="training") {
               const row=key ? primarySkills(doc.system)[key] : target.system;
-              return await sendRoll("1d20 + "+signed(skillTotal(row,source?.system ?? {},key,armorOn(source))),source,key ? title(key) : skillTitle(target.name));
+              const followUp=source?.uuid && key==="uatk" ? {kind:"unarmed",actorUuid:source.uuid}
+                : source?.uuid && ["watk","ratk"].includes(key) ? {kind:"weaponSkill",actorUuid:source.uuid,key} : null;
+              return await sendRoll("1d20 + "+signed(skillTotal(row,source?.system ?? {},key,armorOn(source))),source,key ? title(key) : skillTitle(target.name),{followUp});
             }
             if (op==="secondary") {
               const row=secondarySkills(doc.system)[Number(key)];
@@ -484,11 +726,7 @@ function sheet(Base, actor) {
             }
             if (op==="initiative") return await sendRoll("1d20 + @initiativeBonus",source,"Initiative");
             if (op==="check" && Object.hasOwn(doc.system.attributes ?? {},key)) return await sendRoll("1d20 + @"+key+".mod",source,title(key));
-            if (op==="unarmed") {
-              const s=doc.system;
-              const stat=useBrawlerDamage(doc) ? (primarySkills(s).uatk?.attribute?.primary ?? "str") : "str";
-              return await sendRoll("{("+await unarmedBase(doc)+" + "+signed(s.attributes?.[stat]?.mod)+"),1}kh",source,"Unarmed Damage");
-            }
+            if (op==="unarmed") return await rollUnarmedDamage(doc);
           } catch (error) { console.error("Ocean Sovereigns D20",error); ui.notifications.error("The action could not be completed."); }
         };
       }
@@ -500,6 +738,7 @@ export const OPItemSheet = class extends sheet(ItemSheetV2,false) {};
 
 Hooks.once("init",()=>{
   registerSystemArtwork();
+  Hooks.on("renderChatMessageHTML",renderDamageAction);
   CONFIG.Actor.documentClass=OPActor;
   game.OP={OPActor,OPItem:foundry.documents.Item,check:async options=>(await import("./check.mjs")).checkSystem(options),migrate:async ()=>(await import("./migrate.mjs")).auditCompatibility()};
   const compatibleDefaults = { Actor: { character: defaults.Actor.PC, npc: defaults.Actor.NPC, ship: defaults.Actor.Ship }, Item: { ...defaults.Item, equipment: defaults.Item.item, devilFruit: defaults.Item.fruit, disadvantage: {...defaults.Item.feat,severity:""}, power: {...defaults.Item.feat,damage:"",damageType:"physical",dc:0,powerType:""} } };

@@ -1,0 +1,488 @@
+/* Captain's Log local beta. Scope every visual rule to the character folio. */
+.ocean-sovereigns-d20 .logbook.gl-character-sheet:has(.osd-folio){padding:9px;container-type:inline-size;background:#10212c;scrollbar-color:#a88b58 #0a1922}
+.ocean-sovereigns-d20 .osd-folio{--paper:#f1e4c9;--ink:#172a2c;--gold:#e5c38b;--metal:#a68148;--teal:#b1edde;display:grid;grid-template-columns:clamp(190px,24%,260px) minmax(0,1fr);align-items:start;gap:12px;color:#fff4dc;min-width:0}
+.ocean-sovereigns-d20 .osd-folio *, .ocean-sovereigns-d20 .osd-folio *::before,.ocean-sovereigns-d20 .osd-folio *::after{box-sizing:border-box}
+.ocean-sovereigns-d20 .osd-rail{min-width:0;display:grid;gap:8px;align-self:start;position:sticky;top:0;background:#10212c;padding-bottom:8px;z-index:1}
+.ocean-sovereigns-d20 .osd-portrait{display:block;position:relative;margin:0;overflow:hidden;padding:5px;border:1px solid #c8a265;border-radius:10px;background:linear-gradient(135deg,#efcc90,#5e461f 33%,#bd9b5b 79%,#5e461f);box-shadow:0 2px 6px #0008}
+.ocean-sovereigns-d20 .osd-portrait img{display:block;width:100%;height:auto;aspect-ratio:1.13;object-fit:cover;object-position:center;border:1px solid #172e35;border-radius:5px;background:#233d41}
+.ocean-sovereigns-d20 .osd-portrait img[data-edit]{cursor:pointer}
+.ocean-sovereigns-d20 .osd-health,.ocean-sovereigns-d20 .osd-travel,.ocean-sovereigns-d20 .osd-quick{display:grid;gap:5px;padding:8px;background:linear-gradient(135deg,#13323d,#0c212a);border:1px solid #8a7049;border-radius:8px;min-width:0}
+.ocean-sovereigns-d20 .osd-health{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ocean-sovereigns-d20 .osd-health label,.ocean-sovereigns-d20 .osd-travel div{display:grid;justify-items:center;gap:2px;min-width:0;text-align:center}
+.ocean-sovereigns-d20 .osd-health span,.ocean-sovereigns-d20 .osd-instrument span,.ocean-sovereigns-d20 .osd-travel span,.ocean-sovereigns-d20 .osd-level span{color:#ead2a8;font-size:.73rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-health input,.ocean-sovereigns-d20 .osd-instrument input{height:27px;width:100%;text-align:center;background:#06151d!important;border-color:#516e73!important;color:#fff4dc!important;padding:0 3px!important;font-weight:800;font-size:1.05rem}
+.ocean-sovereigns-d20 .osd-health progress{display:block;width:100%;height:7px;grid-column:1/-1;border:0;border-radius:8px;background:#2c4750;overflow:hidden;accent-color:#83ddc7}
+.ocean-sovereigns-d20 .osd-health progress::-webkit-progress-bar{background:#2c4750}.ocean-sovereigns-d20 .osd-health progress::-webkit-progress-value{background:#83ddc7}
+.ocean-sovereigns-d20 .osd-instruments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+.ocean-sovereigns-d20 .osd-instrument{display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;min-height:91px;padding:8px 4px 7px;border:2px solid #b9965a;border-radius:45% 45% 13px 13px/50% 50% 13px 13px;background:radial-gradient(ellipse at 50% 34%,#224a50,#102b36 57%,#081820 100%);box-shadow:inset 0 0 0 2px #17252a,inset 0 0 0 3px #8d7449}
+.ocean-sovereigns-d20 .osd-instrument strong{font:700 1.65rem/1.1 Georgia,serif;color:#b1edde}
+.ocean-sovereigns-d20 .osd-instrument input{width:3.2em;color:#b1edde!important}
+.ocean-sovereigns-d20 .logbook .osd-instrument button,.ocean-sovereigns-d20 .logbook .osd-ruler button{background:#e8c994!important;color:#202720!important;border:1px solid #7d6134!important;border-radius:5px!important;min-height:27px;padding:2px 8px;font-size:.76rem}
+.ocean-sovereigns-d20 .osd-travel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ocean-sovereigns-d20 .osd-travel div + div{border-left:1px solid #9a7e4f}.ocean-sovereigns-d20 .osd-travel strong{font:700 1.27rem Georgia,serif}.ocean-sovereigns-d20 .osd-travel small{font:.75rem sans-serif}
+.ocean-sovereigns-d20 .osd-quick button{min-width:0}.ocean-sovereigns-d20 .osd-pages{min-width:0}
+.ocean-sovereigns-d20 .osd-chart{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 14px;margin-bottom:8px;border:2px solid var(--metal);border-radius:11px 5px 11px 5px;background:linear-gradient(90deg,#f6ead3 2%,#f0e2c8e3 48%,#e0e6d3c7 100%),url('assets/logbook-chart.svg') center right/cover,#e9e9cc;color:var(--ink);box-shadow:inset 0 0 0 2px #f9edd3}
+.ocean-sovereigns-d20 .osd-chart small,.ocean-sovereigns-d20 .osd-log-title small{color:#225952;font-size:.69rem;font-weight:800;text-transform:uppercase;letter-spacing:.11em}
+.ocean-sovereigns-d20 .osd-chart input[name=name]{width:100%;height:auto;background:transparent!important;color:var(--ink)!important;border:0!important;border-bottom:1px solid #78694f!important;border-radius:0!important;padding:0 1px 3px!important;font:700 clamp(1.35rem,4.2cqi,2.4rem)/1.14 Georgia,serif;box-shadow:none!important;text-overflow:ellipsis}
+.ocean-sovereigns-d20 .osd-identity{display:flex;flex-wrap:wrap;gap:4px;padding-top:6px}
+.ocean-sovereigns-d20 .osd-identity span{border:1px solid #9f8c64;border-radius:4px;background:#fffae5bc;padding:2px 6px;font-size:.79rem;max-width:100%;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-level{display:grid;justify-items:center;min-width:53px;padding-left:9px;border-left:1px solid #917951;text-align:center}.ocean-sovereigns-d20 .osd-level span{color:#20514c}.ocean-sovereigns-d20 .osd-level strong{font:700 2rem/1.12 Georgia,serif}.ocean-sovereigns-d20 .osd-level small{white-space:nowrap;letter-spacing:.03em}
+.ocean-sovereigns-d20 .osd-ruler{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:5px 5px 9px;border:1px solid var(--metal);border-radius:6px;margin-bottom:8px;background:repeating-linear-gradient(90deg,#76623d 0 1px,transparent 1px 8px) left bottom 2px/100% 4px no-repeat,linear-gradient(180deg,#f7e9c9,#dbc59a);color:var(--ink)}
+.ocean-sovereigns-d20 .osd-ruler>div{display:grid;justify-items:center;gap:2px;min-width:0;padding:1px 2px;border-right:1px solid #a69266}
+.ocean-sovereigns-d20 .osd-ruler>div:last-child{border:0}.ocean-sovereigns-d20 .osd-ruler label{display:flex;align-items:center;gap:3px;white-space:nowrap;font-size:.72rem;font-weight:800}
+.ocean-sovereigns-d20 .osd-ruler input{width:3em;height:23px;background:#fff7e2!important;color:#192f33!important;border-color:#a6895a!important;text-align:center;padding:0 1px!important;font-weight:800}
+.ocean-sovereigns-d20 .osd-folio .gl-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:0 4px;margin:0;border-radius:0;border:0;background:none}
+.ocean-sovereigns-d20 .logbook .osd-folio .gl-tabs button{min-height:33px;padding:5px 1px;border-radius:9px 9px 0 0!important;background:linear-gradient(#283f47,#122a34)!important;border-color:#8f7955!important;color:#fff4dc!important;font:700 clamp(.73rem,1.55cqi,1rem) Georgia,serif}
+.ocean-sovereigns-d20 .logbook .osd-folio .gl-tabs button.active{background:#f1e4c9!important;color:#193134!important;border-bottom-color:#f1e4c9!important;text-decoration:underline;text-underline-offset:4px}
+.ocean-sovereigns-d20 .osd-pages>[data-gl-panel]:not(.osd-log){padding:8px;border:1px solid #8f7955;border-radius:5px 5px 9px 9px;background:#132d39}
+.ocean-sovereigns-d20 .osd-log{min-width:0;border:1px solid var(--metal);border-radius:5px 5px 11px 11px;padding:13px 15px 15px;color:var(--ink);background:linear-gradient(145deg,#fff1d9f9,#efe1c5ed 62%,#eedebee8),url('assets/logbook-chart.svg') right bottom/90% auto no-repeat,#faf0d7;box-shadow:inset 0 0 0 2px #fdf2d7;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-log-title h2{color:var(--ink);font:700 1.9rem/1.1 Georgia,serif;margin:0 0 8px;border:0}
+.ocean-sovereigns-d20 .osd-log-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:12px;padding:9px 0}
+.ocean-sovereigns-d20 .osd-log-meta{display:grid;align-content:start;gap:8px;border-left:1px solid #9d8257;padding-left:10px;min-width:0}
+.ocean-sovereigns-d20 .osd-log h3{color:#253d36;margin:0 0 6px;padding:3px 6px;background:#e2cba4;border:0;border-radius:2px 8px 4px 2px;font:700 1.08rem Georgia,serif}
+.ocean-sovereigns-d20 .osd-log summary{color:#1f4943;cursor:pointer;font-size:.9rem;font-weight:800}
+.ocean-sovereigns-d20 .osd-log details{margin:4px 0;background:#f6e8cd;border:1px solid #baa47c;padding:6px;border-radius:5px}
+.ocean-sovereigns-d20 .osd-log .entries{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0 0}
+.ocean-sovereigns-d20 .osd-log label{color:#203b3a!important;font-size:.74rem;min-width:0;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-log input,.ocean-sovereigns-d20 .osd-log textarea,.ocean-sovereigns-d20 .osd-log select{background:#fff7e3!important;color:#172e31!important;border-color:#9c906b!important;min-width:0;width:100%}
+.ocean-sovereigns-d20 .osd-log textarea{min-height:115px;resize:vertical}
+.ocean-sovereigns-d20 .osd-prose{font:1rem/1.45 Georgia,serif;white-space:pre-wrap;margin:8px 0 9px}.ocean-sovereigns-d20 .osd-log dl{margin:0}.ocean-sovereigns-d20 .osd-log dl div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #cab189;padding:3px 0}.ocean-sovereigns-d20 .osd-log dd{margin:0;font-weight:700}
+.ocean-sovereigns-d20 .osd-folio :is(button,input,summary,textarea,select):focus-visible{outline:2px solid #2ead94!important;outline-offset:2px}
+@container(max-width:720px){
+ .ocean-sovereigns-d20 .osd-folio{grid-template-columns:minmax(0,1fr);gap:6px}
+ .ocean-sovereigns-d20 .osd-rail{position:static;grid-template-columns:minmax(54px,90px) minmax(0,1fr) minmax(0,1fr);gap:4px;padding:0}
+ .ocean-sovereigns-d20 .osd-portrait{grid-row:span 2;align-self:start}.ocean-sovereigns-d20 .osd-portrait img{aspect-ratio:1}
+ .ocean-sovereigns-d20 .osd-travel,.ocean-sovereigns-d20 .osd-quick{padding:3px}.ocean-sovereigns-d20 .osd-instrument{min-height:62px;padding:3px;box-shadow:none;border-radius:9px}
+ .ocean-sovereigns-d20 .osd-instrument strong{font-size:1.07rem}.ocean-sovereigns-d20 .osd-health{padding:4px}
+}
+@container(max-width:430px){
+ .ocean-sovereigns-d20 .osd-ruler{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}
+ .ocean-sovereigns-d20 .osd-ruler>div:nth-child(3){border:0}
+ .ocean-sovereigns-d20 .osd-log-grid{grid-template-columns:minmax(0,1fr)}
+ .ocean-sovereigns-d20 .osd-log-meta{border-left:0;padding:0}
+ .ocean-sovereigns-d20 .osd-rail{grid-template-columns:55px minmax(0,1fr)}
+ .ocean-sovereigns-d20 .osd-portrait{grid-row:auto}
+ .ocean-sovereigns-d20 .osd-travel,.ocean-sovereigns-d20 .osd-quick,.ocean-sovereigns-d20 .osd-instruments{grid-column:1/-1}
+ .ocean-sovereigns-d20 .osd-log{padding:9px}.ocean-sovereigns-d20 .osd-chart{padding:8px}
+}
+.ocean-sovereigns-d20 .logbook .osd-chart small{color:#225952}
+.ocean-sovereigns-d20 .osd-log details{box-shadow:none;padding:0}
+.ocean-sovereigns-d20 .osd-log details>summary{padding:5px 8px;background:#efe1c4;color:#244b42;border:0;border-radius:4px}
+.ocean-sovereigns-d20 .osd-log details>summary:hover{background:#e8d5b1;color:#122d2a}
+.ocean-sovereigns-d20 .osd-log details>summary::before,.ocean-sovereigns-d20 .osd-log details>summary::after{color:#30675b}
+.ocean-sovereigns-d20 .osd-log details>.entries,.ocean-sovereigns-d20 .osd-log details>.osd-prose,.ocean-sovereigns-d20 .osd-log details>ul{padding:0 7px 7px}
+.ocean-sovereigns-d20 .osd-log .osd-empty{color:#40554e;font-size:.87rem;font-style:italic}
+.ocean-sovereigns-d20 .osd-log .osd-log-meta dl+details{margin-top:7px}
+.ocean-sovereigns-d20 .osd-health label span{display:grid;place-items:center;min-height:2em}
+.ocean-sovereigns-d20 .logbook .osd-quick button{background:#243e44!important;border-color:#a68a57!important;color:#ffe8b3!important}
+/* Numerals must center within the visible control, not the native spinner gutter. */
+.ocean-sovereigns-d20 .osd-folio :is(input[type=number],.osd-level strong,.osd-level small,.osd-instrument strong,.osd-travel strong,.osd-ruler button){font-variant-numeric:lining-nums tabular-nums}
+.ocean-sovereigns-d20 .osd-folio :is(.osd-ruler,.osd-health,.osd-instrument) input[type=number]{appearance:textfield;-moz-appearance:textfield;text-align:center;padding:0!important;margin:0!important;line-height:normal;font-weight:800}
+.ocean-sovereigns-d20 .osd-folio :is(.osd-ruler,.osd-health,.osd-instrument) input[type=number]::-webkit-inner-spin-button,
+.ocean-sovereigns-d20 .osd-folio :is(.osd-ruler,.osd-health,.osd-instrument) input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ocean-sovereigns-d20 .osd-ruler>div{grid-template-rows:49px 26px;align-content:center;justify-items:center;gap:4px;padding-block:2px}
+.ocean-sovereigns-d20 .osd-ruler label{display:grid;grid-template-rows:14px 31px;gap:4px;justify-items:center;align-items:center;text-align:center;line-height:14px;min-width:0;margin:0}
+.ocean-sovereigns-d20 .osd-ruler label span{width:100%;text-align:center;letter-spacing:.085em}
+.ocean-sovereigns-d20 .osd-ruler input{width:46px;height:31px;min-height:31px;border-radius:6px;padding:0!important;font-size:1.04rem}
+.ocean-sovereigns-d20 .logbook .osd-ruler button{width:min(100%,72px);height:26px;min-height:26px;padding:2px 3px;text-align:center;white-space:nowrap;line-height:1;font-size:.73rem}
+.ocean-sovereigns-d20 .osd-instrument{display:grid;grid-template-rows:14px 31px 27px;align-items:center;justify-items:center;align-content:center;gap:4px;min-height:102px;padding:8px 3px}
+.ocean-sovereigns-d20 .osd-instrument span{display:grid;place-items:center;align-self:stretch;width:100%;white-space:nowrap;text-align:center;font-size:.72rem;line-height:14px}
+.ocean-sovereigns-d20 .osd-instrument strong{display:grid;place-items:center;width:100%;height:31px;text-align:center;font:700 1.65rem/1 "Inter",system-ui,sans-serif}
+.ocean-sovereigns-d20 .osd-instrument input{height:31px;font-size:1.45rem;color:var(--teal)!important}
+.ocean-sovereigns-d20 .logbook .osd-instrument button{width:min(100%,62px);height:27px;min-height:27px;line-height:1;margin:0;text-align:center}
+@container(max-width:720px){
+ .ocean-sovereigns-d20 .osd-instrument{grid-template-rows:13px 22px 23px;gap:2px;min-height:70px;padding:4px 2px}
+ .ocean-sovereigns-d20 .osd-instrument strong,.ocean-sovereigns-d20 .osd-instrument input{height:22px;font-size:1.08rem}
+ .ocean-sovereigns-d20 .logbook .osd-instrument button{height:23px;min-height:23px}
+}
+/* Deck layout: full-width identity, compact always-available actions, denser play tab. */
+.ocean-sovereigns-d20 .osd-folio{grid-template-columns:clamp(170px,22%,216px) minmax(0,1fr);gap:8px 11px}
+.ocean-sovereigns-d20 .osd-folio>.osd-chart{grid-column:1/-1;margin:0;padding:12px 15px;background:linear-gradient(100deg,#12343f 0%,#16434b 57%,#245960e6 100%),url('assets/logbook-chart.svg') right center/auto 325%;border-color:#b69157;box-shadow:inset 0 0 0 2px #152b30;color:#f8eaca}
+.ocean-sovereigns-d20 .logbook .osd-folio>.osd-chart input[name=name]{color:#fff1d2!important;border-bottom-color:#b7a16d!important}
+.ocean-sovereigns-d20 .logbook .osd-folio>.osd-chart small,.ocean-sovereigns-d20 .osd-folio>.osd-chart .osd-level span{color:#c4e9e4}
+.ocean-sovereigns-d20 .osd-folio>.osd-chart .osd-identity span{background:#102f36ad;color:#fbf2df;border-color:#967e54}
+.ocean-sovereigns-d20 .osd-folio>.osd-chart .osd-level{color:#f5cd92}
+.ocean-sovereigns-d20 .osd-portrait img{aspect-ratio:1.75;object-position:center 31%}
+.ocean-sovereigns-d20 .osd-ruler{margin:0 0 6px;padding:2px 4px 7px}
+.ocean-sovereigns-d20 .osd-ruler>div{grid-template-rows:41px 24px;gap:3px}
+.ocean-sovereigns-d20 .osd-ruler label{grid-template-rows:13px 25px;gap:3px}
+.ocean-sovereigns-d20 .osd-ruler input{height:25px;min-height:25px}
+.ocean-sovereigns-d20 .logbook .osd-ruler button{height:24px;min-height:24px}
+.ocean-sovereigns-d20 .osd-instrument{min-height:83px;grid-template-rows:12px 25px 24px;gap:2px;padding:6px 3px;border-radius:22px 22px 8px 8px}
+.ocean-sovereigns-d20 .osd-instrument strong,.ocean-sovereigns-d20 .osd-instrument input{height:25px;font-size:1.35rem}
+.ocean-sovereigns-d20 .logbook .osd-instrument button{height:24px;min-height:24px}
+.ocean-sovereigns-d20 .osd-shortcuts h3{margin:0 0 1px;color:#edcf98;font:700 .85rem Georgia,serif;text-transform:uppercase;letter-spacing:.045em}
+.ocean-sovereigns-d20 .osd-shortcut{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center}
+.ocean-sovereigns-d20 .logbook .osd-shortcuts button{min-height:25px;font-size:.73rem;padding:3px 4px}
+.ocean-sovereigns-d20 .logbook .osd-shortcut .osd-open{text-align:left;overflow-wrap:anywhere;line-height:1.2}
+.ocean-sovereigns-d20 .logbook .osd-shortcut .osd-roll{color:#1b3337!important;background:#eed2a0!important}
+.ocean-sovereigns-d20 .osd-pages>[data-gl-panel].osd-combat-deck{padding:10px;background:linear-gradient(130deg,#f9eed5,#ead9b9);color:#182d30}
+.ocean-sovereigns-d20 .osd-deck-head{padding:1px 5px 7px}
+.ocean-sovereigns-d20 .osd-deck-head small{color:#326562;font-size:.7rem;letter-spacing:.13em;font-weight:800}
+.ocean-sovereigns-d20 .osd-deck-head h2{color:#173034;font:700 1.65rem Georgia,serif;border:0;margin:0}
+.ocean-sovereigns-d20 .osd-deck-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:8px}
+.ocean-sovereigns-d20 .osd-combat-deck .osd-deck-block{margin:0;border:1px solid #ac9062;background:#fff0d6;border-radius:7px;padding:7px;box-shadow:none;min-width:0}
+.ocean-sovereigns-d20 .osd-combat-deck .osd-deck-block h3{border:0;border-bottom:1px solid #bc9e6d;padding:2px 0 5px;margin:2px 2px 5px;color:#233c36;font:700 .99rem Georgia,serif}
+.ocean-sovereigns-d20 .osd-deck-row{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 39px;gap:4px;align-items:center;padding:3px 2px;border-bottom:1px solid #c9b181;color:#263a35;font-size:.84rem;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .logbook .osd-deck-row button,.ocean-sovereigns-d20 .osd-deck-row strong{text-align:center;background:#e4c693!important;color:#182f2f!important;border-color:#8e7547!important;border-radius:5px!important;min-height:25px;padding:2px 3px;font-weight:800;font-variant-numeric:tabular-nums}
+.ocean-sovereigns-d20 .osd-resistance-tags{display:flex;flex-wrap:wrap;gap:4px}.ocean-sovereigns-d20 .osd-resistance-tags span{font-size:.77rem;border:1px solid #8e9b71;background:#e3e5c4;color:#254239;border-radius:4px;padding:3px 5px}
+.ocean-sovereigns-d20 .osd-combat-deck .osd-deck-details{background:#132d39;color:#fff4dc;border:1px solid #8e7547;margin:8px 0 0;padding:5px;border-radius:7px}
+.ocean-sovereigns-d20 .osd-combat-deck .osd-deck-details>summary{color:#ffe7b0;border-radius:4px}
+@container(max-width:680px){
+ .ocean-sovereigns-d20 .osd-folio{grid-template-columns:minmax(0,1fr)}
+ .ocean-sovereigns-d20 .osd-rail{position:static;grid-template-columns:65px minmax(0,1fr) minmax(0,1fr)}
+ .ocean-sovereigns-d20 .osd-portrait img{aspect-ratio:1}
+}
+@container(max-width:480px){
+ .ocean-sovereigns-d20 .osd-deck-grid{grid-template-columns:minmax(0,1fr)}
+ .ocean-sovereigns-d20 .osd-rail{grid-template-columns:55px minmax(0,1fr)}
+ .ocean-sovereigns-d20 .osd-shortcuts,.ocean-sovereigns-d20 .osd-travel,.ocean-sovereigns-d20 .osd-instruments{grid-column:1/-1}
+}
+.ocean-sovereigns-d20 .logbook .osd-deck-block .op-item{background:#e8d5ae;border:1px solid #b1996a;margin-inline:1px;padding:4px;box-shadow:none}
+.ocean-sovereigns-d20 .logbook.gl-character-sheet .osd-deck-block .op-item button{min-height:26px;padding:3px 6px;font-size:.73rem}
+.ocean-sovereigns-d20 .logbook.gl-character-sheet .osd-deck-block .op-item button[data-osd-text]{background:#e5c692!important;border-color:#967e54!important;color:#163235!important}
+.ocean-sovereigns-d20 .osd-skill-deck .osd-embedded-skill:has(button[data-op=delete]){grid-template-columns:minmax(0,1fr) 39px 24px}
+.ocean-sovereigns-d20 .logbook .osd-skill-deck button.osd-skill-name{background:transparent!important;color:#163235!important;border-color:transparent!important;text-align:left;overflow-wrap:anywhere;line-height:1.2}
+.ocean-sovereigns-d20 .logbook .osd-skill-deck button.osd-skill-name:hover{text-decoration:underline}
+.ocean-sovereigns-d20 .osd-skill-deck .gl-item-add{background:#e2d0a8;border-color:#9a845c;padding:4px;margin:6px 0 0}
+.ocean-sovereigns-d20 .osd-skill-deck .gl-item-add label{color:#193d36}
+.ocean-sovereigns-d20 .osd-rank-tag{font-size:.68rem;color:#486156;white-space:nowrap;margin-inline-start:2px}
+/* A dedicated dock outside the scrolling surface: always visible, never over content. */
+.ocean-sovereigns-d20 .logbook.gl-character-sheet:has(.osd-icon-dock){display:flex;flex-direction:column;overflow:hidden;padding:0;min-height:0}
+.ocean-sovereigns-d20 .logbook.gl-character-sheet:has(.osd-icon-dock) .osd-folio{flex:1 1 auto;min-height:0;overflow:auto;align-content:start;padding:9px;scrollbar-color:#ad905c #122b35}
+.ocean-sovereigns-d20 .osd-icon-dock{flex:none;display:flex;justify-content:center;align-items:center;gap:6px;min-height:47px;padding:5px 8px;position:relative;background:linear-gradient(180deg,#193a42,#0e242e);border-top:1px solid #a68a57;box-shadow:0 -4px 12px #0a161c52}
+.ocean-sovereigns-d20 .logbook .osd-icon-dock .osd-dock-button{position:relative;display:grid;place-items:center;flex:0 0 37px;width:37px;height:35px;min-height:35px;padding:0;margin:0;line-height:1;border:1px solid #806c48!important;border-radius:7px!important;color:#f2d6a5!important;background:#14303a!important;box-shadow:none}
+.ocean-sovereigns-d20 .logbook .osd-icon-dock .osd-dock-button svg{width:20px;height:20px;pointer-events:none}
+.ocean-sovereigns-d20 .logbook .osd-icon-dock .osd-dock-button:hover{transform:none;background:#25515b!important;box-shadow:none}
+.ocean-sovereigns-d20 .logbook .osd-icon-dock .osd-dock-button.active{background:#e8c994!important;color:#1b3c3b!important;border-color:#fff0c8!important;box-shadow:inset 0 0 0 1px #b58f53}
+.ocean-sovereigns-d20 .logbook .osd-icon-dock .osd-dock-button:focus-visible{outline:2px solid #92ead5!important;outline-offset:2px}
+/* Modern chartroom: portrait-led, calmer surfaces, fewer decorative frames. */
+.ocean-sovereigns-d20 .logbook.gl-character-sheet:has(.osd-icon-dock){background:#101f29}
+.ocean-sovereigns-d20 .osd-folio{
+  --osd-sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --osd-light:#f5f0e5;--osd-line:#d8d0bb;--osd-dark:#142a32;
+  grid-template-columns:clamp(194px,27%,294px) minmax(0,1fr);
+  gap:12px; font-family:var(--osd-sans)
+}
+.ocean-sovereigns-d20 .logbook.gl-character-sheet:has(.osd-icon-dock) .osd-folio{padding:12px}
+.ocean-sovereigns-d20 .osd-folio>.osd-chart{
+  padding:12px 16px; border:1px solid #547579;border-radius:12px;box-shadow:none;
+  background:linear-gradient(112deg,#183842 2%,#21515b 68%,#1d4650cc),url('assets/logbook-chart.svg') right center/auto 270%; color:#f5fbfb
+}
+.ocean-sovereigns-d20 .logbook .osd-folio>.osd-chart input[name=name]{
+  font:750 clamp(1.33rem,4cqi,2.4rem)/1.14 var(--osd-sans);letter-spacing:-.035em;color:#f8fbfb!important;border-bottom:1px solid #abc8cb45!important
+}
+.ocean-sovereigns-d20 .osd-folio>.osd-chart .osd-level{color:#f3d9a8;border-left-color:#83a6a87c}
+.ocean-sovereigns-d20 .osd-folio>.osd-chart .osd-level strong{font:750 2rem/1.12 var(--osd-sans)}
+.ocean-sovereigns-d20 .osd-folio>.osd-chart .osd-identity span{background:#102c38b8;border-color:#62969b;color:#eff8f6;border-radius:99px;padding:2px 8px}
+.ocean-sovereigns-d20 .osd-folio .osd-portrait{
+  padding:0;border:1px solid #839a96;border-radius:12px;box-shadow:none;background:#102834
+}
+.ocean-sovereigns-d20 .osd-folio .osd-portrait img{
+  width:100%;height:auto;max-height:350px;aspect-ratio:4/5;object-fit:cover;object-position:center 36%;
+  border:0;border-radius:0
+}
+.ocean-sovereigns-d20 .osd-folio .osd-rail{background:#101f29;gap:7px}
+.ocean-sovereigns-d20 .osd-folio :is(.osd-health,.osd-quick,.osd-travel,.osd-instrument){
+  border:1px solid #44717a;border-radius:9px;box-shadow:none;background:#183642
+}
+.ocean-sovereigns-d20 .osd-folio :is(.osd-health,.osd-instrument,.osd-travel) span{color:#b6d8d5}
+.ocean-sovereigns-d20 .osd-folio .osd-instrument strong{color:#b4eddf;font-family:var(--osd-sans)}
+.ocean-sovereigns-d20 .osd-folio .osd-travel strong{font:750 1.15rem/1.2 var(--osd-sans)}
+.ocean-sovereigns-d20 .osd-folio .osd-travel div+div{border-left-color:#4b777f}
+.ocean-sovereigns-d20 .osd-folio .osd-shortcuts h3{color:#c3dfdd;font:750 .73rem var(--osd-sans);letter-spacing:.08em}
+.ocean-sovereigns-d20 .osd-folio .osd-ruler{
+  padding:5px;border:1px solid #d5c9ad;border-radius:10px;background:#eee7d7;margin-bottom:8px
+}
+.ocean-sovereigns-d20 .osd-folio .osd-ruler>div{border-right-color:#cfc5ac}
+.ocean-sovereigns-d20 .osd-folio .osd-ruler input{background:#fdf9f1!important;border-color:#b4a78b!important}
+.ocean-sovereigns-d20 .osd-folio .osd-pages>[data-gl-panel].osd-combat-deck,
+.ocean-sovereigns-d20 .osd-folio .osd-log{
+  padding:12px;border:1px solid #d7cebb;border-radius:11px;background:var(--osd-light);box-shadow:none
+}
+.ocean-sovereigns-d20 .osd-folio .osd-log{
+  background:linear-gradient(90deg,#f5f0e5 70%,#f5f0e5e9 100%),url('assets/logbook-chart.svg') right bottom/90% auto no-repeat
+}
+.ocean-sovereigns-d20 .osd-folio :is(.osd-log-title,.osd-deck-head) h2{
+  color:#18323a;font:750 clamp(1.25rem,3cqi,1.7rem)/1.15 var(--osd-sans);letter-spacing:-.025em
+}
+.ocean-sovereigns-d20 .osd-folio .osd-deck-block{
+  border-color:#d6cdb9;border-radius:8px;background:#fbf8ef
+}
+.ocean-sovereigns-d20 .osd-folio :is(.osd-deck-block,.osd-log) h3{
+  background:none;color:#294a49;font:760 .9rem/1.2 var(--osd-sans);border-bottom:1px solid #dbd3bf;padding:3px 1px 5px
+}
+.ocean-sovereigns-d20 .osd-folio .osd-deck-row{border-bottom-color:#e4dcc8}
+.ocean-sovereigns-d20 .osd-folio .osd-log details{background:#eae5d8;border-color:#d4cbb7}
+.ocean-sovereigns-d20 .osd-folio .osd-log details>summary{background:#ede8db}
+.ocean-sovereigns-d20 .osd-folio .osd-prose{font:.94rem/1.58 var(--osd-sans)}
+.ocean-sovereigns-d20 .osd-folio .osd-log-meta{border-left-color:#d1c8b3}
+.ocean-sovereigns-d20 .osd-icon-dock{border-top-color:#52818a;background:#132d38;box-shadow:none;gap:7px;min-height:49px}
+.ocean-sovereigns-d20 .logbook .osd-icon-dock .osd-dock-button{border-color:#50737b!important;border-radius:8px!important;color:#d7e9e9!important;background:#1a3a47!important}
+.ocean-sovereigns-d20 .logbook .osd-icon-dock .osd-dock-button.active{border-color:#f6dfa9!important;color:#283732!important;background:#ead19a!important;box-shadow:none}
+@container(max-width:680px){
+  .ocean-sovereigns-d20 .osd-folio{grid-template-columns:minmax(0,1fr)}
+  .ocean-sovereigns-d20 .osd-folio .osd-rail{grid-template-columns:clamp(100px,25cqi,146px) minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .ocean-sovereigns-d20 .osd-folio .osd-portrait{grid-row:span 2}
+  .ocean-sovereigns-d20 .osd-folio .osd-portrait img{aspect-ratio:4/5;max-height:178px}
+}
+@container(max-width:480px){
+  .ocean-sovereigns-d20 .osd-folio .osd-rail{grid-template-columns:100px minmax(0,1fr)}
+  .ocean-sovereigns-d20 .osd-folio .osd-instruments{grid-column:2}
+  .ocean-sovereigns-d20 .osd-folio>.osd-chart{padding:9px 10px}
+  .ocean-sovereigns-d20 .logbook.gl-character-sheet:has(.osd-icon-dock) .osd-folio{padding:8px;gap:8px}
+}
+/* A wider portrait crop frees vertical space for health and quick actions. */
+@container(min-width:681px){
+  .ocean-sovereigns-d20 .osd-folio .osd-portrait{border-radius:8px}
+  .ocean-sovereigns-d20 .osd-folio .osd-portrait img{aspect-ratio:6/5;max-height:250px;object-position:center 34%}
+}
+/* Table-first layout. One reading column, clear direct actions, and a labelled dock. */
+.ocean-sovereigns-d20 .logbook.gl-character-sheet:has(.osd-simple){background:#11232c}
+.ocean-sovereigns-d20 .logbook.gl-character-sheet .osd-folio.osd-simple{
+  --osd-sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --canvas:#f7f4eb;--surface:#fffdf6;--line:#d5cdb9;--dark:#17333d;--teal:#16554e;
+  display:flex;flex-direction:column;align-items:stretch;gap:8px;
+  padding:10px;font-family:var(--osd-sans);color:#eaf4f3
+}
+.ocean-sovereigns-d20 .osd-simple-hero{
+  display:grid;grid-template-columns:clamp(75px,18%,152px) minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:7px 12px 7px 7px;border-radius:10px;background:linear-gradient(112deg,#183842,#24545e);border:1px solid #5b7f81;min-width:0
+}
+.ocean-sovereigns-d20 .osd-simple-portrait{display:block;width:100%;margin:0;border:1px solid #6c989a;border-radius:7px;overflow:hidden;background:#26424b}
+.ocean-sovereigns-d20 .osd-simple-portrait img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:center 34%;border:0}
+.ocean-sovereigns-d20 .osd-simple-portrait img[data-edit]{cursor:pointer}
+.ocean-sovereigns-d20 .osd-simple-identity{min-width:0}
+.ocean-sovereigns-d20 .osd-simple-hero .osd-simple-identity small{font-size:.65rem;letter-spacing:.11em;font-weight:800;color:#c4e7e4}
+.ocean-sovereigns-d20 .osd-simple-hero input[name=name]{
+  width:100%;height:auto;padding:2px 0!important;margin:2px 0 4px!important;border:0!important;
+  border-bottom:1px solid #b7d3d363!important;border-radius:0!important;background:transparent!important;
+  color:#f7fbf9!important;font:750 clamp(1.13rem,4cqi,2rem)/1.15 var(--osd-sans);text-overflow:ellipsis
+}
+.ocean-sovereigns-d20 .osd-simple-tags{display:flex;flex-wrap:wrap;gap:3px 5px}
+.ocean-sovereigns-d20 .osd-simple-tags span{padding:1px 5px;border:1px solid #709a9d;border-radius:5px;font-size:.73rem;line-height:1.35;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-simple-level{display:grid;justify-items:center;gap:1px;padding-left:9px;border-left:1px solid #76a3a47a}
+.ocean-sovereigns-d20 .osd-simple-level span{font-size:.69rem;color:#c7e4e3;font-weight:750}
+.ocean-sovereigns-d20 .osd-simple-level strong{font:750 1.65rem/1.1 var(--osd-sans);color:#f3d9a8}
+.ocean-sovereigns-d20 .osd-simple-level small{white-space:nowrap;color:#c7e4e3}
+.ocean-sovereigns-d20 .osd-simple-status{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:5px}
+.ocean-sovereigns-d20 .osd-simple-status :is(.osd-simple-hp,.osd-simple-read),
+.ocean-sovereigns-d20 .logbook .osd-simple-status .osd-simple-roll{
+  min-width:0;min-height:62px;padding:5px 4px;border:1px solid #55787e!important;border-radius:7px!important;
+  background:#1b3a46!important;color:#f4faf9!important;text-align:center;box-shadow:none
+}
+.ocean-sovereigns-d20 .osd-simple-status :is(.osd-simple-read,.osd-simple-roll){display:grid;align-content:center;justify-items:center;gap:1px}
+.ocean-sovereigns-d20 .logbook .osd-simple-status .osd-simple-roll{background:#234d55!important;border-color:#76a29f!important}
+.ocean-sovereigns-d20 .logbook .osd-simple-status .osd-simple-roll:hover{background:#2c6269!important;transform:none}
+.ocean-sovereigns-d20 .osd-simple-status strong{font:750 1.2rem/1.1 var(--osd-sans);font-variant-numeric:tabular-nums}
+.ocean-sovereigns-d20 .osd-simple-status span{color:#c6e2e0;font-size:.68rem;font-weight:730;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-simple-status small{color:#c4e9e3;font-size:.65rem}
+.ocean-sovereigns-d20 .osd-simple-hp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px}
+.ocean-sovereigns-d20 .osd-simple-hp label{display:grid;justify-items:center;align-content:center;min-width:0}
+.ocean-sovereigns-d20 .osd-simple-hp input[type=number]{width:100%;height:26px;margin:0;padding:0!important;appearance:textfield;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.ocean-sovereigns-d20 .osd-simple-hp input[type=number]::-webkit-inner-spin-button,.ocean-sovereigns-d20 .osd-simple-hp input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+.ocean-sovereigns-d20 .osd-simple-hp progress{height:5px;width:100%;grid-column:1/-1;accent-color:#86d3c3}
+.ocean-sovereigns-d20 .osd-simple-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.ocean-sovereigns-d20 .logbook .osd-simple-stats>button,.ocean-sovereigns-d20 .osd-simple-stats>div{
+  min-width:0;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:baseline;gap:1px 6px;padding:4px;
+  border:1px solid #cabc97!important;border-radius:7px!important;background:#f2ecdb!important;color:#193539!important;text-align:center;box-shadow:none
+}
+.ocean-sovereigns-d20 .logbook .osd-simple-stats>button:hover{background:#f9e3ad!important;transform:none}
+.ocean-sovereigns-d20 .osd-simple-stats span{font-size:.71rem;font-weight:800}
+.ocean-sovereigns-d20 .osd-simple-stats strong{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.ocean-sovereigns-d20 .osd-simple-stats small{grid-column:1/-1;font-size:.64rem;color:#406161}
+.ocean-sovereigns-d20 .osd-simple-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.ocean-sovereigns-d20 .osd-simple-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0}
+.ocean-sovereigns-d20 .osd-simple-shortcuts>span{font-size:.72rem;color:#c6dedb;font-weight:750;margin:0 3px}
+.ocean-sovereigns-d20 .logbook .osd-simple-shortcuts>button{padding:3px 7px;min-height:25px;border:1px solid #5d8a8b!important;border-radius:6px!important;background:#224853!important;color:#f2faf8!important;font-size:.73rem;white-space:normal;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .logbook .osd-simple-shortcuts>button.osd-simple-weapon{background:#e8c994!important;color:#24322e!important;border-color:#f5dc9e!important}
+.ocean-sovereigns-d20 .osd-simple .osd-simple-edit{margin:0;padding:2px;border-radius:6px;background:#1a3441;border:1px solid #4d727c;box-shadow:none;justify-self:start;max-width:100%}
+.ocean-sovereigns-d20 .osd-simple .osd-simple-edit[open]{justify-self:stretch}
+.ocean-sovereigns-d20 .osd-simple .osd-simple-edit>summary{padding:3px 7px;background:transparent;color:#e3efeb;font-size:.73rem}
+.ocean-sovereigns-d20 .osd-simple .osd-simple-edit .entries{padding:5px;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:4px}
+.ocean-sovereigns-d20 .osd-simple .osd-pages>[data-gl-panel].osd-combat-deck,
+.ocean-sovereigns-d20 .osd-simple .osd-pages>[data-gl-panel].osd-simple-list,
+.ocean-sovereigns-d20 .osd-simple .osd-pages>[data-gl-panel].osd-log{
+  padding:10px;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--canvas);color:var(--dark);box-shadow:none
+}
+.ocean-sovereigns-d20 .osd-simple :is(.osd-deck-head,.osd-log-title){padding:0 0 6px;margin:0}
+.ocean-sovereigns-d20 .osd-simple :is(.osd-deck-head,.osd-log-title) small{display:none}
+.ocean-sovereigns-d20 .osd-simple :is(.osd-deck-head,.osd-log-title,.osd-simple-list) h2{
+  margin:0;padding:0;color:var(--dark);font:750 1.35rem/1.2 var(--osd-sans);letter-spacing:-.02em;border:0
+}
+.ocean-sovereigns-d20 .osd-simple .osd-simple-list h2{margin-bottom:5px}
+.ocean-sovereigns-d20 .osd-simple .osd-deck-block,
+.ocean-sovereigns-d20 .osd-simple .osd-simple-list .gl-sheet-section{
+  min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--dark);box-shadow:none;padding:6px
+}
+.ocean-sovereigns-d20 .osd-simple .osd-simple-list .gl-sheet-section h3{margin:0 0 5px;color:#234843;font:760 .92rem var(--osd-sans)}
+.ocean-sovereigns-d20 .osd-simple .osd-simple-list .op-drop-hint{margin:3px 0 6px;background:#e8eee8;color:#284c47;border-color:#c3d0c3}
+.ocean-sovereigns-d20 .osd-simple .osd-simple-list .gl-empty,.ocean-sovereigns-d20 .osd-simple .osd-simple-list label{color:#345b55}
+.ocean-sovereigns-d20 .osd-simple .osd-simple-list .line.op-item{background:#f0eadb;color:#254645;border-color:#d6cab2}
+.ocean-sovereigns-d20 .osd-simple .osd-simple-list .gl-item-add{background:#eee5d3;border-color:#dacaa8}
+.ocean-sovereigns-d20 .osd-simple .osd-deck-details{background:#e7e0cf;border-color:#cabea2;color:#23423e}
+.ocean-sovereigns-d20 .osd-simple .osd-deck-details>summary{background:#eeeadb;color:#284742;font-size:.86rem}
+.ocean-sovereigns-d20 .osd-simple .osd-deck-details :is(h3,label,.gl-book-note,.gl-attribute-note){color:#244944}
+.ocean-sovereigns-d20 .osd-simple .osd-deck-details .probe{background:#334e55;color:#f6faf8}
+.ocean-sovereigns-d20 .osd-simple .osd-deck-details .probe :is(label,.gl-attribute-note){color:#f6faf8}
+.ocean-sovereigns-d20 .logbook:has(.osd-simple) .osd-icon-dock{gap:4px;min-height:46px;padding:4px 5px}
+.ocean-sovereigns-d20 .logbook:has(.osd-simple) .osd-icon-dock .osd-dock-button{
+  flex:0 1 77px;width:77px;min-width:45px;height:40px;min-height:40px;gap:1px;align-content:center
+}
+.ocean-sovereigns-d20 .osd-icon-dock .osd-dock-button span{font:700 .62rem/1 var(--osd-sans,system-ui,sans-serif);white-space:nowrap}
+.ocean-sovereigns-d20 .logbook:has(.osd-simple) .osd-icon-dock .osd-dock-button svg{height:17px;width:17px}
+@container(max-width:620px){
+  .ocean-sovereigns-d20 .osd-simple-status{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ocean-sovereigns-d20 .osd-simple-status .osd-simple-hp{grid-column:1/-1;min-height:50px}
+}
+@container(max-width:430px){
+  .ocean-sovereigns-d20 .osd-simple-hero{gap:6px;padding:5px;grid-template-columns:70px minmax(0,1fr) auto}
+  .ocean-sovereigns-d20 .osd-simple-hero .osd-simple-identity small{font-size:.53rem;letter-spacing:.06em}
+  .ocean-sovereigns-d20 .osd-simple-level{padding-left:4px}
+  .ocean-sovereigns-d20 .osd-simple-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ocean-sovereigns-d20 .osd-simple-status{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ocean-sovereigns-d20 .osd-simple-status :is(.osd-simple-read,.osd-simple-roll){min-height:45px}
+}
+@container(min-width:481px){
+  .ocean-sovereigns-d20 .osd-simple-tools:has(.osd-simple-edit:not([open])){grid-template-columns:minmax(0,1fr) max-content;align-items:center}
+}
+/* Tideglass study: a single dramatic masthead, quiet game controls. No visual-only state. */
+.ocean-sovereigns-d20 .logbook.gl-character-sheet:has(.osd-tideglass){background:#071d27}
+.ocean-sovereigns-d20 .logbook.gl-character-sheet .osd-folio.osd-tideglass{
+ --canvas:#eee9df;--surface:#fbf8ef;--line:#cfc5b2;--dark:#102d32;--teal:#16554e;
+ --copper:#f0a17e;--brass:#e9c78e;--foam:#b5e3dd;
+ background:radial-gradient(ellipse at 60% 0%,#123844 0%,#0a2733 52%,#081d28 96%)
+}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  grid-template-columns:clamp(83px,15%,145px) minmax(0,1fr) auto;gap:14px;padding:8px;
+  min-height:127px;border:1px solid #6c8c88;border-radius:8px;
+  background:linear-gradient(90deg,#0b2533 10%,#0b2533eb 32%,#0b253366 64%,#0b253312 100%),url('assets/tideglass-horizon.webp') right 50%/100% auto no-repeat,#143744
+}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-hero::after{content:"";position:absolute;inset:auto 11px 0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#efab80 42%,#9fb9a4 78%,transparent 100%);opacity:.77}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-portrait{background:#102e39;border-color:#94a597;border-radius:5px;box-shadow:0 4px 15px #04151c66}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-portrait img{aspect-ratio:6/5;object-position:center 34%}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-hero .tideglass-brand{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.67rem;font-weight:780;letter-spacing:.13em;color:#cef1e9
+}
+.ocean-sovereigns-d20 .osd-tideglass .tideglass-brand svg{color:#ffb590;flex:none}
+.ocean-sovereigns-d20 .osd-tideglass .tideglass-brand span{color:#bbd8d1;letter-spacing:.06em}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-hero input[name=name]{
+  color:#fff6e3!important;border-bottom-color:#b1d0c74a!important;font:700 clamp(1.37rem,5.25cqi,2.95rem)/1.06 "Palatino Linotype",Palatino,Georgia,serif;
+  letter-spacing:-.043em;background:linear-gradient(90deg,#0b253357,transparent)!important;
+  text-shadow:0 1px 5px #071d27
+}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-tags span{background:#0b2836c9;border-color:#779f9d;color:#ddf0e9;border-radius:3px;padding:1px 6px}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-level{
+  border:1px solid #bb9c67;border-radius:5px;background:#0a2332e8;padding:5px 8px;min-width:55px;align-self:start;margin:5px 4px 0 0
+}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-level span{color:#d9ece4;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.11em}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-level strong{font:700 1.64rem/1 "Palatino Linotype",Palatino,Georgia,serif;color:#f2d394;font-variant-numeric:lining-nums tabular-nums}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-level small{font-size:.64rem;letter-spacing:0}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-status{gap:0;overflow:hidden;border:1px solid #496f75;border-radius:6px;background:#102e3a}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-status :is(.osd-simple-hp,.osd-simple-read),
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-simple-roll{
+  border:0!important;border-radius:0!important;border-right:1px solid #41626a!important;background:#143641!important;color:#f9f5e3!important
+}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-status :is(.osd-simple-read,.osd-simple-roll):last-child{border-right:0!important}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-simple-roll{background:#1b454c!important}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-simple-roll:hover{background:#23555c!important}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-status span{color:#bedbda;font-size:.68rem}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-status .osd-simple-roll small{color:#ffbb98;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-hp input[type=number]{background:#102b38!important;border-color:#587883!important;color:#fcf4dc!important}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-hp progress{height:5px;border:0;border-radius:5px;overflow:hidden;background:#37525a;accent-color:#eaa77f}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-hp progress::-webkit-progress-bar{background:#37525a}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-hp progress::-webkit-progress-value{background:linear-gradient(90deg,#da9b6f,#f4c299)}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-stats{gap:0;overflow:hidden;border:1px solid #b8a989;border-radius:6px;background:#f1e8d5}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-stats>button,.ocean-sovereigns-d20 .osd-tideglass .osd-simple-stats>div{
+  border:0!important;border-right:1px solid #d5c6a9!important;border-radius:0!important;background:#eee3cd!important;color:#1b3938!important;
+  grid-template-columns:auto auto;gap:0 6px;padding:5px 4px
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-stats>button:hover{background:#f8edcc!important}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-stats>button:last-child,.ocean-sovereigns-d20 .osd-tideglass .osd-simple-stats>div:last-child{border-right:0!important}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-stats strong{color:#123d3a}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-shortcuts>button.osd-simple-weapon{background:#efba95!important;border-color:#f8d7ad!important;color:#382d28!important}
+.ocean-sovereigns-d20 .osd-simple.osd-tideglass .osd-pages>[data-gl-panel].osd-combat-deck,
+.ocean-sovereigns-d20 .osd-simple.osd-tideglass .osd-pages>[data-gl-panel].osd-simple-list,
+.ocean-sovereigns-d20 .osd-simple.osd-tideglass .osd-pages>[data-gl-panel].osd-log{
+  padding:11px 12px;border:1px solid #c1ac89;border-radius:8px;background:#f0ebe1;color:#152e32;box-shadow:none
+}
+.ocean-sovereigns-d20 .osd-tideglass .osd-deck-head{display:flex;justify-content:space-between;align-items:end;gap:7px;margin:0 0 8px;padding:0 1px 6px;border-bottom:1px solid #bca987}
+.ocean-sovereigns-d20 .osd-tideglass .osd-deck-head small{display:block;color:#426966;font-size:.63rem;font-weight:800;letter-spacing:.13em}
+.ocean-sovereigns-d20 .osd-tideglass :is(.osd-deck-head,.osd-log-title,.osd-simple-list) h2{
+  color:#102e34;font:700 clamp(1.32rem,3.8cqi,2.12rem)/1.05 "Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.035em
+}
+.ocean-sovereigns-d20 .tideglass-kicker{font-size:.68rem;font-weight:750;color:#4a6b60;text-align:right}
+.ocean-sovereigns-d20 .osd-tideglass :is(.osd-deck-block,.osd-log) h3{
+  color:#254b49;text-transform:uppercase;font-size:.75rem;letter-spacing:.085em
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-deck-row button{background:#ecd6ab!important;border-color:#aa9362!important;color:#183735!important}
+.ocean-sovereigns-d20 .osd-tideglass .osd-deck-details,
+.ocean-sovereigns-d20 .osd-tideglass .osd-deck-details>summary{box-shadow:none;background:#e8e1d1}
+.ocean-sovereigns-d20 .logbook:has(.osd-tideglass) .osd-icon-dock{
+  border-top:1px solid #6e8d8a;background:linear-gradient(#153642,#0a2531);box-shadow:none
+}
+.ocean-sovereigns-d20 .logbook:has(.osd-tideglass) .osd-icon-dock .osd-dock-button{
+  background:#102f3c!important;border-color:#557782!important;border-radius:5px!important
+}
+.ocean-sovereigns-d20 .logbook:has(.osd-tideglass) .osd-icon-dock .osd-dock-button.active{
+  background:#ebd1a2!important;border-color:#fff1cf!important;color:#18383a!important
+}
+.ocean-sovereigns-d20 .osd-tideglass :is(button,input,summary,textarea,select):focus-visible{
+  outline:2px solid #0e7263!important;outline-offset:2px
+}
+.ocean-sovereigns-d20 .osd-tideglass :is(.osd-simple-hero,.osd-simple-status,.osd-simple-shortcuts,.osd-simple-tools) :is(button,input,summary):focus-visible{
+  outline-color:#c4f6df!important
+}
+@container(max-width:620px){
+  .ocean-sovereigns-d20 .osd-tideglass .osd-simple-hero{background-size:auto 100%;background-position:right center;min-height:100px}
+  .ocean-sovereigns-d20 .osd-tideglass .osd-simple-status .osd-simple-hp{border-right:0!important;border-bottom:1px solid #41626a!important}
+}
+@container(max-width:430px){
+  .ocean-sovereigns-d20 .osd-tideglass .osd-simple-hero{grid-template-columns:62px minmax(0,1fr) auto;gap:5px;padding:6px}
+  .ocean-sovereigns-d20 .osd-tideglass .osd-simple-level{min-width:38px;padding:4px;margin:2px 0 0}
+  .ocean-sovereigns-d20 .osd-tideglass .osd-simple-level small{font-size:.54rem}
+  .ocean-sovereigns-d20 .osd-tideglass .osd-simple-hero .tideglass-brand{font-size:.54rem;gap:3px}
+  .ocean-sovereigns-d20 .tideglass-kicker{display:none}
+}
+@container(min-width:621px){.ocean-sovereigns-d20 .osd-tideglass .osd-simple-hero{background-position:right 39%}}
+/* Height pressure belongs to the scroll surface, never to the live controls. */
+.ocean-sovereigns-d20 .osd-folio.osd-tideglass> :is(header,section,.osd-simple-tools,.osd-pages){flex:0 0 auto}
+/* Fit long real-world labels without forcing a wider sheet. */
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-tags span{max-width:100%;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-status strong{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-level{max-width:105px}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-level small{white-space:normal;text-align:center;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-tideglass :is(.osd-deck-row,.op-item,.osd-log-meta) :is(.gl-item-name,.osd-skill-name,dd){min-width:0;white-space:normal;overflow-wrap:anywhere;height:auto}
+.ocean-sovereigns-d20 .osd-tideglass .osd-log dl div :is(dt,dd){min-width:0;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-tideglass .osd-simple-hero .tideglass-brand{max-width:100%;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .logbook:has(.osd-tideglass) .osd-icon-dock .osd-dock-button span{font-size:.68rem}
+@container(max-width:430px){
+  .ocean-sovereigns-d20 .osd-tideglass .osd-simple-level{max-width:62px}
+  .ocean-sovereigns-d20 .logbook:has(.osd-tideglass) .osd-icon-dock .osd-dock-button span{font-size:.63rem}
+}
+/* Only OSD20-linked chat actions; Foundry controls public/private visibility. */
+.osd20-chat-damage{display:flex;justify-content:flex-start;margin-top:6px}
+.osd20-chat-damage>button{
+  min-height:30px;padding:4px 10px;border:1px solid #977749;border-radius:5px;
+  background:#ebd1a2;color:#12383b;font:750 .78rem system-ui,sans-serif
+}
+.osd20-chat-damage>button:hover{background:#ffdfaa}
+.osd20-chat-damage>button:focus-visible{outline:2px solid #33766c;outline-offset:2px}
+.ocean-sovereigns-d20 .osd-tideglass .osd-check-label{min-width:0;display:grid;align-content:center;justify-items:start;gap:3px;overflow-wrap:anywhere}
+.ocean-sovereigns-d20 .osd-tideglass .osd-check-label label{min-width:0;display:flex;align-items:center;gap:4px;font-size:.69rem}
+.ocean-sovereigns-d20 .osd-tideglass .osd-check-label select{min-width:45px;height:25px;padding:1px 3px}
+@container(max-width:620px){
+  .ocean-sovereigns-d20 .gl-character-sheet .osd-tideglass .gl-check-row{
+    grid-template-columns:repeat(2,minmax(0,1fr));align-items:start
+  }
+  .ocean-sovereigns-d20 .gl-character-sheet .osd-tideglass .gl-check-row>.osd-check-label,
+  .ocean-sovereigns-d20 .gl-character-sheet .osd-tideglass .gl-check-row>label.wide{grid-column:1/-1}
+}
+.ocean-sovereigns-d20 .osd-simple .osd-nonlethal{display:grid;align-content:center;justify-items:center;min-width:0;text-align:center;line-height:1.04}
+.ocean-sovereigns-d20 .osd-simple .osd-nonlethal strong{font-size:1rem}
+.ocean-sovereigns-d20 .osd-tideglass .osd-raw-actions{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:7px;align-items:center}
+.ocean-sovereigns-d20 .logbook .osd-tideglass :is(.osd-raw-actions button,.osd-set-dc){border-color:#a98d61!important;border-radius:4px!important;color:#163b3b!important;background:#f0e2c6!important;min-height:23px;padding:2px 6px;font-size:.69rem}
+.ocean-sovereigns-d20 .osd-tideglass .osd-injury{color:#8f382e;font-size:.78rem}
+
+ .ocean-sovereigns-d20 .logbook .osd-tideglass button.osd-add-skill{display:inline-flex;align-items:center;gap:6px;min-height:31px;white-space:nowrap;width:auto;padding:3px 9px;border-radius:6px}

@@ -34,7 +34,7 @@ globalThis.foundry={
 const work=await mkdtemp(join(tmpdir(),"grandline-schema-"));
 let mod;
 try {
-  for(const name of ["crew-deck.mjs","deck-layout.mjs","main.mjs","defaults.mjs","ship-generator.mjs","catalog.mjs","system-art.mjs","compendium-art.mjs","terminology.mjs","fruit-families.mjs","rule-references.mjs","creation-rules.mjs","creation-feats.mjs","creation-feat-data.mjs","fruit-content.mjs","fruit-progression.mjs","vegetable-art.mjs","fruits-a.mjs","fruits-b.mjs","fruits-c.mjs"]) await copyFile(new URL(name,import.meta.url),join(work,name));
+  for(const name of ["crew-deck.mjs","deck-layout.mjs","main.mjs","defaults.mjs","ship-generator.mjs","catalog.mjs","system-art.mjs","compendium-art.mjs","terminology.mjs","fruit-families.mjs","rule-references.mjs","creation-rules.mjs","creation-feats.mjs","creation-feat-data.mjs","fruit-content.mjs","fruit-progression.mjs","vegetable-art.mjs","fruits-a.mjs","fruits-b.mjs","fruits-c.mjs","combat-rules.mjs"]) await copyFile(new URL(name,import.meta.url),join(work,name));
   await writeFile(join(work,"generator-ui.mjs"),"export function registerGenerators(){ globalThis.wizardRegistered = true; }\n");
   await writeFile(join(work,"encounter-ui.mjs"),"export function registerEncounters(){}");
   mod=await import(pathToFileURL(join(work,"main.mjs")));
@@ -132,14 +132,16 @@ test("Character sheet groups usable abilities, equipment, and combat shortcuts s
   assert.deepEqual(section.abilityGroups.flatMap(g=>g.items.map(x=>x.name)),["Mantra","Blooded","Test Fruit","Debt"]);
   assert.deepEqual(section.combatWeapons.map(x=>x.name),["Cutlass","Dagger"]);
 });
-test("Character vitals are outside the tab panels and before the character tabs",async()=>{
+test("Character vitals stay outside tab panels with a separate lower dock",async()=>{
   const hbs=await readFile(new URL("body.hbs",import.meta.url),"utf8");
-  const section=hbs.indexOf('class="gl-character-summary"');
-  const tabs=hbs.indexOf('class="gl-tabs gl-character-tabs"');
-  assert.ok(section>=0&&tabs>section);
-  assert.match(hbs.slice(section,tabs),/name="system\.hp"|Roll Initiative/);
+  const section=hbs.indexOf('class="osd-simple-status"');
+  const panel=hbs.indexOf('data-gl-panel="combat"',section);
+  const dock=hbs.indexOf('class="osd-icon-dock"',section);
+  assert.ok(section>=0&&panel>section&&dock>panel);
+  assert.match(hbs.slice(section,panel),/name="system\.hp"/);
   assert.doesNotMatch(hbs.slice(section),/data-gl-tab="overview"/);
   assert.match(hbs,/data-gl-panel="abilities"/);
+  for(const name of ["Combat","Skills","Abilities","Equipment","Logbook"])assert.ok(hbs.slice(dock).includes('aria-label="'+name+'"'));
 });
 
 
@@ -198,3 +200,4 @@ test("Window header retains its own controls instead of inheriting the old parch
   assert.doesNotMatch(css,/\.ocean-sovereigns-d20 button \{/);
   assert.match(css,/\.window-header button/);
 });
+test("Add Skill is a direct action in the Skills header",async()=>{const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");assert.match(h,/<h2>Skills<\/h2>.*data-item-type="skill".*Add Skill/);assert.doesNotMatch(h,/addItem label="Skill Item"/);});

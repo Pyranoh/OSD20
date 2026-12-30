@@ -18,8 +18,10 @@
     {{/if}}
   {{/each}}
 {{/inline}}
+{{#unless logbookCharacter}}
 <header><img src="{{doc.img}}" data-edit="img" data-action="editImage" alt=""><div><small>Ocean Sovereigns D20 · {{sheetType}}</small><input name="name" value="{{doc.name}}" aria-label="Name" required>{{#if topline}}<p>{{topline}}</p>{{/if}}</div></header>
 {{#if references.length}}<details class="gl-sheet-section gl-source-details" data-section="book-sources" {{#unless actorSheet}}open{{/unless}}><summary>Book references</summary><ul>{{#each references}}<li>{{line}}</li>{{/each}}</ul></details>{{/if}}
+{{/unless}}
 {{#if actorSheet}}
 {{#*inline "itemRows"}}
 {{#each items}}
@@ -28,11 +30,11 @@
   <button type="button" class="gl-item-name" data-op="open" data-key="{{id}}" title="{{sourceHint}}">{{name}}{{#unless ../quick}}{{#if quantity}} <small>×{{quantity}}</small>{{/if}}{{/unless}}</button>
   {{#if equipped}}<span class="gl-equipped">Equipped</span>{{/if}}
   {{#if ../attacks}}
-    {{#if weapon}}<button type="button" data-op="attack" data-item="{{id}}">Attack</button>{{/if}}
+    {{#if weapon}}<button type="button" data-op="attack" data-item="{{id}}" {{#if ../quick}}data-osd-text{{/if}}>Attack</button>{{/if}}
     {{#if canThrow}}<button type="button" data-op="throw" data-item="{{id}}">Throw</button><button type="button" data-op="throwdamage" data-item="{{id}}">Thrown Damage</button>{{/if}}
-    {{#if damage}}<button type="button" data-op="damage" data-item="{{id}}">Damage</button>{{/if}}
+    {{#if damage}}<button type="button" data-op="damage" data-item="{{id}}" {{#if ../quick}}data-osd-text{{/if}}>Damage</button>{{/if}}
   {{else}}
-    {{#unless weapon}}{{#if damage}}<button type="button" data-op="damage" data-item="{{id}}">Damage</button>{{/if}}{{/unless}}
+    {{#unless weapon}}{{#if damage}}<button type="button" data-op="damage" data-item="{{id}}" {{#if ../quick}}data-osd-text{{/if}}>Damage</button>{{/if}}{{/unless}}
   {{/if}}
   {{#if skill}}<button type="button" data-op="training" data-item="{{id}}">Roll</button>{{/if}}
   {{#unless ../quick}}{{#if @root.editable}}
@@ -45,7 +47,13 @@
 {{#*inline "compactChecks"}}
   {{#each this}}
   <div class="probe gl-check-row">
-    <strong title="{{sourceHint}}">{{label}}{{#if favored}} ★{{/if}}</strong>
+    <div class="osd-check-label">
+      <strong title="{{sourceHint}}">{{label}}{{#if favored}} ★{{/if}}</strong>
+      {{#if @root.editable}}<label>Favored<select name="{{@root.skillPath}}.{{key}}.favored" aria-label="Favored: {{label}}" data-dtype="Number">
+        <option value="0" {{#unless favored}}selected{{/unless}}>No</option>
+        <option value="1" {{#if favored}}selected{{/if}}>Yes</option>
+      </select></label>{{/if}}
+    </div>
     <label>Rank<input name="{{@root.skillPath}}.{{key}}.rank" type="number" data-dtype="Number" value="{{rank}}"></label>
     {{#if hasAttribute}}
       <label>Attribute<select name="{{@root.skillPath}}.{{key}}.attribute.primary">
@@ -61,7 +69,7 @@
 {{#*inline "addItem"}}
 {{#if @root.editable}}<div class="line gl-item-add"><label>{{label}} <select class="op-type">
   {{#each types}}<option value="{{key}}">{{label}}</option>{{/each}}
-</select></label><button type="button" data-op="create">Add</button></div>{{/if}}
+</select></label><button type="button" data-op="create" {{#if @root.logbookCharacter}}data-osd-text{{/if}}>Add</button></div>{{/if}}
 {{/inline}}
 {{#if ship}}
   <nav class="gl-tabs" aria-label="Vehicle Sheet Sections" role="tablist">
@@ -95,67 +103,140 @@
   </div>
   <div class="op-advanced" data-gl-panel="details" role="tabpanel" hidden><h3>Vehicle Details &amp; Settings</h3><div class="entries">{{> rows fields}}</div></div>
 {{else}}
-  <section class="gl-character-summary" aria-label="Character Vitals and Attributes">
-    <div class="gl-vitals-bar">
-      <div class="gl-vital-grid">
-        <label class="gl-health" title="Health Points"><span>HP</span><input aria-label="Health Points" type="number" name="system.hp" data-dtype="Number" value="{{doc.system.hp}}"></label>
-        <label class="gl-health" title="Maximum Health Points"><span>Max HP</span><input aria-label="Maximum Health Points" type="number" name="system.hpMax" data-dtype="Number" value="{{doc.system.hpMax}}"></label>
-        <label title="Non-Lethal Health Points"><span>N/L HP</span><input aria-label="Non-Lethal Health Points" type="number" name="system.hpNonlethal" data-dtype="Number" value="{{doc.system.hpNonlethal}}"></label>
-        <label title="Initiative Bonus"><span>Initiative</span><input aria-label="Initiative Bonus" type="number" {{#if generated}}readonly{{else}}name="system.initiativeBonus" data-dtype="Number"{{/if}} value="{{doc.system.initiativeBonus}}"></label>
-        <label title="Defense Bonus"><span>Defense</span><input aria-label="Defense Bonus" type="number" readonly value="{{doc.system.defenseBonus}}"></label>
-        <label title="Land Speed in feet per turn"><span>Land Speed</span><input aria-label="Land Speed in feet per turn" type="number" readonly value="{{movement}}"></label>
+  <div class="osd-folio osd-simple osd-tideglass">
+    <header class="osd-simple-hero">
+      <figure class="osd-simple-portrait"><img src="{{doc.img}}" alt="{{doc.name}}" {{#if editable}}data-edit="img" data-action="editImage" title="Change portrait"{{/if}}></figure>
+      <div class="osd-simple-identity"><small class="tideglass-brand"><svg width="26" height="17" viewBox="0 0 26 17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12c4.2 0 5.2-5 9.5-5 3.8 0 4 4 7.7 4 2.8 0 4.1-1.6 6.8-1.6M1 16c4.2 0 5.2-4 9.5-4 3.8 0 4 4 7.7 4 2.8 0 4.1-1.6 6.8-1.6M17 7V2l3-1 3 1v4"/></svg>OCEAN SOVEREIGNS D20<span> / {{sheetType}}</span></small>
+        <input name="name" value="{{doc.name}}" aria-label="Character name" title="{{doc.name}}" required>
+        <div class="osd-simple-tags">{{#each identityTags}}<span>{{this}}</span>{{else}}<span>Unassigned identity</span>{{/each}}</div>
       </div>
-      <div class="gl-summary-actions">
-        <button type="button" data-op="initiative" title="Roll Initiative" aria-label="Roll Initiative"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Initiative</button>
-        <button type="button" data-op="unarmed" title="Roll Unarmed Damage" aria-label="Roll Unarmed Damage"><i class="fa-solid fa-hand-fist" aria-hidden="true"></i> Unarmed Damage</button>
-        {{#if damage}}<button type="button" data-op="damage" title="Roll Damage">Damage</button>{{/if}}
+      <div class="osd-simple-level"><span>Level</span><strong>{{doc.system.level}}</strong>{{#if hasXP}}<small>{{doc.system.xp}} XP</small>{{/if}}</div>
+    </header>
+    <section class="osd-simple-status" aria-label="Health and turn">
+      <div class="osd-simple-hp">
+        <label><span>HP</span><input aria-label="Current health" type="number" name="system.hp" data-dtype="Number" value="{{doc.system.hp}}"></label>
+        <label><span>Max HP</span><input aria-label="Maximum health" type="number" name="system.hpMax" data-dtype="Number" value="{{doc.system.hpMax}}"></label>
+        <div class="osd-nonlethal"><span>Nonlethal damage</span><strong aria-label="Accumulated nonlethal damage">{{nonlethal}}</strong></div>
+        <progress aria-label="Health remaining" max="{{healthBarMax}}" value="{{healthBarValue}}"></progress>
       </div>
-    </div>
+      {{#if editable}}
+        <button class="osd-simple-roll" type="button" data-op="initiative" data-osd-text aria-label="Roll initiative">
+          <span>Initiative</span><strong>{{numberFormat doc.system.initiativeBonus sign=true decimals=0}}</strong><small>Roll</small>
+        </button>
+      {{else}}
+        <div class="osd-simple-read"><span>Initiative</span><strong>{{numberFormat doc.system.initiativeBonus sign=true decimals=0}}</strong></div>
+      {{/if}}
+      {{#if canRollDefense}}
+        <button class="osd-simple-roll" type="button" data-op="training" data-key="def" data-osd-text aria-label="Roll defense">
+          <span>Defense</span><strong>{{numberFormat doc.system.defenseBonus sign=true decimals=0}}</strong><small>Roll</small>
+        </button>
+      {{else}}
+        <div class="osd-simple-read"><span>Defense</span><strong>{{numberFormat doc.system.defenseBonus sign=true decimals=0}}</strong></div>
+      {{/if}}
+      <div class="osd-simple-read"><span>Damage reduction</span><strong>{{doc.system.dr}}</strong></div>
+      <div class="osd-simple-read"><span>Land speed</span><strong>{{movement}} <small>ft/turn</small></strong></div>
+    </section>
     {{#if stats.length}}
-    <div class="gl-attributes-grid">
-      {{#each stats}}<div><label>{{label}}<input type="number" data-dtype="Number" name="system.attributes.{{key}}.value" value="{{value}}"></label>
-        <button type="button" data-op="check" data-key="{{key}}" aria-label="Roll {{label}}">d20 {{numberFormat mod sign=true decimals=0}}</button>
-      </div>{{/each}}
+    <section class="osd-simple-stats" aria-label="Attribute rolls">
+      {{#each stats}}
+        {{#if @root.editable}}
+          <button type="button" data-op="check" data-key="{{key}}" aria-label="Roll {{label}}" title="{{label}}">
+            <span>{{short}}</span><strong>{{numberFormat mod sign=true decimals=0}}</strong><small>Score {{value}}</small>
+          </button>
+        {{else}}
+          <div><span>{{short}}</span><strong>{{numberFormat mod sign=true decimals=0}}</strong><small>Score {{value}}</small></div>
+        {{/if}}
+      {{/each}}
+    </section>
+    {{/if}}
+    {{#if editable}}
+    <div class="osd-simple-tools">
+      <section class="osd-simple-shortcuts" aria-label="Quick actions">
+        <span>Quick rolls</span>
+        <button type="button" data-op="rulesDamage">Apply Damage</button>
+        <button type="button" data-op="rulesHeal">Heal / Rest</button>{{#if dying}}<button type="button" data-op="rulesStabilize">Stabilization</button>{{/if}}
+        {{#each readyWeapons}}<button type="button" class="osd-simple-weapon" data-op="attack" data-item="{{id}}" data-osd-text aria-label="Roll attack with {{name}}">{{name}}</button>{{/each}}
+        <button type="button" data-op="unarmed" data-osd-text>Unarmed Damage</button>
+        {{#if damage}}<button type="button" data-op="damage" data-osd-text>Damage</button>{{/if}}
+      </section>
+      {{#if statEditor}}
+      <details class="osd-simple-edit" data-section="simple-scores"><summary>Edit Scores</summary>
+        <div class="entries">
+          {{#each stats}}<label>{{label}}<input type="number" name="system.attributes.{{key}}.value" data-dtype="Number" value="{{value}}"></label>{{/each}}
+          {{#unless generated}}<label>Initiative Bonus<input type="number" name="system.initiativeBonus" data-dtype="Number" value="{{doc.system.initiativeBonus}}"></label>{{/unless}}
+        </div>
+      </details>
+      {{/if}}
     </div>
     {{/if}}
-  </section>
-  <nav class="gl-tabs gl-character-tabs" aria-label="Character Sheet Sections" role="tablist">
-    <button type="button" data-gl-tab="combat" role="tab" aria-selected="true">Combat</button>
-    <button type="button" data-gl-tab="skills" role="tab" aria-selected="false">Skills</button>
-    <button type="button" data-gl-tab="abilities" role="tab" aria-selected="false">Abilities</button>
-    <button type="button" data-gl-tab="inventory" role="tab" aria-selected="false">Equipment</button>
-    <button type="button" data-gl-tab="details" role="tab" aria-selected="false">Profile</button>
-  </nav>
-  <div data-gl-panel="combat" role="tabpanel">
-    <section class="gl-sheet-section op-inventory">
-      <h3>Weapon Attacks</h3><p class="gl-book-note">{{combatReference}}</p>
-      {{#if combatWeapons.length}}{{> itemRows items=combatWeapons attacks=true quick=true}}{{else}}<p class="gl-empty">No weapons. Drop a weapon on the sheet or add one under Equipment.</p>{{/if}}
-    </section>
-    <section class="gl-sheet-section">
+    <div class="osd-pages">
+  <div class="osd-combat-deck" data-gl-panel="combat" role="tabpanel">
+    <div class="osd-deck-head"><div><small>01 / SHIPBOARD PLAY</small><h2>Combat</h2></div><span class="tideglass-kicker">Attack · damage · saves</span></div>
+    <div class="osd-raw-actions">
+      {{#if injury}}<strong class="osd-injury">{{injury}}</strong>{{/if}}
+      {{#if editable}}<button type="button" data-op="takeInitiative">Initiative: Take 10</button>
+      <button type="button" data-op="takeDefense">Defense: Take 10 / 15 / 20</button>{{/if}}
+    </div>
+    <div class="osd-deck-grid">
+      <section class="gl-sheet-section osd-deck-block osd-attack-block">
+        <h3>Weapon Attacks</h3>
+        {{#if combatWeapons.length}}{{> itemRows items=combatWeapons attacks=true quick=true}}{{else}}<p class="gl-empty">No weapons. Drop a weapon on the sheet or add one under Equipment.</p>{{/if}}
+        <h3>Combat Checks</h3>
+        {{#each quickCombatChecks}}
+          <div class="osd-deck-row"><span>{{label}}{{#if favored}} ★{{/if}}</span>
+          {{#if @root.editable}}<button type="button" data-op="training" data-key="{{key}}" title="{{sourceHint}}" aria-label="Roll {{label}}">{{numberFormat bonus sign=true decimals=0}}</button>{{else}}<strong>{{numberFormat bonus sign=true decimals=0}}</strong>{{/if}}</div>
+        {{else}}<p>No combat checks recorded.</p>{{/each}}
+      </section>
+      <section class="gl-sheet-section osd-deck-block osd-saves-block">
+        <h3>Saving Throws</h3>
+        {{#each saveChecks}}
+          <div class="osd-deck-row"><span>{{label}}{{#if favored}} ★{{/if}}{{#if @root.editable}} <button type="button" class="osd-set-dc" data-op="saveAgainstDC" data-key="{{key}}" aria-label="Set DC for {{label}}">vs. DC</button>{{/if}}</span>
+          {{#if @root.editable}}<button type="button" data-op="training" data-key="{{key}}" title="{{sourceHint}}" aria-label="Roll {{label}}">{{numberFormat bonus sign=true decimals=0}}</button>{{else}}<strong>{{numberFormat bonus sign=true decimals=0}}</strong>{{/if}}</div>
+        {{else}}<p>No saving throws recorded.</p>{{/each}}
+        <h3>Resistances</h3><div class="osd-resistance-tags">{{#each resistanceReadout}}<span>{{label}} <strong>{{numberFormat value sign=true decimals=0}}</strong></span>{{else}}<span>None recorded</span>{{/each}}</div>
+        {{#if hasFootprint}}<h3>Space &amp; Reach</h3><div class="osd-resistance-tags"><span>Space <strong>{{doc.system.space}} ft</strong></span><span>Reach <strong>{{doc.system.reach}} ft</strong></span></div>{{/if}}
+      </section>
+    </div>
+    <details class="osd-deck-details" data-section="deck-combat-settings"><summary>Combat details &amp; modifiers</summary>
       <div class="gl-section-heading"><h3>Primary Combat Skills</h3><label>Damage Reduction<input type="number" name="system.dr" data-dtype="Number" value="{{doc.system.dr}}"></label></div>
-      {{#if combatChecks.length}}{{> compactChecks combatChecks}}{{else}}<p class="gl-empty">No primary combat skills recorded.</p>{{/if}}
-    </section>
-  </div>
-  <div data-gl-panel="skills" role="tabpanel" hidden>
-    <section class="gl-sheet-section"><h3>Saving Throws</h3>
-      {{#if saveChecks.length}}{{> compactChecks saveChecks}}{{else}}<p class="gl-empty">No saving throws recorded.</p>{{/if}}
-    </section>
-    <section class="gl-sheet-section"><h3>Secondary Skills</h3>
-      {{#each secondary}}
-        <div class="probe gl-secondary-row"><strong title="{{sourceHint}}">{{label}}{{#if favored}} ★{{/if}}</strong><span>Rank {{rank}}</span><button type="button" data-op="secondary" data-key="{{index}}">d20 {{numberFormat bonus sign=true decimals=0}}</button></div>
+      {{#if combatChecks.length}}{{> compactChecks combatChecks}}{{/if}}
+      {{#each combatFieldGroups}}
+        <section class="gl-sheet-section osd-field-block"><h3>{{label}}</h3><div class="entries">{{> rows rows}}</div></section>
       {{/each}}
-      {{#each embeddedSkills}}
-        <div class="probe gl-secondary-row{{#if @root.editable}} draggable{{/if}}" draggable="{{@root.editable}}" data-item-id="{{id}}">
-          <button type="button" class="gl-item-name" data-op="open" data-key="{{id}}" title="{{sourceHint}}">{{name}}{{#if favored}} ★{{/if}}</button>
-          <span>Rank {{rank}}</span><button type="button" data-op="training" data-item="{{id}}">d20 {{numberFormat bonus sign=true decimals=0}}</button>
-          {{#if @root.editable}}<button type="button" data-op="delete" data-key="{{id}}" aria-label="Delete {{name}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>{{/if}}
-        </div>
-      {{/each}}
-      {{#unless secondary.length}}{{#unless embeddedSkills.length}}<p class="gl-empty">No secondary skills. You can drop a skill onto the sheet.</p>{{/unless}}{{/unless}}
-      {{> addItem label="Skill Item" types=skillTypes}}
-    </section>
+      <p class="gl-book-note">{{combatReference}}</p>
+    </details>
   </div>
-  <div class="op-inventory" data-gl-panel="abilities" role="tabpanel" hidden>
+  <div class="osd-combat-deck osd-skill-deck" data-gl-panel="skills" role="tabpanel" hidden>
+    <div class="osd-deck-head"><div><small>02 / CREW RECORD</small><h2>Skills</h2></div>{{#if editable}}<button type="button" class="osd-add-skill" data-op="create" data-item-type="skill" data-osd-text><i class="fa-solid fa-plus" aria-hidden="true"></i> Add Skill</button>{{/if}}</div>
+    <div class="osd-deck-grid">
+      <section class="gl-sheet-section osd-deck-block">
+        <h3>Secondary Skills</h3>
+        {{#each secondary}}
+          <div class="osd-deck-row"><span title="{{sourceHint}}">{{label}}{{#if favored}} ★{{/if}} <small class="osd-rank-tag">Rank {{rank}}</small></span>
+          {{#if @root.editable}}<button type="button" data-op="secondary" data-key="{{index}}" aria-label="Roll {{label}}">{{numberFormat bonus sign=true decimals=0}}</button>{{else}}<strong>{{numberFormat bonus sign=true decimals=0}}</strong>{{/if}}</div>
+        {{/each}}
+        {{#each embeddedSkills}}
+          <div class="osd-deck-row osd-embedded-skill{{#if @root.editable}} draggable{{/if}}" draggable="{{@root.editable}}" data-item-id="{{id}}">
+            <button type="button" class="osd-skill-name" data-op="open" data-key="{{id}}" title="{{sourceHint}}">{{name}}{{#if favored}} ★{{/if}} <small class="osd-rank-tag">Rank {{rank}}</small></button>
+            {{#if @root.editable}}<button type="button" data-op="training" data-item="{{id}}" aria-label="Roll {{name}}">{{numberFormat bonus sign=true decimals=0}}</button><button type="button" data-op="delete" data-key="{{id}}" aria-label="Delete {{name}}" data-osd-text>×</button>{{else}}<strong>{{numberFormat bonus sign=true decimals=0}}</strong>{{/if}}
+          </div>
+        {{/each}}
+        {{#unless secondary.length}}{{#unless embeddedSkills.length}}<p>No secondary skills. Drop a skill here or add one.</p>{{/unless}}{{/unless}}
+
+      </section>
+      <section class="gl-sheet-section osd-deck-block">
+        <h3>Saving Throws</h3>
+        {{#each saveChecks}}
+          <div class="osd-deck-row"><span>{{label}}{{#if favored}} ★{{/if}}{{#if @root.editable}} <button type="button" class="osd-set-dc" data-op="saveAgainstDC" data-key="{{key}}" aria-label="Set DC for {{label}}">vs. DC</button>{{/if}}</span>
+          {{#if @root.editable}}<button type="button" data-op="training" data-key="{{key}}" title="{{sourceHint}}" aria-label="Roll {{label}}">{{numberFormat bonus sign=true decimals=0}}</button>{{else}}<strong>{{numberFormat bonus sign=true decimals=0}}</strong>{{/if}}</div>
+        {{else}}<p>No saving throws recorded.</p>{{/each}}
+        <h3>Resistances</h3><div class="osd-resistance-tags">{{#each resistanceReadout}}<span>{{label}} <strong>{{numberFormat value sign=true decimals=0}}</strong></span>{{else}}<span>None recorded</span>{{/each}}</div>
+      </section>
+    </div>
+    {{#if editable}}{{#if saveChecks.length}}<details class="osd-deck-details" data-section="deck-save-settings"><summary>Saving throw ranks &amp; modifiers</summary>{{> compactChecks saveChecks}}</details>{{/if}}{{/if}}
+  </div>
+  <div class="op-inventory osd-simple-list" data-gl-panel="abilities" role="tabpanel" hidden>
+    <h2>Abilities</h2>
     <p class="op-drop-hint">Drop a feat, power, Power Vegetable or disadvantage anywhere on the sheet to add it here.</p>
     {{#each abilityGroups}}
       <section class="gl-sheet-section" data-item-group="{{key}}"><h3>{{label}}</h3>
@@ -163,10 +244,11 @@
       </section>
     {{/each}}
     {{> addItem label="Ability Type" types=abilityTypes}}
+    {{#if editable}}{{#if legacyAbilityFields.length}}<details class="gl-sheet-section" data-section="folio-legacy-power"><summary>Legacy Power Details</summary><div class="entries">{{> rows legacyAbilityFields}}</div></details>{{/if}}{{/if}}
     {{#if legacyAbilities.length}}<details data-section="legacy-abilities"><summary>Legacy Ability Notes</summary><ul>{{#each legacyAbilities}}<li>{{this}}</li>{{/each}}</ul></details>{{/if}}
   </div>
-  <div class="op-inventory" data-gl-panel="inventory" role="tabpanel" hidden>
-    <div class="gl-section-heading"><p class="op-drop-hint">Manage equipment here. Roll weapon attacks under Combat.</p>
+  <div class="op-inventory osd-simple-list" data-gl-panel="inventory" role="tabpanel" hidden>
+    <div class="gl-section-heading"><h2>Equipment</h2>
       {{#if hasCurrency}}<label>Beli<input name="system.currency" type="number" min="0" data-dtype="Number" value="{{doc.system.currency}}"></label>{{/if}}
     </div>
     {{#each equipmentGroups}}
@@ -178,12 +260,46 @@
     {{> addItem label="Equipment Type" types=equipmentTypes}}
     {{#if legacyEquipment.length}}<details data-section="legacy-equipment"><summary>Legacy Equipment Notes</summary><ul>{{#each legacyEquipment}}<li>{{this}}</li>{{/each}}</ul></details>{{/if}}
   </div>
-  <div class="op-advanced" data-gl-panel="details" role="tabpanel" hidden>
-    {{#each profileGroups}}
-      {{#if advanced}}<details class="gl-sheet-section" data-section="profile-other"><summary>{{label}}</summary><div class="entries">{{> rows rows}}</div></details>
-      {{else}}<section class="gl-sheet-section"><h3>{{label}}</h3><div class="entries">{{> rows rows}}</div></section>{{/if}}
-    {{/each}}
+  <div class="osd-log" data-gl-panel="details" role="tabpanel" hidden>
+    <div class="osd-log-title"><div><small>PERSONAL RECORD</small><h2>Logbook</h2></div></div>
+    {{#if editable}}{{#if identityFields.length}}<details class="osd-profile-editor" data-section="folio-identity"><summary>Edit identity &amp; advancement</summary><div class="entries">{{> rows identityFields}}</div></details>{{/if}}{{/if}}
+    <div class="osd-log-grid">
+      <section class="osd-biography"><h3>Biography</h3>
+        {{#if biographyText}}<div class="osd-prose">{{biographyText}}</div>{{else}}<p class="osd-empty">No biography recorded.</p>{{/if}}
+        {{#if editable}}{{#if biographyField}}<details data-section="folio-biography"><summary>Edit biography</summary><div class="entries">{{> rows biographyRows}}</div></details>{{/if}}{{/if}}
+      </section>
+      <div class="osd-log-meta">
+        {{#each profileGroups}}<section><h3>{{label}}</h3>
+          {{#if visible.length}}<dl>{{#each visible}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>{{else}}<p class="osd-empty">Nothing recorded.</p>{{/if}}
+          {{#if @root.editable}}<details data-section="folio-{{key}}"><summary>Edit {{label}}</summary><div class="entries">{{> rows rows}}</div></details>{{/if}}
+        </section>{{/each}}
+      </div>
+    </div>
+    {{#if notesRows.length}}<details class="osd-book-disclosure" data-section="folio-notes"><summary>Session Notes</summary>
+      {{#if editable}}<div class="entries">{{> rows notesRows}}</div>{{else}}<div class="osd-prose">{{notesText}}</div>{{/if}}
+    </details>{{/if}}
+    {{#if references.length}}<details class="osd-book-disclosure" data-section="book-sources"><summary>Book references</summary><ul>{{#each references}}<li>{{line}}</li>{{/each}}</ul></details>{{/if}}
+    {{#if extraFields.length}}{{#if editable}}<details class="osd-book-disclosure" data-section="folio-legacy"><summary>Additional record fields</summary><div class="entries">{{> rows extraFields}}</div></details>{{/if}}{{/if}}
   </div>
+    </div>
+  </div>
+  <nav class="osd-icon-dock" aria-label="Character Sheet Sections" role="tablist" aria-orientation="horizontal">
+    <button type="button" class="osd-dock-button" role="tab" data-gl-tab="combat" aria-label="Combat" title="Combat" data-tooltip="Combat" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l5-5m6-6 5-5v5L10 19m-4-4 3 3m6-8L4 4v5l5 5m5 1 5 5m-4-1 4-4"/></svg><span aria-hidden="true">Combat</span>
+    </button>
+    <button type="button" class="osd-dock-button" role="tab" data-gl-tab="skills" aria-label="Skills" title="Skills" data-tooltip="Skills" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12a1 1 0 0 1 1 1v15H5V5a1 1 0 0 1 1-1zM8 8h8M8 12h8M8 16h4"/></svg><span aria-hidden="true">Skills</span>
+    </button>
+    <button type="button" class="osd-dock-button" role="tab" data-gl-tab="abilities" aria-label="Abilities" title="Abilities" data-tooltip="Abilities" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3z"/></svg><span aria-hidden="true">Abilities</span>
+    </button>
+    <button type="button" class="osd-dock-button" role="tab" data-gl-tab="inventory" aria-label="Equipment" title="Equipment" data-tooltip="Equipment" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V7a5 5 0 0 1 10 0v1M6 8h12l2 12H4L6 8zM9 12v2m6-2v2"/></svg><span aria-hidden="true">Equipment</span>
+    </button>
+    <button type="button" class="osd-dock-button" role="tab" data-gl-tab="details" aria-label="Logbook" title="Logbook" data-tooltip="Logbook" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v17m3-12h5m-5 4h5m-5 4h3"/></svg><span aria-hidden="true">Logbook</span>
+    </button>
+  </nav>
 {{/if}}
 {{else}}
 {{#if fruitCard}}

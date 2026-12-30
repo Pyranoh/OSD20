@@ -7,7 +7,6 @@ import {fruitRelicRows,fruitRelicJournals} from "./fruit-relic.mjs";
 import {encounterGuidelines} from "./encounter-guidelines.mjs";
 import {factionNpcRows} from "./faction-npcs.mjs";
 import {catalogArtwork} from "./compendium-art.mjs";
-import {originalFruitRows,fruitDiscoveryTable} from "./fruit-content.mjs";
 import {settingJournals} from "./setting-journals.mjs";
 import {buildRollTables} from "./rolltables-catalog.mjs";
 import {advancedEquipment} from "./advanced-equipment.mjs";
@@ -62,19 +61,18 @@ const ordinaryPacks=[
  pack("skills","Skills",skillRows),
  pack("implants","Cyborg Implants",IMPLANTS.map(x=>[x.id,power(x.label,x.page,note(x.page))])),
  pack("creation-reference","Races, Classes and Careers",referenceRows),
- pack("devil-fruits","Power Vegetables",[...originalFruitRows,...fruitRows]),
+ pack("devil-fruits","Power Vegetables",fruitRows),
  pack("fruit-relics","Crop-Bound Relics",fruitRelicRows),
  pack("ship-weapons","Ship Weapons",rows(weaponSources,v=>v.flags["ocean-sovereigns-d20"].shipWeaponId)),
  pack("ships","Ships and Vehicles",Object.keys(shipChoices).map(shipType=>[shipType,buildShip({name:shipType,shipType})]),"Actor")
 ];
 const linkedItems=ordinaryPacks.filter(p=>p.type==="Item").flatMap(p=>packDocuments(p.name,p.rows,"1.3.0").map(document=>({packId:p.name,document})));
-const discover=fruitDiscoveryTable(linkedItems.filter(x=>x.packId==="devil-fruits").map(x=>x.document));
 export const catalogPacks=[...ordinaryPacks,
- pack("rolltables","Random Tables",rows([...buildRollTables(linkedItems),discover],v=>v===discover?"Discover an Original Devil Fruit":(v.flags?.["ocean-sovereigns-d20"]?.rollTable==="fruit-type"?"Devil Fruit Types":v.flags?.["ocean-sovereigns-d20"]?.rollTable==="fruit-idea"?"Devil Fruit Power Ideas":v.name)),"RollTable"),
+ pack("rolltables","Random Tables",rows(buildRollTables(linkedItems),v=>(v.flags?.["ocean-sovereigns-d20"]?.rollTable==="fruit-type"?"Devil Fruit Types":v.flags?.["ocean-sovereigns-d20"]?.rollTable==="fruit-idea"?"Devil Fruit Power Ideas":v.name)),"RollTable"),
  pack("setting-journals","Setting Journals",journals,"JournalEntry"),
  pack("faction-npcs","Faction NPCs",factionNpcRows,"Actor")];
 function stableId(key){return equipmentIds[key] ?? createHash("sha256").update("strawhat-d20:"+key).digest("base64url").replace(/[^a-zA-Z0-9]/g,"").slice(0,16);}
-const PACK_PATHS={"weapons":"packs/references-163/weapons","armor":"packs/references-163/armor","equipment":"packs/references-163/equipment","advanced-equipment":"packs/references-163/advanced-equipment","feats":"packs/power-vegetables-164/feats","disadvantages":"packs/references-163/disadvantages","skills":"packs/references-163/skills","implants":"packs/references-163/implants","creation-reference":"packs/references-163/creation-reference","devil-fruits":"packs/branding-165/devil-fruits","fruit-relics":"packs/power-vegetables-164/fruit-relics","ship-weapons":"packs/references-163/ship-weapons","ships":"packs/references-163/ships","rolltables":"packs/power-vegetables-164/rolltables","setting-journals":"packs/branding-165/setting-journals","faction-npcs":"packs/power-vegetables-164/faction-npcs","tide-bestiary":"packs/branding-165/tide-bestiary","sea-legends":"packs/branding-165/sea-legends","bestiary-tables":"packs/references-163/bestiary-tables"};
+const PACK_PATHS={"weapons":"packs/references-163/weapons","armor":"packs/references-163/armor","equipment":"packs/references-163/equipment","advanced-equipment":"packs/references-163/advanced-equipment","feats":"packs/power-vegetables-164/feats","disadvantages":"packs/references-163/disadvantages","skills":"packs/references-163/skills","implants":"packs/references-163/implants","creation-reference":"packs/references-163/creation-reference","devil-fruits":"packs/source-rules-201/devil-fruits","fruit-relics":"packs/power-vegetables-164/fruit-relics","ship-weapons":"packs/references-163/ship-weapons","ships":"packs/references-163/ships","rolltables":"packs/source-rules-201/rolltables","setting-journals":"packs/branding-165/setting-journals","faction-npcs":"packs/power-vegetables-164/faction-npcs","tide-bestiary":"packs/branding-165/tide-bestiary","sea-legends":"packs/branding-165/sea-legends","bestiary-tables":"packs/references-163/bestiary-tables"};
 export const packManifest=()=>catalogPacks.map(({name,label,type})=>({name,label:displayTerm(label),type,path:PACK_PATHS[name],system:"ocean-sovereigns-d20",banner:name==="devil-fruits"?"systems/ocean-sovereigns-d20/assets/fruit-art/vegetable-market.svg":bannerFor(name),ownership:{PLAYER:"OBSERVER",TRUSTED:"OBSERVER",ASSISTANT:"OWNER"}}));
 export function packDocuments(name,rows,version){
  const stats={coreVersion:"14.371",systemId:"ocean-sovereigns-d20",systemVersion:version,createdTime:null,modifiedTime:null,lastModifiedBy:null,compendiumSource:null,duplicateSource:null,exportSource:null};

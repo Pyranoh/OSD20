@@ -1,10 +1,10 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {catalogPacks,packDocuments,assertManifest} from "./compendium-catalog.mjs";
-test("Sixteen native compendiums contain 1097 stable, uniquely identified rulebook documents",async()=>{
+test("Sixteen native compendiums contain 998 stable, uniquely identified rulebook documents",async()=>{
  const manifest=await assertManifest();
  assert.equal(manifest.id,"ocean-sovereigns-d20");assert.equal(catalogPacks.length,16);
- assert.equal(catalogPacks.flatMap(x=>x.rows).length,1097);
+ assert.equal(catalogPacks.flatMap(x=>x.rows).length,998);
  for(const p of catalogPacks){
   const ds=packDocuments(p.name,p.rows,manifest.version);
   assert.deepEqual(ds,packDocuments(p.name,p.rows,manifest.version));

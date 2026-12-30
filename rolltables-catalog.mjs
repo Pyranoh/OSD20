@@ -1,3 +1,4 @@
+import {SOURCE_POWER_PROMPTS} from "./source-power-prompts.mjs";
 import {sourceLine} from "./rule-references.mjs";
 import { RACES, CLASSES, CAREERS, FRUIT_TYPES } from "./catalog.mjs";
 import { DISADVANTAGES } from "./creation-feats.mjs";
@@ -23,15 +24,7 @@ const fruitTypeNotes = {
   Wildblood: "An animal transformation, with full or hybrid forms.",
   Elementwake: "A power that lets the user take the form of an element."
 };
-// A selected group of prompts from page 112, not a catalog of premade fruits.
-const fruitIdeas = [
-  "Absorb", "Ash", "Bamboo", "Bat", "Beetle", "Bind", "Blink", "Burrow", "Chill", "Cloth", "Cloud", "Crab",
-  "Crane", "Cyclone", "Echo", "Eel", "Erase", "Firefly", "Flash", "Fold", "Fox", "Gas", "Gecko", "Glass",
-  "Glow", "Glide", "Hail", "Honey", "Ink", "Jellyfish", "Key", "Knit", "Lock", "Mammoth", "Memory",
-  "Mirror", "Mist", "Mold", "Music", "Octopus", "Oil", "Owl", "Paper", "Perfume", "Puppet", "Raven",
-  "Repel", "Rose", "Salt", "Seal", "Silk", "Soot", "Static", "Steam", "Tortoise", "Triceratops", "Vacuum",
-  "Whale", "Wing", "Wire", "Wood"
-];
+const fruitIdeas=SOURCE_POWER_PROMPTS;
 // IDs stay fixed even if the table display labels change.
 const definitions = [
   [1, "race", "Random Race", "An even draw among playable races. Determine choices such as Sky Tribe and Cyborg ancestry separately.",
@@ -44,7 +37,7 @@ const definitions = [
     DISADVANTAGES.map(({ label, page }) => ({ name: label, description: rule(page) }))],
   [5, "fruit-type", "Power Vegetable Types", "A reference draw for the DM, not a grant of Power Vegetable powers. Equal weights here are not the rarity of fruit types in the world.",
     FRUIT_TYPES.map(name => ({ name, description: text(fruitTypeNotes[name]) + rule(110) }))],
-  [6, "fruit-idea", "Power Vegetable Power Ideas", "A selection of the rulebook’s power keywords. The DM decides the fruit type and works with the player on the feats. Do not reroll a power unless it is already taken.",
+  [6, "fruit-idea", "Power Vegetable Power Ideas", "The rulebook’s page 112 power prompts. A prompt is not a ready-made power. The DM decides the fruit type and works with the player on the feats. Do not reroll a power unless it is already taken.",
     textRows(fruitIdeas, 112)],
   [7, "ship-type", "Random Ship Type", "The rulebook’s hulls and mini ships. Use the Ship and Vehicle Generator to create an actor.",
     Object.entries(shipChoices).map(([name, v]) => ({
