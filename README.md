@@ -21,7 +21,7 @@
 
 ## Encounter Builder update
 
-**Preview: OSD20 1.7.5-test.3.** This is the test branch. The installation link below still installs the latest stable release.
+**New in OSD20 1.7.5.** Build a fight for your current crew, then tune the lineup before adding anything to the world.
 
 - **Adjust the lineup without starting over.** Duplicate an opponent with **+**, remove one with **−**, or add a different role and level. The builder recalculates the encounter and runs **600 simulations** of your exact lineup after each change. You can manually field up to **16 opponents**.
 - **Control enemy levels.** Search within two levels of your party's median, choose an exact level, or open the search to all levels from **1 to 20**.
