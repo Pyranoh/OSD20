@@ -21,10 +21,10 @@ test("Original entries get related rules but no fabricated direct PDF entry",()=
  assert.match(notes[0].line,/Original campaign content/);
 });
 test("Native journal and table text have adopted the English reference name",()=>{
- const j=citeJournalPage({name:"Combat",type:"text",text:{content:"<p>OP D20 2.0.1, PDF pp. 173-178.</p>"}});
+ const j=citeJournalPage({name:"Combat",type:"text",text:{content:"<p>AB D20 2.0.1, PDF pp. 173-178.</p>"}});
  assert.match(j.text.content,/Ocean Sovereigns D20 · PDF pages 173–178 · Section: Combat/);
- assert.doesNotMatch(j.text.content,/OP D20/);
- const t=citeResult({name:"Brawler",description:"<p>OP D20 2.0.1, PDF pages 33–57.</p>"},{flags:{[scope]:{rollTable:"class"}}});
+ assert.doesNotMatch(j.text.content,/AB D20/);
+ const t=citeResult({name:"Brawler",description:"<p>AB D20 2.0.1, PDF pages 33–57.</p>"},{flags:{[scope]:{rollTable:"class"}}});
  assert.match(t.description,/PDF page 34 · Section: Classes \/ Brawler/);
  assert.match(normalizedReferenceText("PDF p.103"),/Ocean Sovereigns D20 · PDF page 103/);
 });
@@ -32,5 +32,5 @@ test("The actual sheet has English citations but no PDF link or handler",async()
  const body=await readFile(new URL("body.hbs",import.meta.url),"utf8"), main=await readFile(new URL("main.mjs",import.meta.url),"utf8");
  assert.match(body,/Book references/);
  assert.doesNotMatch(body,/Open PDF|data-op="rulebook"/);
- assert.doesNotMatch(main,/OP_D20_2\.0\.1\.pdf|op==="rulebook"/);
+ assert.doesNotMatch(main,/\.pdf\b|op==="rulebook"/);
 });

@@ -76,11 +76,11 @@ export function actorSources(doc,{races={},classes={},shipChoices={}}={}){
  refs.push(related("17–23","Character Creation and Size"));
  return refs;
 }
-const oldMarker=/(?:Rules reference:\s*|Setting reference:\s*)?(?:OP\s*D20\s*2[.]0[.]1|OSD20)\s*,?\s*(?:PDF\s*)?(?:pp[.]?|p[.]?|pages?)\s*(\d{1,3}(?:\s*[-–—]\s*\d{1,3})?(?:\s*,\s*\d{1,3}(?:\s*[-–—]\s*\d{1,3})?)*)/gi;
+const oldMarker=/(?:Rules reference:\s*|Setting reference:\s*)?(?:[A-Z]{2}\s*D20\s*2[.]0[.]1|OSD20)\s*,?\s*(?:PDF\s*)?(?:pp[.]?|p[.]?|pages?)\s*(\d{1,3}(?:\s*[-–—]\s*\d{1,3})?(?:\s*,\s*\d{1,3}(?:\s*[-–—]\s*\d{1,3})?)*)/gi;
 export function normalizedReferenceText(input,{strip=false}={}){
  if(typeof input!=="string")return input;
  let text=fruitFamilyText(input).replace(oldMarker,(match,num)=>strip?"":sourceLine(num)||match);
  if(strip)text=text.replace(/<p>\s*[.]?\s*<\/p>/gi,"").replace(/\s+\.(?=\s|$|<)/g," ").trim().replace(/^\.\s*$/,"");
  text=text.replace(/(?<![·] )\bPDF p[.]\s*(\d{2,3})\b/g,(match,page)=>sourceLine(page)||match);
- return text.replace(/\b(?:OP\s*D20\s*2[.]0[.]1|OSD20)\b/g,REFERENCE_TITLE);
+ return text.replace(/\b(?:[A-Z]{2}\s*D20\s*2[.]0[.]1|OSD20)\b/g,REFERENCE_TITLE);
 }

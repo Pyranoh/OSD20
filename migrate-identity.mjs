@@ -2,11 +2,12 @@
 import fs from "node:fs/promises";
 import {createRequire} from "node:module";
 import {join,resolve,dirname} from "node:path";
-const [app,mode,...args]=process.argv.slice(2);
-if(!app||!["system","world"].includes(mode))throw Error("Usage: node migrate-identity.mjs <Foundry app> system | world <source copy> <new directory> <new id>");
+const [app,mode,OLD,...args]=process.argv.slice(2);
+if(!app||!["system","world"].includes(mode))throw Error("Usage: node migrate-identity.mjs <Foundry app> <system|world> <previous system id> [<source copy> <new directory> <new id>]");
 const {ClassicLevel}=createRequire(import.meta.url)(join(resolve(app),"node_modules","classic-level"));
-const OLD="opd20", ID="ocean-sovereigns-d20", TITLE="Ocean Sovereigns D20";
-const oldRefs=/(?:systems\/opd20(?=\/)|Compendium\.opd20(?=\.)|\bopd20(?=\.))/g;
+const ID="ocean-sovereigns-d20", TITLE="Ocean Sovereigns D20";
+if(!OLD || !/^[a-z0-9][a-z0-9-]*$/.test(OLD) || OLD===ID || ID.includes(OLD))throw Error("Invalid previous system ID");
+const oldRefs=new RegExp(String.raw`(?:systems/${OLD}(?=/)|Compendium\.${OLD}(?=\.)|\b${OLD}(?=\.)|\b${OLD}(?=-buch-))`,"g");
 const transform=(v,world)=>{
  if(typeof v!=="string")return v;
  let value=v===OLD?ID:v.replace(oldRefs,x=>x.replace(OLD,ID));
@@ -53,21 +54,21 @@ if(mode==="system"){
  const root=import.meta.dirname;
  const manifestPath=join(root,"system.json");
  const m=JSON.parse(await fs.readFile(manifestPath,"utf8"));
- if(m.id!==OLD||m.version!=="1.6.0")throw Error("Expected staged OPD20 1.6.0 system");
+ if(m.id!==OLD||m.version!=="1.6.0")throw Error("Expected staged " + OLD + " 1.6.0 system");
  const ignored=/^(?:install-link\.py|GRANDLINE-|INSTALL-|migrate-identity|apply-system-art|fix-|rebrand-|finish-|finalize-|make-|patch-|tune-|extend-|deploy-)/i;
  for(const f of await fs.readdir(root,{withFileTypes:true,recursive:true})){
   if(!f.isFile()||!/\.(?:mjs|css|hbs|json|md)$/i.test(f.name)||ignored.test(f.name)||/\\(?:packs|assets|node_modules)\\/.test(f.parentPath+"\\"))continue;
   const file=join(f.parentPath,f.name);
   let s=await fs.readFile(file,"utf8");
   if(f.name.endsWith(".mjs")){
-   s=s.replace(/(["'])flags\.opd20\./g,"$1flags."+ID+".")
-    .replace(/(\bflags)\?\.opd20\b/g,'$1?.["'+ID+'"]')
-    .replace(/(\bflags)\.opd20\b/g,'$1["'+ID+'"]')
-    .replace(/\bopd20(?=\s*:)/g,'"'+ID+'"');
+   const pattern=source=>new RegExp(source.replaceAll("PREVIOUS",OLD),"g");
+   s=s.replace(pattern(String.raw`(["'])flags\.PREVIOUS\.`),"$1flags."+ID+".")
+    .replace(pattern(String.raw`(\bflags)\?\.PREVIOUS\b`),'$1?.["'+ID+'"]')
+    .replace(pattern(String.raw`(\bflags)\.PREVIOUS\b`),'$1["'+ID+'"]')
+    .replace(pattern(String.raw`\bPREVIOUS(?=\s*:)`),'"'+ID+'"');
   }
-  s=s.replace(/\bopd20\b/g,ID).replace(/\bOPD20\b/g,"OSD20");
-  // Keep old generated catalog row keys reproducible without retaining a live legacy namespace.
-  if(f.name==="compendium-catalog.mjs")s=s.replace('.update("strawhat-d20:"+key)', '.update("strawhat-d20:"+key.replaceAll("ocean-sovereigns-d20-buch-","op"+"d20-buch-"))');
+  s=s.replace(new RegExp(String.raw`\b${OLD}\b`,"g"),ID)
+     .replace(new RegExp(String.raw`\b${OLD.toUpperCase()}\b`,"g"),"OSD20");
   if(f.name==="system.json")s=s.replace('"version": "1.6.0"','"version": "1.6.1"');
   if(f.name==="system-art.test.mjs")s=s.replace(/retains the existing ID/,"uses the migrated internal ID");
   if(s!==await fs.readFile(file,"utf8"))await fs.writeFile(file,s);

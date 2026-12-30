@@ -1,22 +1,26 @@
 # Ocean Sovereigns D20 1.6.0
 
-## What changed
+## What’s out there?
 
-- **Tide Bestiary**: 26 original illustrations and editable NPC profiles, including seven Leviathan Kings.
-- **Sea Legends**: 16 reimagined captains and other major figures. Matriarch Brinebell, Galehorn the Mountain Admiral, Hushwake Marrow, and the Night Ferry Regent have their own stories, portraits, attack profiles, tactical tells, and weaknesses.
-- **Bestiary and Legend Tables**: three native tables, 42 linked results: Wildlife by Tide, Leviathan King Sightings, and Sea Legends at Large.
-- **Artwork:** custom straw-hat skull portrait and token defaults for generated PCs and NPCs, hull art for generated ships, art for new items, illustrations on all 36 existing text Journal pages, and banners for every system pack. The 98 existing original Power Fruit illustrations were retained. Creatures and legends imported from their own packs instead use their individual portraits.
-- **Naming:** Ocean Sovereigns D20 is the visible name. Power Fruits, Alteration / Beastform / Elementform, Shellcasters, the Stormglass Passage, and other terms are presentation aliases. The internal system ID, type identifiers, existing pack IDs, and UUIDs are unchanged. These are private campaign adaptations, not a rights clearance or a statement of official affiliation.
+The **Tide Bestiary** adds 26 illustrated creatures, including seven Leviathan Kings. **Sea Legends** adds 16 captains and other figures, from Matriarch Brinebell to the Night Ferry Regent.
 
-## Use in Foundry
+Open **Compendium Packs → Bestiary and Sea Legends**. Pick a profile or roll on **Wildlife by Tide**, **Leviathan King Sightings**, or **Sea Legends at Large**. Each result links to a profile. Drag the actor onto a scene to place it, or import it into your world to edit it.
 
-Open **Compendium Packs → Bestiary and Sea Legends**. Import any actor into your world to edit it, or drag an actor to a scene to place it. On the actor's **Combat** tab, its primary attack and damage are rollable. **Abilities** and **Profile** document the manually adjudicated signature, tells, and alternate ways to end an encounter. Use the linked random tables to discover a profile, not to auto-place enemies.
+## Running a sighting
 
-Threat bands describe original prep guidance, not an official challenge rating. Primary attack dice, Health Points, and Damage Reduction on these profiles are hand-tuned for the scenario, and are not changes to the core generator. Large Leviathan King tokens are intended for a map scaled to their encounter. Use navigation, negotiation, retreat, or terrain to resolve a naval sighting; the bestiary does not automatically apply a creature's strikes to ship Structure Points.
+Read **Abilities** and **Profile** for clues the crew might notice and ways to end the encounter peacefully. The **Combat** tab handles primary attacks and damage. You decide when signature abilities come into play and how much damage a ship takes.
 
-## Balance check
+For a Leviathan King, use a map with room to turn the ship around. Give the crew a chance to spot the danger while they can still change course.
 
-A reproducible calibration ran 16,800 final simulated fights: 200 solo and 200 with two lower-level escorts for each of the 42 profiles, against four same-level reference combatants with standard system gear. These are samples, not forecasts for a particular party.
+## Artwork
+
+Generated characters and NPCs now start with a straw-hat skull portrait and token. Ships get hull art, and creatures and legends keep their individual portraits. This release also adds pack banners, item art, and illustrations for 36 journal pages. All 98 Power Fruit illustrations are still here.
+
+## How much harder are escorts?
+
+In 16,800 simulated fights, four adventurers with standard gear faced each of the 42 profiles at the same level. Each group fought 200 times against a lone opponent and 200 times against that opponent with two lower-level escorts.
+
+The first percentage shows how often the crew won. The second shows how often at least one crew member went down.
 
 | Profile | Solo: crew win / member down | With escorts: crew win / member down |
 | --- | --- | --- |
@@ -24,8 +28,6 @@ A reproducible calibration ran 16,800 final simulated fights: 200 solo and 200 w
 | Matriarch Brinebell | 100% / 46% | 98% / 95.5% |
 | Galehorn | 100% / 61.5% | 87.5% / 99% |
 
-Terrain, flight, ship damage and signature abilities are not simulated. An escort can make a scene drastically harder; start with the solo profile or offer a clear exit before adding reinforcements. Full results and the method are in `bestiary-benchmark.json` and `bestiary-benchmark-method.json`.
+The Bell-Ring Behemoth is the biggest swing here. Adding two escorts cut the crew’s win rate from 96.5% to 30%. Try it solo first, especially if the crew has nowhere to retreat.
 
-## Changed files
-
-Core artwork and display: `system-art.mjs`, `artwork-covers.mjs`, `terminology.mjs`, `main.mjs`, the creation and encounter modules, English labels and the rendered templates. Content: `bestiary-data.mjs`, `bestiary.mjs`, `bestiary-art.mjs`, `build-bestiary.mjs`, `bestiary-calibration.mjs`, `system.json`, `assets/system-art/`, `assets/bestiary/`, `packs/system-art/`, and `packs/bestiary/`. Inspection and validation: `artwork-audit.json`, `system-art.test.mjs`, `bestiary.test.mjs`, and the benchmark reports. Existing production world files and characters were not modified.
+The simulation leaves out terrain, flight, ship damage, and signature abilities. Use these numbers as a starting point for prep. See the [full results](bestiary-benchmark.json) and [method](bestiary-benchmark-method.json).

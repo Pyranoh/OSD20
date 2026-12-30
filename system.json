@@ -4,11 +4,8 @@
   "description": "English nautical fantasy D20 rules with native character, NPC and ship generators for Foundry VTT 14.",
   "authors": [
     {
-      "name": "Sylphir- (original system)",
-      "url": "https://github.com/Venyom/old-ocean-sovereigns-d20"
-    },
-    {
-      "name": "Ocean Sovereigns D20 · Foundry VTT v14 rewrite"
+      "name": "Ocean Sovereigns D20",
+      "url": "https://github.com/Pyranoh/OSD20"
     }
   ],
   "version": "1.6.9",

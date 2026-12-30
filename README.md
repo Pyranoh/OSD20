@@ -1,20 +1,38 @@
 # Ocean Sovereigns D20
-[![Stars](https://img.shields.io/github/stars/Pyranoh/OSD20?style=flat-square&label=Stars)](https://github.com/Pyranoh/OSD20/stargazers)
-[![Forks](https://img.shields.io/github/forks/Pyranoh/OSD20?style=flat-square&label=Forks)](https://github.com/Pyranoh/OSD20/forks)
-[![Watchers](https://img.shields.io/github/watchers/Pyranoh/OSD20?style=flat-square&label=Watchers)](https://github.com/Pyranoh/OSD20/watchers)
-[![Release downloads](https://img.shields.io/github/downloads/Pyranoh/OSD20/total?style=flat-square&label=Release%20downloads)](https://github.com/Pyranoh/OSD20/releases)
-[![Open issues](https://img.shields.io/github/issues/Pyranoh/OSD20?style=flat-square&label=Open%20issues)](https://github.com/Pyranoh/OSD20/issues)
 
-<img width="1671" height="941" alt="image" src="https://github.com/user-attachments/assets/3af01c2e-df72-4c38-a1cf-143fea389256" />
+A nautical fantasy game system for **Foundry VTT 14**. Build a crew, give them a ship, and decide what’s waiting on the other side of the fog.
 
-Ocean Sovereigns D20 is ready to play in Foundry VTT v14. 
+<img width="1671" height="941" alt="Ocean Sovereigns D20 in Foundry VTT" src="https://github.com/user-attachments/assets/3af01c2e-df72-4c38-a1cf-143fea389256" />
 
-It’s built for nautical fantasy, but you can adapt it to other d20 campaigns. Its special sauce is the mix of ship combat, crew play, and strange powers. Start with a simple one-shot, see what your crew gets up to, and have fun out there!
+## Install in Foundry
 
-<img width="818" height="782" alt="image" src="https://github.com/user-attachments/assets/9ca8cf1b-ebbf-44a5-98cc-bce323280ee8" />
+1. From Setup, open **Game Systems → Install System**.
+2. Paste this link into **Manifest URL** and click **Install**.
 
-## AI-assisted development
+   ```text
+   https://github.com/Pyranoh/OSD20/releases/latest/download/system.json
+   ```
 
-This project uses generative AI as a development aid. AI tools have assisted with coding, debugging, documentation, content adaptation, and artwork creation. AI-assisted outputs may contain errors or inconsistencies; please report any issues through the repository issue tracker. This disclosure does not alter the applicable license or the attribution of the original contributors.
+3. Open **Game Worlds**, create a world, and choose **Ocean Sovereigns D20**.
 
+Moving an older campaign? [Make a copy first](Ocean-Sovereigns-1.6.1-Migration.md).
 
+## A first night at sea
+
+The crew spots a ship drifting toward the reef. Its lights are on, its deck is empty, and someone below is ringing the dinner bell.
+
+Use the ship generator for the drifting vessel. Then open **Compendium Packs → Bestiary and Sea Legends** and roll on **Wildlife by Tide**. Is the creature hunting the missing sailors, or is it hiding from the same thing they are?
+
+Drag the creature onto the scene and check its **Profile** before anyone rolls initiative. If the crew picks a fight, you can roll attacks and damage from **Combat**.
+
+<img width="818" height="782" alt="Ocean Sovereigns D20 gameplay preview" src="https://github.com/user-attachments/assets/9ca8cf1b-ebbf-44a5-98cc-bce323280ee8" />
+
+[Read the bestiary notes](Ocean-Sovereigns-D20-1.6-Release.md) for advice on running encounters with escorts.
+
+## Found a bug?
+
+[Open an issue](https://github.com/Pyranoh/OSD20/issues/new) with your Foundry build, system version, and the steps that led to the problem. For a broken roll, a screenshot of the chat card helps.
+
+## Project notes
+
+AI tools helped with code, debugging, writing, content adaptation, and artwork. See the [MIT license](LICENSE) for terms.
