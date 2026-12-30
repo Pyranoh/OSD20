@@ -1,3 +1,4 @@
+import {registerCrewDeck,openCrewDeck} from "./crew-deck.mjs";
 import {FRUIT_FAMILIES,powerVegetableText,normalizeFamilyField} from "./fruit-families.mjs";
 import {RACE,CLASSES} from "./creation-rules.mjs";
 import {actorSources,itemSources,skillReference,normalizedReferenceText,sourceLine} from "./rule-references.mjs";
@@ -513,5 +514,11 @@ Hooks.once("init",()=>{
   registry.registerSheet(foundry.documents.Actor,"ocean-sovereigns-d20",OPActorSheet,{types:["character","npc","ship"],makeDefault:true,label:"Ocean Sovereigns D20"});
   registry.registerSheet(foundry.documents.Item,"ocean-sovereigns-d20",OPItemSheet,{types:systemTypes,makeDefault:true,label:"Ocean Sovereigns D20"});
   registerGenerators();
+  const deck = {
+    openGenerator:()=>game.OP.generator("character"),
+    openVehicleGenerator:()=>game.OP.generator("ship")
+  };
+  game.OP.crewDeck=()=>openCrewDeck(deck);
+  registerCrewDeck(deck);
   registerEncounters({weaponAttack,weaponDamageBonus});
 });

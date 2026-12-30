@@ -1,0 +1,88 @@
+.osd20-deck-overlay {
+ position:fixed; z-index:62;
+ inset:var(--osd20-deck-top,12px) var(--osd20-deck-right,12px) var(--osd20-deck-bottom,12px) var(--osd20-deck-left,12px);
+ display:flex; align-items:center; justify-content:center;
+ pointer-events:none; font-family:inherit; color:#f1eee0;
+}
+.osd20-deck-overlay :is(section,button) {pointer-events:auto}
+.osd20-deck-panel {
+ overflow:auto; max-height:100%; width:min(940px,100%); min-width:0; container-type:inline-size;
+ padding:clamp(.65rem,2vw,1.35rem);
+ background:linear-gradient(145deg,rgba(13,40,47,.97),rgba(8,18,29,.95));
+ border:1px solid #609a97; border-radius:1rem;
+ box-shadow:0 12px 40px #030c12d9, inset 0 0 25px #183d4855;
+}
+.osd20-deck-top {display:flex;align-items:center;gap:clamp(.5rem,2vw,1.25rem);padding-bottom:.6rem;border-bottom:1px solid #cdb87955}
+.osd20-deck-badge {width:clamp(3.2rem,10vw,8rem);aspect-ratio:3/2;object-fit:cover;border:1px solid #ae996b;border-radius:.6rem}
+.osd20-deck-titling {min-width:0; flex:1}
+.osd20-deck-kicker {color:#b4d7d1;letter-spacing:.14em;font-size:.63rem}
+.osd20-deck-titling h1 {margin:.08rem 0 0; border:0;color:#ffefb5;line-height:1.04;font-size:clamp(1.25rem,3vw,2.4rem)}
+.osd20-deck-titling p {margin:.15rem 0;color:#d4ede8}
+.osd20-deck-guide {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:.75rem 0;padding-left:1.25rem}
+.osd20-deck-guide li {padding-left:.12rem;color:#cde7e2;line-height:1.35}
+.osd20-deck-guide li::marker {color:#ead498;font-weight:bold}
+.osd20-deck-guide strong {display:block;color:#ffefb5;margin-bottom:.18rem}
+.osd20-deck-guide span {font-size:.77rem}
+.osd20-deck-controls {display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.osd20-deck-overlay button {width:auto;min-width:0;min-height:1.85rem;padding:.2rem .52rem;font-size:.75rem;border-radius:.45rem;border:1px solid #7bb4ac;background:#143b46;color:#eff8ed;box-shadow:none}
+.osd20-deck-overlay button:hover:not(:disabled), .osd20-deck-overlay button:focus-visible {border-color:#f5dc8e;background:#24515a;outline:1px solid #f5dc8e;outline-offset:1px;}
+.osd20-deck-overlay button:disabled {opacity:.55}
+.osd20-deck-reopen {display:block;margin:auto}
+.osd20-deck-berths {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}
+.osd20-berth {display:flex;flex-direction:column;align-items:center;gap:.26rem;min-width:0;padding:.48rem .3rem;min-height:7rem;border:1px solid #50918f70;border-radius:.65rem;background:#06151fa8;text-align:center}
+.osd20-berth[data-editable] {border-style:dashed}
+.osd20-berth.osd20-crew-over {border-color:#f0d384;background:#174859}
+.osd20-berth-number {letter-spacing:.09em;font-size:.61rem;color:#e5ca87}
+.osd20-crew-portrait,.osd20-crew-empty {display:grid;place-items:center;object-fit:cover;width:min(100%,4.85rem);aspect-ratio:1;border:1px solid #b19d69;border-radius:20%;background:#102b38}
+.osd20-crew-portrait {display:block}
+.osd20-crew-empty {color:#cfb775;font-size:.75rem}
+.osd20-crew-caption,.osd20-crew-name {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;display:block}
+.osd20-crew-caption {font-size:.69rem;color:#bdccc8}
+.osd20-deck-note {font-size:.7rem;color:#b9d1c9;margin:.55rem 0 0}
+.osd20-deck-overlay .osd20-crew-clear {background:transparent;min-height:1.22rem}
+@container (max-width:700px) {
+ .osd20-deck-guide {grid-template-columns:1fr;gap:.28rem}
+ .osd20-deck-guide strong {display:inline;margin-right:.35rem}
+ .osd20-deck-berths {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width:390px) {
+ .osd20-deck-berths {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* The header art tile is now an interactive vessel berth. */
+.osd20-vessel-slot {
+ flex:0 1 11rem; min-width:7rem; display:grid;
+ grid-template-columns:3.25rem minmax(0,1fr); align-items:center; gap:.3rem .45rem;
+ padding:.38rem .45rem; border:1px solid #609a97; border-radius:.65rem;
+ background:#081a24;
+}
+.osd20-vessel-slot[data-editable="true"] {border-style:dashed}
+.osd20-vessel-slot.osd20-crew-over {border-color:#f0d384;background:#174859}
+.osd20-vessel-label {grid-column:1/-1;color:#e5ca87;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase}
+.osd20-vessel-portrait,.osd20-vessel-empty {
+ width:100%; min-width:0; aspect-ratio:1; object-fit:cover; border:1px solid #a68e57;
+ border-radius:.45rem; background:#0f2e3b;
+}
+.osd20-vessel-empty {display:grid;place-items:center;text-align:center;padding:.15rem;color:#d9c895;font-size:.64rem;line-height:1.15;}
+.osd20-vessel-name {min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.74rem;line-height:1.25;color:#e5f1ec}
+.osd20-vessel-actions {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.22rem}
+.osd20-vessel-actions>button {font-size:.64rem;min-height:1.3rem;padding:.1rem .32rem}
+@container(max-width:440px) {
+ .osd20-deck-top {display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .osd20-deck-top .osd20-deck-titling {grid-row:1;grid-column:1}
+ .osd20-deck-top .osd20-deck-hide {grid-row:1;grid-column:2}
+ .osd20-deck-top .osd20-vessel-slot {grid-row:2;grid-column:1/-1;width:100%;display:flex;flex-wrap:wrap}
+ .osd20-vessel-portrait,.osd20-vessel-empty {width:2.55rem}
+ .osd20-vessel-name {flex:1}
+}
+
+.osd20-berth-manager {display:grid;gap:.45rem}
+.osd20-berth-manager p {margin:.16rem 0}
+.osd20-berth-manager-note {opacity:.85}
+.osd20-berth-manager-row {
+ display:flex;flex-wrap:wrap;gap:.45rem .8rem;min-width:0;margin:0;
+ padding:.35rem .65rem .65rem;border:1px solid #609a97;border-radius:.45rem;
+}
+.osd20-berth-manager-row legend {padding:0 .32rem;font-size:.81rem;font-weight:bold}
+.osd20-berth-manager-row label {display:grid;gap:.22rem;flex:1 1 11rem;min-width:0}
+.osd20-berth-manager-row select {width:100%;min-width:0}

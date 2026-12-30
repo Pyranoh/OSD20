@@ -34,7 +34,8 @@
     "main.mjs"
   ],
   "styles": [
-    "sheet.css"
+    "sheet.css",
+    "crew-deck.css"
   ],
   "initiative": "1d20 + @initiativeBonus",
   "grid": {
