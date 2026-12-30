@@ -4,7 +4,7 @@
 
 1. Open **Encounter Builder**, choose a faction or **Wild Waters**, and select the participating player characters.
 2. Use **Opponent Role** to restrict the search to one role, or leave **Any role** on for mixed lineups. **Enemy Level** defaults to within two levels of the crew median; choose an exact level or the full range if you prefer. Choose a difficulty and click **Estimate & Simulate**.
-3. Review the lineup and the observed results. Click **Create Enemy NPCs** only if you want to add those actors to the world. The planner does not place tokens, start combat, or modify your PCs.
+3. Review the lineup and the observed results. Use **+** and **−** on a row to duplicate or remove an opponent, or choose another role and level in **Adjust Enemy Count**. The same lineup is immediately re-simulated with the current crew, up to 16 enemies; it is not re-optimized. Click **Create Enemy NPCs** only if you want to add those actors to the world. The planner does not place tokens, start combat, or modify your PCs.
 4. To import an exact variant, open **Faction NPCs**, select a faction and archetype folder, then pick the level. Each archetype has one canonical entry at each level. Neutral names are intentional; rename individual imports as needed.
 
 ## Rules and validation

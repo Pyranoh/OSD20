@@ -16,7 +16,7 @@
       <label>Opponent Role<select name="roleFocus">{{#each roleFilters}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       <label>Difficulty<select name="difficulty">{{#each difficulties}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       <label>Simulation Targeting<select name="targeting">{{#each targetModes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-      <label>Maximum Enemies<input name="maxEnemies" type="number" min="1" max="8" value="{{data.maxEnemies}}"></label>
+      <label>Max. Generated Enemies<input name="maxEnemies" type="number" min="1" max="8" value="{{data.maxEnemies}}"></label>
       <label class="gl-encounter-rest"><input name="rested" value="1" type="checkbox" {{#if data.rested}}checked{{/if}}>Estimate with full HP instead of current HP</label>
      {{/if}}
     </div></fieldset>
@@ -44,7 +44,7 @@
    </div>
    {{#if result}}
     <section class="gl-encounter-review" aria-label="Encounter Preview">
-     <h3>{{#if single}}NPC Preview{{else}}Proposed Enemy Roster{{/if}}</h3>
+     <h3>{{#if single}}NPC Preview{{else}}{{#if result.manual}}Edited Enemy Roster{{else}}Proposed Enemy Roster{{/if}}{{/if}}</h3>
      {{#unless single}}
       <p><strong>Requested:</strong> {{result.requested}} · <strong>Estimated:</strong> {{result.estimated}}</p>
       <dl class="gl-encounter-metrics">{{#each result.metrics}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>
@@ -63,9 +63,24 @@
       </section>
      {{/if}}
      {{#if result.warnings.length}}<ul role="status">{{#each result.warnings}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+     {{#unless single}}<fieldset class="gl-encounter-roster-editor">
+      <legend>Adjust Enemy Count</legend>
+      <p>{{result.enemyCount}} / {{maxEditedEnemies}} enemies. Adding or removing an enemy automatically runs a fresh simulation of this lineup.</p>
+      <div class="gl-encounter-controls">
+       <label>Add Role<select aria-label="Role to add" name="addRole">{{#each addRoles}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+       <label>Add Level<input name="addLevel" type="number" min="1" max="{{maxNpcLevel}}" value="{{addLevel}}"></label>
+       <button type="button" data-action="addEnemy" {{#unless result.canAdd}}disabled{{/unless}}>Add &amp; Simulate</button>
+      </div>
+     </fieldset>{{/unless}}
      {{#each result.enemies}}<div class="gl-encounter-enemy">
        {{#if img}}<img src="{{img}}" alt="">{{/if}}<strong>{{name}}</strong>
        <span>{{role}} · Level {{level}} · HP {{hp}} · DR {{dr}}{{#unless @root.single}} · ATK {{attack}} · DEF {{defense}}{{/unless}}</span>
+       {{#unless @root.single}}
+        <div class="gl-encounter-enemy-actions">
+         <button type="button" data-action="duplicateEnemy" data-index="{{index}}" aria-label="Add another {{name}}" title="Add another and simulate" {{#unless @root.result.canAdd}}disabled{{/unless}}>+</button>
+         <button type="button" data-action="removeEnemy" data-index="{{index}}" aria-label="Remove {{name}}" title="Remove and simulate" {{#unless @root.result.canRemove}}disabled{{/unless}}>&minus;</button>
+        </div>
+       {{/unless}}
      </div>{{/each}}
      {{#unless single}}<p class="gl-encounter-note">Treat this as a starting point. Terrain, surprise, criticals, special powers, cover, reloads and disengagement can change the result. See <strong>Encounter Sizing for the Stormglass Passage</strong> in Setting Journals.</p>{{/unless}}
     </section>

@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {rosterEntries,buildRosterNpc,ENCOUNTER_MAX_LEVEL} from "./faction-npcs.mjs";
-import {recommendSimulatedEncounter} from "./encounter-sim.mjs";
+import {recommendSimulatedEncounter,simulateEditedRoster,EDITABLE_ROSTER_CAP} from "./encounter-sim.mjs";
 import {encounterNpcProfile,recommendEncounter} from "./encounter-engine.mjs";
 
 const party=[encounterNpcProfile(buildRosterNpc("marines","guard",6)),encounterNpcProfile(buildRosterNpc("revolutionary-army","skirmisher",6))];
@@ -50,4 +50,22 @@ test("near-crew and exact levels do not silently fall back to level one",()=>{
  assert.deepEqual(exact.levelRange,{min:10,max:10});
  assert.ok(exact.enemies.every(x=>x.source.system.level===10&&x.profile.level===10));
  assert.throws(()=>recommendEncounter({...base,enemyLevel:"21"}),RangeError);
+});
+
+test("manual roster adjustments re-simulate the exact headcount and level without optimizing",()=>{
+ const setup={party,faction:"wild-waters",difficulty:"standard",seed:15,trials:200};
+ const first={role:"breaker",level:6},second={role:"diver",level:5};
+ const base=simulateEditedRoster({...setup,roster:[first]});
+ const expanded=simulateEditedRoster({...setup,roster:[first,first,second]});
+ assert.equal(expanded.manual,true);
+ assert.equal(expanded.metrics.enemySize,3);
+ assert.deepEqual(expanded.enemies.map(e=>[e.role,e.source.system.level]),[["breaker",6],["breaker",6],["diver",5]]);
+ assert.equal(new Set(expanded.enemies.map(e=>e.source.name)).size,3);
+ assert.equal(new Set(expanded.enemies.map(e=>e.profile.id)).size,3);
+ assert.ok(expanded.metrics.enemyHp>base.metrics.enemyHp);
+ assert.equal(expanded.simulation.trials,200);
+ assert.ok(expanded.simulation.attackRolls>0);
+ assert.deepEqual(simulateEditedRoster({...setup,roster:[first]}),base);
+ assert.throws(()=>simulateEditedRoster({...setup,roster:[]}),RangeError);
+ assert.throws(()=>simulateEditedRoster({...setup,roster:Array(EDITABLE_ROSTER_CAP+1).fill(first)}),RangeError);
 });

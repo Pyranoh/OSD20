@@ -1,5 +1,8 @@
-import {opposedHitProbability,averageDamageAfterReduction,encounterNpcProfile,recommendEncounter} from "./encounter-engine.mjs";
+import {opposedHitProbability,averageDamageAfterReduction,encounterNpcProfile,estimateEncounter,recommendEncounter} from "./encounter-engine.mjs";
 
+import {buildRosterNpc} from "./faction-npcs.mjs";
+
+export const EDITABLE_ROSTER_CAP=16;
 const minTrials=200,maxTrials=1000;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const sum=(values)=>values.reduce((a,b)=>a+b,0);
@@ -262,4 +265,34 @@ export function recommendSimulatedEncounter({
  if(simulation.anyPcKnockoutRate>=0.50&&simulation.partyWinRate>=0.80)warnings.push("The party often wins, but at least one member still goes down in many trials.");
  if(simulation.partyWinRate>=0.98 && simulation.anyPcKnockoutRate<=0.05 && ["standard","hard","deadly"].includes(base.selectedDifficulty))warnings.push("These baseline faction loadouts do not meaningfully threaten the party in the selected model. Review the party’s DR and the opponents’ actual weapon or ability damage before using this roster.");
  return {...base,metrics:picked.metrics,enemies:picked.enemies,estimatedDifficulty,simulation,difficultyTarget:goal,testedRosters:all.length,warnings};
+}
+
+/** Re-evaluate the exact manual lineup, without invoking the optimizer. */
+export function simulateEditedRoster({
+ party,faction,roster,difficulty="standard",seed=0,trials=600,maxRounds=24,
+ targeting="focus",criticalHits=true,trace=false
+}={}) {
+ if(!Array.isArray(roster)||roster.length<1||roster.length>EDITABLE_ROSTER_CAP)
+   throw RangeError("Keep between 1 and "+EDITABLE_ROSTER_CAP+" enemies in the preview.");
+ const difficultyTarget=SIMULATION_TARGETS[difficulty];
+ if(!Object.hasOwn(SIMULATION_TARGETS,difficulty))throw RangeError("Choose a supported difficulty.");
+ const counts=new Map();
+ const enemies=roster.map(({role,level},i)=>{
+   const source=buildRosterNpc(faction,role,level);
+   const name=source.name, n=(counts.get(name)??0)+1;
+   counts.set(name,n);
+   if(n>1)source.name=name+" "+n;
+   return {role,level,source,profile:{...encounterNpcProfile(source),id:"encounter-"+(i+1)}};
+ });
+ const {metrics}=estimateEncounter({party,enemies});
+ // Same validation seed as the initial result reduces incidental roll variance.
+ const simulation=simulateEncounter({party,enemies,trials,seed:String(seed)+":validate",maxRounds,targeting,criticalHits,trace});
+ const estimatedDifficulty=labelSimulation(simulation);
+ const warnings=[
+   ...simulation.warnings,
+   "This is your edited roster. The builder will not replace any opponents to match the requested difficulty."
+ ];
+ if(estimatedDifficulty==="inconclusive")warnings.push("Too many trials reached the round cap to classify the edited encounter.");
+ else if(estimatedDifficulty!==difficulty)warnings.push("This lineup plays like "+estimatedDifficulty+", not "+difficulty+".");
+ return {manual:true,selectedDifficulty:difficulty,estimatedDifficulty,difficultyTarget,metrics,enemies,simulation,warnings};
 }

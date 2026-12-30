@@ -742,3 +742,9 @@
  .ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell :is(.gl-wizard-grid,.gl-encounter-controls,.gl-wizard-attributes,.gl-wizard-gear){grid-template-columns:minmax(0,1fr)}
  .ocean-sovereigns-d20 :is(.gl-wizard-body,.gl-encounter).osd-generator-shell .gl-wizard-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Targeted roster edits, independent of the generation cap. */
+.ocean-sovereigns-d20 .gl-encounter-enemy-actions{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto}
+.ocean-sovereigns-d20 .gl-encounter-enemy-actions button{width:32px;min-width:32px;padding:0;line-height:1;height:30px;font-weight:800}
+.ocean-sovereigns-d20 .gl-encounter-roster-editor .gl-encounter-controls{align-items:end}
+.ocean-sovereigns-d20 .gl-encounter-roster-editor p{margin:0 0 6px}
