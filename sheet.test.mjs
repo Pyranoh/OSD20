@@ -248,3 +248,11 @@ test("Status cards share a type scale and explicit stretching; movement units si
  assert.match(css,/repeat\(5,minmax\(0,1fr\)\);gap:var\(--osd-card-gap\)/);
  assert.match(h,/<span>Land speed<\/span><strong>{{movement}}<\/strong><small>ft\/turn<\/small>/);
 });
+
+test("Edit Scores stays a native disclosure underneath Level",async()=>{
+ const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+ const head=h.match(/<header class="osd-simple-hero"[\s\S]+?<\/header>/)?.[0]??"";
+ assert.match(head,/class="osd-level-tools"[\s\S]*class="osd-simple-level"[\s\S]*data-section="simple-scores"[\s\S]*Edit Scores/);
+ assert.equal((h.match(/data-section="simple-scores"/g)??[]).length,1);
+ assert.match(head,/name="system.attributes.{{key}}.value"/);
+});

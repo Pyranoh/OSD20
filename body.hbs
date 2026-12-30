@@ -114,7 +114,19 @@
           <button type="button" data-op="unarmed" data-osd-text><i class="fa-solid fa-hand-fist" aria-hidden="true"></i> Unarmed Damage</button>
         </div>{{/if}}
       </div>
-      <div class="osd-simple-level"><span>Level</span><strong>{{doc.system.level}}</strong>{{#if hasXP}}<small>{{doc.system.xp}} XP</small>{{/if}}</div>
+      <div class="osd-level-tools">
+        <div class="osd-simple-level"><span>Level</span><strong>{{doc.system.level}}</strong>{{#if hasXP}}<small>{{doc.system.xp}} XP</small>{{/if}}</div>
+        {{#if editable}}
+      {{#if statEditor}}
+      <details class="osd-simple-edit" data-section="simple-scores"><summary title="Edit ability scores"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>Edit Scores</span></summary>
+        <div class="entries osd-score-popover">
+          {{#each stats}}<label>{{label}}<input type="number" name="system.attributes.{{key}}.value" data-dtype="Number" value="{{value}}"></label>{{/each}}
+          {{#unless generated}}<label>Initiative Bonus<input type="number" name="system.initiativeBonus" data-dtype="Number" value="{{doc.system.initiativeBonus}}"></label>{{/unless}}
+        </div>
+      </details>
+      {{/if}}
+        {{/if}}
+      </div>
     </header>
     <section class="osd-simple-status" aria-label="Health, turn and carrying capacity">
       <div class="osd-simple-hp">
@@ -169,14 +181,6 @@
         {{#each readyWeapons}}<button type="button" class="osd-simple-weapon" data-op="attack" data-item="{{id}}" data-osd-text aria-label="Roll attack with {{name}}">{{name}}</button>{{/each}}
         {{#if damage}}<button type="button" data-op="damage" data-osd-text>Damage</button>{{/if}}
       </section>
-      {{#if statEditor}}
-      <details class="osd-simple-edit" data-section="simple-scores"><summary>Edit Scores</summary>
-        <div class="entries">
-          {{#each stats}}<label>{{label}}<input type="number" name="system.attributes.{{key}}.value" data-dtype="Number" value="{{value}}"></label>{{/each}}
-          {{#unless generated}}<label>Initiative Bonus<input type="number" name="system.initiativeBonus" data-dtype="Number" value="{{doc.system.initiativeBonus}}"></label>{{/unless}}
-        </div>
-      </details>
-      {{/if}}
     </div>
     {{/if}}
     <div class="osd-pages">
