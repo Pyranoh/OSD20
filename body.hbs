@@ -193,7 +193,7 @@
           <div class="osd-deck-row"><span>{{label}}{{#if favored}} ★{{/if}}{{#if @root.editable}} <button type="button" class="osd-set-dc" data-op="saveAgainstDC" data-key="{{key}}" aria-label="Set DC for {{label}}">vs. DC</button>{{/if}}</span>
           {{#if @root.editable}}<button type="button" data-op="training" data-key="{{key}}" title="{{sourceHint}}" aria-label="Roll {{label}}">{{numberFormat bonus sign=true decimals=0}}</button>{{else}}<strong>{{numberFormat bonus sign=true decimals=0}}</strong>{{/if}}</div>
         {{else}}<p>No saving throws recorded.</p>{{/each}}
-        <h3>Resistances</h3><div class="osd-resistance-tags">{{#each resistanceReadout}}<span>{{label}} <strong>{{numberFormat value sign=true decimals=0}}</strong></span>{{else}}<span>None recorded</span>{{/each}}</div>
+        <div class="osd-resistance-head"><h3>Resistances</h3>{{#if @root.editable}}<button type="button" class="osd-resistance-add" data-op="resistances" data-osd-text><i class="fa-solid fa-plus" aria-hidden="true"></i> Add / Edit</button>{{/if}}</div><div class="osd-resistance-tags">{{#each resistanceReadout}}<span>{{label}} <strong>{{numberFormat value sign=true decimals=0}}</strong>{{#if custom}} <small>Custom</small>{{/if}}</span>{{else}}<span>None recorded</span>{{/each}}</div>
         {{#if hasFootprint}}<h3>Space &amp; Reach</h3><div class="osd-resistance-tags"><span>Space <strong>{{doc.system.space}} ft</strong></span><span>Reach <strong>{{doc.system.reach}} ft</strong></span></div>{{/if}}
       </section>
     </div>
@@ -230,7 +230,7 @@
           <div class="osd-deck-row"><span>{{label}}{{#if favored}} ★{{/if}}{{#if @root.editable}} <button type="button" class="osd-set-dc" data-op="saveAgainstDC" data-key="{{key}}" aria-label="Set DC for {{label}}">vs. DC</button>{{/if}}</span>
           {{#if @root.editable}}<button type="button" data-op="training" data-key="{{key}}" title="{{sourceHint}}" aria-label="Roll {{label}}">{{numberFormat bonus sign=true decimals=0}}</button>{{else}}<strong>{{numberFormat bonus sign=true decimals=0}}</strong>{{/if}}</div>
         {{else}}<p>No saving throws recorded.</p>{{/each}}
-        <h3>Resistances</h3><div class="osd-resistance-tags">{{#each resistanceReadout}}<span>{{label}} <strong>{{numberFormat value sign=true decimals=0}}</strong></span>{{else}}<span>None recorded</span>{{/each}}</div>
+        <div class="osd-resistance-head"><h3>Resistances</h3>{{#if @root.editable}}<button type="button" class="osd-resistance-add" data-op="resistances" data-osd-text><i class="fa-solid fa-plus" aria-hidden="true"></i> Add / Edit</button>{{/if}}</div><div class="osd-resistance-tags">{{#each resistanceReadout}}<span>{{label}} <strong>{{numberFormat value sign=true decimals=0}}</strong>{{#if custom}} <small>Custom</small>{{/if}}</span>{{else}}<span>None recorded</span>{{/each}}</div>
       </section>
     </div>
     {{#if editable}}{{#if saveChecks.length}}<details class="osd-deck-details" data-section="deck-save-settings"><summary>Saving throw ranks &amp; modifiers</summary>{{> compactChecks saveChecks}}</details>{{/if}}{{/if}}
@@ -257,7 +257,11 @@
       </section>
     {{/each}}
     {{#if otherItems.length}}<section class="gl-sheet-section"><h3>Other Items</h3>{{> itemRows items=otherItems}}</section>{{/if}}
-    {{> addItem label="Equipment Type" types=equipmentTypes}}
+    {{#if editable}}<div class="osd-equipment-add" role="group" aria-label="Add equipment">
+      <button type="button" data-op="create" data-item-type="weapon" data-osd-text aria-label="Add weapon"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Weapon</span></button>
+      <button type="button" data-op="create" data-item-type="armor" data-osd-text aria-label="Add armor"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Armor</span></button>
+      <button type="button" data-op="create" data-item-type="equipment" data-osd-text aria-label="Add gear"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Gear</span></button>
+    </div>{{/if}}
     {{#if legacyEquipment.length}}<details data-section="legacy-equipment"><summary>Legacy Equipment Notes</summary><ul>{{#each legacyEquipment}}<li>{{this}}</li>{{/each}}</ul></details>{{/if}}
   </div>
   <div class="osd-log" data-gl-panel="details" role="tabpanel" hidden>

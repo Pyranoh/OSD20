@@ -55,3 +55,17 @@ test("Cyborg natural healing and dying rolls follow pp. 31, 184–185",()=>{
   assert.deepEqual(injuryStates({hp:-2,maxHp:10,stabilized:true}),["Stable","Unconscious"]);
   assert.throws(()=>stabilizationStep({hp:-5,hpMax:10},10),/dying/);
 });
+
+import {customResistanceRows,updateCustomResistance,resistanceTypes} from "./combat-rules.mjs";
+test("Custom resistances are opt-in, editable and separate from rulebook DR",()=>{
+ assert.equal(resistanceTypes.length,6);
+ assert.throws(()=>updateCustomResistance([],"Fire",2),/standard/);
+ assert.throws(()=>updateCustomResistance([],"Astral",""),/whole number/);
+ const custom=updateCustomResistance([]," Astral ",-12);
+ assert.deepEqual(customResistanceRows(custom),[{label:"Astral",value:-12}]);
+ assert.deepEqual(updateCustomResistance(custom,"astral",0),[]);
+ const result=resolveAttackDamage({hp:25,hpMax:25,dr:3,resistances:{heat:2}},[["physical",8],["heat",6],["custom-0",4]],{customResistances:custom});
+ assert.equal(result.total,17);
+ assert.equal(result.newHp,8);
+ assert.throws(()=>resolveAttackDamage({hp:25,hpMax:25},[["custom-0",4]]),/listed/);
+});

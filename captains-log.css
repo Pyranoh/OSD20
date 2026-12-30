@@ -486,3 +486,10 @@
 .ocean-sovereigns-d20 .osd-tideglass .osd-injury{color:#8f382e;font-size:.78rem}
 
  .ocean-sovereigns-d20 .logbook .osd-tideglass button.osd-add-skill{display:inline-flex;align-items:center;gap:6px;min-height:31px;white-space:nowrap;width:auto;padding:3px 9px;border-radius:6px}
+
+.ocean-sovereigns-d20 .osd-tideglass .osd-resistance-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ocean-sovereigns-d20 .osd-tideglass .osd-resistance-head h3{margin:0}
+.ocean-sovereigns-d20 .osd-tideglass button.osd-resistance-add{display:inline-flex;align-items:center;gap:4px;width:auto;min-height:26px;padding:2px 6px;font-size:.68rem;white-space:nowrap}
+
+.ocean-sovereigns-d20 .osd-tideglass .osd-equipment-add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:7px;box-sizing:border-box;width:100%;margin:7px 0 0;padding:0}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-equipment-add button{display:inline-flex;justify-content:center;align-items:center;gap:5px;width:100%;min-width:0;min-height:34px;margin:0;padding:4px 3px;border-radius:6px;line-height:1.15;overflow-wrap:anywhere}

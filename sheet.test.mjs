@@ -201,3 +201,15 @@ test("Window header retains its own controls instead of inheriting the old parch
   assert.match(css,/\.window-header button/);
 });
 test("Add Skill is a direct action in the Skills header",async()=>{const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");assert.match(h,/<h2>Skills<\/h2>.*data-item-type="skill".*Add Skill/);assert.doesNotMatch(h,/addItem label="Skill Item"/);});
+
+test("Resistances has one editable control on each of Combat and Skills",async()=>{
+ const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+ assert.equal((h.match(/<h3>Resistances<\/h3>{{#if @root.editable}}<button[^>]+data-op="resistances"/g)??[]).length,2);
+});
+
+test("Equipment uses three typed add buttons without the old dropdown",async()=>{
+ const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+ const group=h.match(/class="osd-equipment-add"[\s\S]+?<\/div>/)?.[0]??"";
+ assert.deepEqual([...group.matchAll(/data-item-type="([^"]+)"/g)].map(row=>row[1]),["weapon","armor","equipment"]);
+ assert.doesNotMatch(h,/addItem label="Equipment Type"/);
+});

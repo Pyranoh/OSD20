@@ -1,4 +1,4 @@
-import {damageTypes,accumulatedNonlethal,injuryStates,resolveAttackDamage,healDamage,stabilizationStep,takeOnCheck,saveEffect} from "./combat-rules.mjs";
+import {damageTypes,resistanceTypes,resistanceValue,customResistanceRows,updateCustomResistance,accumulatedNonlethal,injuryStates,resolveAttackDamage,healDamage,stabilizationStep,takeOnCheck,saveEffect} from "./combat-rules.mjs";
 import {registerCrewDeck,openCrewDeck} from "./crew-deck.mjs";
 import {FRUIT_FAMILIES,powerVegetableText,normalizeFamilyField} from "./fruit-families.mjs";
 import {RACE,CLASSES} from "./creation-rules.mjs";
@@ -235,15 +235,45 @@ async function rulesDialog(title,content,read,label="Apply"){
 }
 const field=(node,name)=>node.querySelector('[name="'+name+'"]');
 const numberInput=(name,label,min=0)=>'<label>'+label+' <input name="'+name+'" type="number" step="1" min="'+min+'" value=""></label>';
+const actorCustomResistances=actor=>customResistanceRows(actor?.getFlag?.(coreRuleScope(),"customResistances"));
+async function manageResistances(actor){
+ if(!actor.isOwner)return;
+ const custom=actorCustomResistances(actor);
+ const escape=s=>foundry.utils.escapeHTML(String(s));
+ const option=(key,label,value)=>'<option value="'+key+'">'+escape(label)+(value?' ('+(value>0?'+':'')+value+')':'')+'</option>';
+ const ask=await rulesDialog("Add / Edit Resistance",
+  '<p>Choose a rulebook type or a custom entry. Positive values reduce matching damage; negative values are vulnerabilities. Enter 0 to clear an entry. Physical Damage Reduction is edited separately.</p>'+
+  '<label>Resistance type <select name="type"><optgroup label="Rulebook: p. 172">'+
+  resistanceTypes.map(key=>option(key,title(key),nums(actor.system.resistances?.[key]))).join("")+
+  '</optgroup><optgroup label="Custom: table option">'+custom.map((row,i)=>option("custom-"+i,row.label,row.value)).join("")+
+  '<option value="new-custom">New custom resistance</option></optgroup></select></label>'+
+  '<label>Custom name (new entries only) <input name="customName" maxlength="36" placeholder="e.g. Astral"></label>'+
+  numberInput("amount","Resistance value",-999999),
+  node=>({type:field(node,"type")?.value,label:field(node,"customName")?.value,amount:field(node,"amount")?.value}),"Save Resistance");
+ if(!ask||!actor.isOwner)return;
+ try{
+  const value=resistanceValue(ask.amount);
+  if(resistanceTypes.includes(ask.type)){
+   await actor.update({["system.resistances."+ask.type]:value});
+   return;
+  }
+  const i=/^custom-(\d+)$/.exec(ask.type??"");
+  const label=ask.type==="new-custom"?ask.label:i?custom[Number(i[1])]?.label:null;
+  if(label==null)throw new Error("Choose a resistance type.");
+  await actor.setFlag(coreRuleScope(),"customResistances",updateCustomResistance(actorCustomResistances(actor),label,value));
+ }catch(error){ui.notifications.warn(error.message);}
+}
 async function manageCharacterDamage(actor){
+ const customResistances=actorCustomResistances(actor);
+ const inputTypes=[...damageTypes.map(key=>[key,title(key)]),...customResistances.map((row,i)=>["custom-"+i,foundry.utils.escapeHTML(row.label)+" (custom)"])];
  const ask=await rulesDialog("Apply damage · pp. 172, 184–185",
   '<p>Enter one already-confirmed hit, split by damage type. Resistance applies separately to each component. Use the same dialog again for a separate hit.</p><div class="form-group">'+
-   damageTypes.map(key=>numberInput(key,title(key))).join("")+
+   inputTypes.map(([key,label])=>numberInput(key,label)).join("")+
   '</div><label>Damage kind <select name="kind"><option value="lethal">Lethal</option><option value="nonlethal">Nonlethal</option></select></label>',
-  node=>({components:damageTypes.map(key=>[key,Number(field(node,key)?.value||0)]),nonlethal:field(node,"kind")?.value==="nonlethal"}),
+  node=>({components:inputTypes.map(([key])=>[key,Number(field(node,key)?.value||0)]),nonlethal:field(node,"kind")?.value==="nonlethal"}),
   "Apply Hit");
  if(!ask||!actor.isOwner)return;
- const result=resolveAttackDamage(actor.system,ask.components,ask);
+ const result=resolveAttackDamage(actor.system,ask.components,{...ask,customResistances});
  if(result.total<=0){ui.notifications.info("No damage after reductions.");return;}
  if(!ask.nonlethal)result.update["flags."+coreRuleScope()+".stabilized"]=false;
  await actor.update(result.update);
@@ -493,7 +523,7 @@ function folioContext(document, data, sheetFields, checks) {
     extraFields:sheetFields.filter(row=>!claimed.has(row.section.slice(7))),
     identityTags:[data.race,data.class,data.career].filter(Boolean).map(x=>legacyLabels[x]??x),
     quickCombatChecks:checks.filter(row=>!savingThrows.has(row.key)&&!["def","initiative"].includes(row.key)),hasFootprint:data.space!=null&&data.reach!=null,
-    resistanceReadout:Object.entries(data.resistances??{}).filter(([,value])=>nums(value)!==0).map(([key,value])=>({label:title(key),value:nums(value)})),
+    resistanceReadout:[...resistanceTypes.filter(key=>nums(data.resistances?.[key])!==0).map(key=>({label:title(key),value:nums(data.resistances?.[key])})),...actorCustomResistances(document).map(row=>({...row,custom:true}))],
     hasXP:data.xp!=null,defenseCheck:checks.some(row=>row.key==="def"),
     healthBarMax:Math.max(1,nums(data.hpMax)),healthBarValue:Math.max(0,Math.min(nums(data.hp),nums(data.hpMax)))
   };
@@ -680,7 +710,7 @@ function sheet(Base, actor) {
           if (!this.isEditable) return;
           try {
             if (op==="create") {
-              const type=button.dataset.itemType==="skill"?"skill":button.closest("[data-gl-panel]")?.querySelector(".op-type")?.value;
+              const type=["skill","weapon","armor","equipment"].includes(button.dataset.itemType)?button.dataset.itemType:button.closest("[data-gl-panel]")?.querySelector(".op-type")?.value;
               if(!systemTypes.includes(type)) return;
               const [item]=await doc.createEmbeddedDocuments("Item",[{type,name:title(type)}]);
               return item?.sheet.render({force:true});
@@ -694,6 +724,7 @@ function sheet(Base, actor) {
             if(actor && doc.type!=="ship"){
               if(op==="rulesDamage")return await manageCharacterDamage(doc);
               if(op==="rulesHeal")return await manageHealing(doc);
+              if(op==="resistances")return await manageResistances(doc);
               if(op==="rulesStabilize")return await stabilizeCharacter(doc);
               if(op==="takeInitiative" || op==="takeDefense")return await fixedCheck(doc,op==="takeInitiative"?"initiative":"defense");
               if(op==="saveAgainstDC")return await resolveSaveAgainstDC(doc,key);

@@ -13,3 +13,7 @@ Page numbers are for OP D20 2.0.1. On the Combat tab, **Apply Damage** accepts o
 The rulebook power-prompt roll table has 354 prompts (p. 112). These are ideas, not ready-made powers. Optional campaign powers and balance changes are not in the default power catalogue. Nothing is removed from existing world data.
 
 The referee still adjudicates attack hits and secondary effects, combat timing, action penalties, individual powers and other rules not automated here. No claim of exhaustive rules coverage or live Foundry playtesting is made.
+
+**Resistances:** Use **Add / Edit** in Combat or Skills. Choose one of the six rulebook types, or opt into a custom damage type for that actor. Negative values are vulnerabilities; zero removes the entry. Custom types appear as separate inputs in **Apply Damage** and are not matched automatically by the encounter planner.
+
+In **Equipment**, use **+ Weapon**, **+ Armor** or **+ Gear** to add an item directly.

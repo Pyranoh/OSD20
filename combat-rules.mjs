@@ -1,6 +1,33 @@
 // OP D20 2.0.1 source: pp. 14, 153, 170–174, 178, 184–185.
 // Pure computations only; no automatic damage adjudication or world migration.
 export const damageTypes=Object.freeze(["physical","corrosive","cold","electric","energy","heat","sonic"]);
+export const resistanceTypes=Object.freeze(damageTypes.filter(type=>type!=="physical"));
+const reserved=new Set([...damageTypes,"fire","acid","lightning","electricity","thunder","damage reduction"]);
+const normalName=value=>String(value??"").trim().replace(/\s+/g," ");
+export function resistanceValue(value){
+ if(value==null||String(value).trim()==="")throw new RangeError("Enter a whole number; use 0 to clear this entry.");
+ return int(value,"Resistance",{min:-999999});
+}
+export function customResistanceRows(entries){
+ if(!Array.isArray(entries))return [];
+ const seen=new Set(),rows=[];
+ for(const item of entries.slice(0,12)){
+  const label=normalName(item?.label),key=label.toLowerCase(),value=item?.value;
+  if(!label||label.length>36||reserved.has(key)||seen.has(key)||!Number.isSafeInteger(value)||!value||Math.abs(value)>999999)continue;
+  seen.add(key);rows.push({label,value});
+ }
+ return rows;
+}
+export function updateCustomResistance(entries,label,value){
+ const clean=customResistanceRows(entries);
+ label=normalName(label);value=resistanceValue(value);
+ if(!label||label.length>36)throw new RangeError("Enter a custom name of 1 to 36 characters.");
+ if(reserved.has(label.toLowerCase()))throw new RangeError("That name is a standard damage type. Select it from the rulebook list.");
+ const i=clean.findIndex(row=>row.label.toLowerCase()===label.toLowerCase());
+ if(i>=0){if(value)clean[i]={label:clean[i].label,value};else clean.splice(i,1);}
+ else if(value){if(clean.length>=12)throw new RangeError("This actor already has 12 custom entries.");clean.push({label,value});}
+ return clean;
+}
 const int=(value,name,{min=0,max=999999}={})=>{
   const n=typeof value==="string"&&value.trim()!==""?Number(value):value;
   if(!Number.isSafeInteger(n)||n<min||n>max)throw new RangeError(name+" must be a whole number between "+min+" and "+max+".");
@@ -11,16 +38,18 @@ export function resistanceAdjustment(amount,type,dr=0,resistances={}){
   const n=int(amount,"Damage amount");
   if(!damageTypes.includes(type))throw new RangeError("Choose a listed damage type.");
   const adjustment=type==="physical"?Math.max(0,finite(dr)):finite(resistances[type]);
-  if(adjustment>=0)return Math.max(0,n-adjustment);
-  return n+Math.min(n,-adjustment); // p. 172: vulnerability can never add more than the matching component.
+  return adjustDamage(n,adjustment); // p. 172: vulnerability can never add more than the matching component.
 }
-export function netAttackDamage(components,{dr=0,resistances={}}={}){
-  const raw=Object.fromEntries(damageTypes.map(type=>[type,0]));
+const adjustDamage=(amount,adjustment)=>adjustment>=0?Math.max(0,amount-adjustment):amount+Math.min(amount,-adjustment);
+export function netAttackDamage(components,{dr=0,resistances={},customResistances=[]}={}){
+  const custom=customResistanceRows(customResistances);
+  const types=[...damageTypes,...custom.map((_,i)=>"custom-"+i)];
+  const raw=Object.fromEntries(types.map(type=>[type,0]));
   for(const [type,amount] of components){
-    if(!damageTypes.includes(type))throw new RangeError("Choose a listed damage type.");
+    if(!Object.hasOwn(raw,type))throw new RangeError("Choose a listed damage type.");
     raw[type]+=int(amount,"Damage amount");
   }
-  const net=Object.fromEntries(damageTypes.map(type=>[type,resistanceAdjustment(raw[type],type,dr,resistances)]));
+  const net=Object.fromEntries(types.map((type,i)=>[type,i<damageTypes.length?resistanceAdjustment(raw[type],type,dr,resistances):adjustDamage(raw[type],custom[i-damageTypes.length].value)]));
   return {raw,net,total:Object.values(net).reduce((a,b)=>a+b,0)};
 }
 export function accumulatedNonlethal(hpMax,legacyBuffer){
@@ -34,10 +63,10 @@ export function injuryStates({hp,maxHp,nonlethal=0,constitution,stabilized=false
   if(nonlethal===hp)return ["Staggered"];
   return [];
 }
-export function resolveAttackDamage(s,components,{nonlethal=false}={}){
+export function resolveAttackDamage(s,components,{nonlethal=false,customResistances=[]}={}){
  const hp=finite(s.hp),maxHp=finite(s.hpMax);
  const oldNonlethal=accumulatedNonlethal(maxHp,s.hpNonlethal);
- const result=netAttackDamage(components,{dr:s.dr,resistances:s.resistances});
+ const result=netAttackDamage(components,{dr:s.dr,resistances:s.resistances,customResistances});
  const constitution=s.attributes?.con?.value;
  const newHp=nonlethal?hp:hp-result.total, newNonlethal=oldNonlethal+(nonlethal?result.total:0);
  const massiveDamage=!nonlethal&&result.total>=50&&!injuryStates({hp:newHp,maxHp,constitution}).includes("Dead");
