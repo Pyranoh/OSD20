@@ -103,14 +103,14 @@
 .ocean-sovereigns-d20-xpbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .ocean-sovereigns-d20-xpbar label { width: 170px; }
 .ocean-sovereigns-d20-xpbar button { white-space: nowrap; }
-.ocean-sovereigns-d20 button {
+.ocean-sovereigns-d20 .window-content button {
   font: 600 12px "Segoe UI", system-ui, sans-serif;
   background: linear-gradient(180deg, #fdf6df, #ecd9a8);
   border: 1px solid rgba(20, 44, 58, 0.5); border-radius: 4px;
   padding: 5px 10px; cursor: pointer; color: var(--op-ink);
 }
-.ocean-sovereigns-d20 button:hover { background: linear-gradient(180deg, #fffbe9, #f4e3b4); border-color: var(--op-teal); }
-.ocean-sovereigns-d20 button:focus-visible { outline: 2px solid var(--op-teal); outline-offset: 1px; }
+.ocean-sovereigns-d20 .window-content button:hover { background: linear-gradient(180deg, #fffbe9, #f4e3b4); border-color: var(--op-teal); }
+.ocean-sovereigns-d20 .window-content button:focus-visible { outline: 2px solid var(--op-teal); outline-offset: 1px; }
 .ocean-sovereigns-d20-h3 {
   font: 700 17px Georgia, serif; color: var(--op-ink);
   border-bottom: 2px solid var(--op-brass); padding-bottom: 3px; margin: 18px 0 10px;
@@ -494,3 +494,34 @@
 .ocean-sovereigns-d20 .gl-encounter-simulation h4{margin:2px 0;color:#a6eee0;font-size:12px}
 
 .ocean-sovereigns-d20 .gl-source-details{margin:.45rem 0}.ocean-sovereigns-d20 .gl-source-details ul{margin:.35rem 0;padding-left:1.35rem}.ocean-sovereigns-d20 .gl-book-note{font-size:.86em;opacity:.82;margin:.2rem 0 .45rem}
+
+
+/* Character-sheet toolbar: clear, distinct symbols with native/Foundry tooltips.
+   Exclude Foundry's window-header buttons from generic content button styles. */
+.ocean-sovereigns-d20 .window-header button,
+.ocean-sovereigns-d20 .window-header .header-control{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;width:30px;min-width:30px;height:30px;min-height:30px;
+  padding:4px!important;line-height:1;
+  background:#1b465f!important;color:#e8faff!important;
+  border:1px solid #6fc5cf94!important;border-radius:8px!important;
+  box-shadow:none!important;
+}
+.ocean-sovereigns-d20 .window-header button:hover,
+.ocean-sovereigns-d20 .window-header button:focus-visible{
+  background:#286e86!important;border-color:#9af7df!important;
+  outline:2px solid #92e8e3;outline-offset:1px;
+}
+.ocean-sovereigns-d20 .window-header button i,
+.ocean-sovereigns-d20 .window-header .header-control i{font-size:15px;color:#e8faff}
+.ocean-sovereigns-d20 .logbook button.gl-icon-action{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 30px!important;min-width:30px!important;width:30px!important;
+  min-height:30px!important;height:30px!important;
+  padding:5px!important;border-radius:9px!important;
+  font-size:15px!important;line-height:1!important;
+}
+.ocean-sovereigns-d20 .logbook button.gl-icon-action i{pointer-events:none}
+.ocean-sovereigns-d20 .logbook button.gl-icon-action:focus-visible{
+  outline:2px solid #ffe2a0!important;outline-offset:2px;
+}
