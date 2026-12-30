@@ -51,3 +51,15 @@ test("GM placements accept NPCs under native visibility and vessel slots require
  assert.equal(crewPortrait(worldVehicle,{isGM:true},observer,world).name,"Cutter");
  assert.equal(vesselPortrait(worldVehicle,observer,world),null);
 });
+
+test("Tideglass Crew Deck retains five berths, vessel, and functional tools",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const s=await readFile(new URL("crew-deck.mjs",import.meta.url),"utf8");
+ const css=await readFile(new URL("crew-deck.css",import.meta.url),"utf8");
+ assert.match(s,/tideglass-deck/);
+ assert.match(s,/setAttribute\("aria-label","Five crew berths"\)/);
+ assert.match(s,/top\.append\(vesselSlot\(scene\)\)/);
+ assert.match(s,/slots\.append\(berth\(scene,i,userId\)\)/);
+ assert.match(s,/Character Generator",api\.openGenerator/);
+ assert.match(css,/assets\/tideglass-horizon\.webp/);
+});

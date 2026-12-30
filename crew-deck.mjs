@@ -374,7 +374,7 @@ function render(scene,api){
   root.append(action("Open Crew Deck",()=>{collapsed=false;render(scene,api)},{css:"osd20-deck-reopen"}));
   document.body.append(root);detachDeckLayout=attachDeckLayout(root);return;
  }
- const panel=el("section","osd20-deck-panel");
+ const panel=el("section","osd20-deck-panel osd20-tideglass-deck");
  const top=el("header","osd20-deck-top");
  top.append(vesselSlot(scene));
  const identity=el("div","osd20-deck-titling");
@@ -389,13 +389,14 @@ function render(scene,api){
  ];
  for(const [title,detail] of steps){const li=el("li");li.append(el("strong","",title),el("span","",detail));guide.append(li)}
  panel.append(guide);
- const controls=el("div","osd20-deck-controls");
+ const controls=el("nav","osd20-deck-controls");
+ controls.setAttribute("aria-label","Crew Deck tools");
  const can=canCreate();
- controls.append(action("Character Generator",api.openGenerator,{disabled:!can,title:can?"Create a player character":"Requires permission to create Actors"}),
+ controls.append(action("Character Generator",api.openGenerator,{css:"osd20-deck-primary",disabled:!can,title:can?"Create a player character":"Requires permission to create Actors"}),
   action("World & Geography",()=>openPlayerJournal("guild")),
   action("First Voyage",()=>openPlayerJournal("firstVoyage")),
   action("Ship Generator",api.openVehicleGenerator,{disabled:!can,title:can?"Create a craft":"Requires permission to create Actors"}));
- const tokenDrag=el("button","","Drag selected token");
+ const tokenDrag=el("button","osd20-deck-drag","Drag selected token");
  tokenDrag.type="button";tokenDrag.draggable=true;
  tokenDrag.title="Select an owned token on this canvas, then drag this handle to its berth.";
  tokenDrag.addEventListener("dragstart",ev=>{
@@ -407,11 +408,18 @@ function render(scene,api){
   ev.dataTransfer.effectAllowed="copy";
  });
  controls.append(tokenDrag);
- if(game.user.isGM)controls.append(action("Manage Berths",()=>manageBerths(scene)));
- panel.append(controls);
+ if(game.user.isGM)controls.append(action("Manage Berths",()=>manageBerths(scene),{css:"osd20-deck-manage"}));
+
+ const log=el("section","osd20-deck-log");
+ const logHeader=el("header","osd20-deck-log-header");
+ logHeader.append(el("small","","CREW ROSTER"),el("h2","","Crew Berths"));
+ log.append(logHeader);
  const slots=el("div","osd20-deck-berths");
+ slots.setAttribute("role","group");
+ slots.setAttribute("aria-label","Five crew berths");
  for(const [i,userId] of roster(scene).entries())slots.append(berth(scene,i,userId));
- panel.append(slots,el("p","osd20-deck-note","Portraits and sheets follow Foundry permissions. Ask the GM to grant Observer access if the crew should see your character."));
+ log.append(slots);
+ panel.append(log,controls,el("p","osd20-deck-note","Portraits and sheets follow Foundry permissions. Ask the GM to grant Observer access if the crew should see your character."));
  root.append(panel);document.body.append(root);detachDeckLayout=attachDeckLayout(root);
 }
 

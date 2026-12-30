@@ -86,3 +86,78 @@
 .osd20-berth-manager-row legend {padding:0 .32rem;font-size:.81rem;font-weight:bold}
 .osd20-berth-manager-row label {display:grid;gap:.22rem;flex:1 1 11rem;min-width:0}
 .osd20-berth-manager-row select {width:100%;min-width:0}
+
+/* Tideglass: dark navigation and hero, pale logbook paper, brass accents. */
+.osd20-deck-panel.osd20-tideglass-deck{
+ --deck-ink:#19383e;--deck-gold:#e9c895;--deck-paper:#f2ecdd;--deck-nav:#112d3a;
+ width:min(940px,100%);box-sizing:border-box;padding:10px;
+ background:#102431f5;border:1px solid #6e9194;border-radius:12px;
+ font-family:"Segoe UI",system-ui,sans-serif;box-shadow:0 12px 40px #030e17c2;
+}
+.osd20-deck-panel.osd20-tideglass-deck :is(h1,h2,p,li,button,strong,span,small){text-shadow:none!important;-webkit-text-stroke:0 transparent!important}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-top{
+ display:grid;grid-template-columns:minmax(125px,175px) minmax(0,1fr) max-content;align-items:center;
+ gap:12px;padding:10px;border:1px solid #638688;border-radius:9px;
+ background:linear-gradient(90deg,#153843fa 22%,#153842ce 57%,#14313f6e),url("assets/tideglass-horizon.webp") right center/auto 115% no-repeat,#163644;
+}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-titling h1{font:700 clamp(1.35rem,4cqi,2.4rem)/1.08 Georgia,serif;color:#f2dcaf;overflow-wrap:anywhere;margin:1px 0}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-titling p{margin:3px 0 0;color:#e4f4ed;font-size:.81rem;font-weight:650}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-kicker{color:#afe0db;font-size:.64rem;letter-spacing:.11em;font-weight:800;line-height:1.13}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-vessel-slot{width:100%;min-width:0;background:#112c3bdc;border-color:#94a58c;border-radius:7px;box-sizing:border-box}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-vessel-label,.osd20-deck-panel.osd20-tideglass-deck .osd20-berth-number{color:#edce9b;font-weight:800;font-size:.64rem;letter-spacing:.09em}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0;padding:0;list-style:none;counter-reset:deck-steps}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-guide li{
+ counter-increment:deck-steps;position:relative;min-width:0;margin:0;padding:8px 8px 8px 34px;
+ background:var(--deck-paper);color:#365250;border:1px solid #bba888;border-radius:8px;line-height:1.31;
+}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-guide li::before{
+ content:counter(deck-steps);position:absolute;left:8px;top:8px;display:grid;place-items:center;
+ width:18px;height:18px;background:#d9e8df;color:#254d4d;border:1px solid #9ab4a8;border-radius:5px;font-weight:800;font-size:.70rem;
+}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-guide strong{display:block;color:var(--deck-ink);font-size:.81rem;margin:0 0 2px}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-guide span{font-size:.74rem;overflow-wrap:anywhere}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-log{
+ min-width:0;padding:8px;background:var(--deck-paper);color:var(--deck-ink);border:1px solid #c2af8c;border-radius:9px;
+}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-log-header{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid #caba9a}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-log-header h2{margin:0;color:var(--deck-ink);font:700 1.12rem/1.1 Georgia,serif;border:0}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-log-header small{color:#456761;letter-spacing:.11em;font-size:.64rem;font-weight:800}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-berths{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:stretch}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-berth{
+ box-sizing:border-box;min-height:110px;padding:6px 4px;gap:3px;align-self:stretch;
+ border:1px solid #72938f;border-radius:8px;background:#153642;color:#edf6ef;
+}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-berth[data-editable]{border-style:dashed}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-berth.osd20-crew-over,.osd20-deck-panel.osd20-tideglass-deck .osd20-vessel-slot.osd20-crew-over{background:#20555c;border-color:#edc987;outline:2px solid #e6c691;outline-offset:-2px}
+.osd20-deck-panel.osd20-tideglass-deck :is(.osd20-crew-portrait,.osd20-crew-empty){width:min(100%,3.7rem);border-radius:8px;border-color:#ac9974;background:#0e2732}
+.osd20-deck-panel.osd20-tideglass-deck :is(.osd20-crew-name,.osd20-crew-caption){white-space:normal;overflow-wrap:anywhere;line-height:1.18}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-crew-caption{color:#c3dfd8}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-controls{
+ display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px;margin:8px 0 0;padding:6px;
+ border:1px solid #52777c;border-radius:8px;background:#13313e;
+}
+.osd20-deck-panel.osd20-tideglass-deck button{box-sizing:border-box;min-height:27px;max-width:100%;height:auto;padding:3px 7px;line-height:1.16;font-size:.73rem;border-radius:7px;white-space:normal;overflow-wrap:anywhere}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-primary{background:var(--deck-gold);border-color:#b08a5e;color:#173437;font-weight:800}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-primary:hover:not(:disabled),.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-primary:focus-visible{background:#f1d7ad;color:#173437}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-manage{margin-inline-start:auto}
+.osd20-deck-panel.osd20-tideglass-deck .osd20-deck-note{margin:7px 2px 0;color:#b9d8d1;font-size:.70rem;line-height:1.23}
+.osd20-berth-manager-dialog .window-content{background:#f2ecdd!important;color:#19383e!important}
+.osd20-berth-manager-dialog :is(p,label,legend,strong){color:#19383e!important;text-shadow:none!important}
+.osd20-berth-manager-dialog :is(select,input){background:#fffaf0!important;color:#19383e!important;border-color:#91aba3!important;border-radius:6px}
+.osd20-berth-manager-dialog .osd20-berth-manager-row{border-color:#baa787;background:#f8f2e5}
+@container(max-width:700px){
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-guide{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-berths{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-manage{margin-inline-start:0}
+}
+@container(max-width:480px){
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-top{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:7px}
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-top .osd20-deck-titling{grid-row:1;grid-column:1}
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-top .osd20-deck-hide{grid-row:1;grid-column:2}
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-top .osd20-vessel-slot{grid-row:2;grid-column:1/-1;width:100%;display:flex;flex-wrap:wrap}
+ .osd20-deck-panel.osd20-tideglass-deck :is(.osd20-vessel-portrait,.osd20-vessel-empty){width:2.55rem}
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-guide{grid-template-columns:minmax(0,1fr);gap:4px}
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-guide li{padding-block:5px}
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-guide li::before{top:5px}
+ .osd20-deck-panel.osd20-tideglass-deck .osd20-deck-berths{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
