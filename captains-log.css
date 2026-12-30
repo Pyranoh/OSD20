@@ -530,3 +530,55 @@
 @container(max-width:440px){
   .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-identity-actions button{font-size:.61rem;gap:3px;padding-inline:4px}
 }
+
+/* Shared instrument and attribute spacing, with HP sized for its controls. */
+.ocean-sovereigns-d20 .logbook .osd-tideglass{
+ --osd-card-gap:5px;--osd-card-radius:9px;--osd-status-label:.69rem;
+ --osd-status-value:1rem;--osd-status-note:.59rem;--osd-status-card-height:56px;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status{grid-template-columns:minmax(0,1.65fr) repeat(5,minmax(0,1fr));gap:var(--osd-card-gap);align-items:stretch}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status> :is(.osd-simple-hp,.osd-simple-read,.osd-simple-roll){
+ align-self:stretch;box-sizing:border-box;height:auto!important;max-height:none!important;
+ min-height:var(--osd-status-card-height);margin:0!important;border-radius:var(--osd-card-radius)!important;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status> :is(.osd-simple-read,.osd-simple-roll){
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1.55em 1.26rem .72rem;
+ justify-items:center;align-items:center;align-content:center;gap:0;padding:3px 4px;
+ font-size:var(--osd-status-label);
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status :is(.osd-simple-read,.osd-simple-roll)>span,
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status :is(.osd-simple-hp,.osd-carry-capacity) span{
+ font-size:var(--osd-status-label);line-height:1.04;font-weight:720;letter-spacing:0;text-wrap:balance;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status :is(.osd-simple-read,.osd-simple-roll)>strong,
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-simple-hp :is(strong,input),
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-carry-capacity input{
+ font-family:var(--osd-sans);font-variant-numeric:lining-nums tabular-nums;font-weight:760;
+ font-size:var(--osd-status-value);line-height:1.1;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status :is(.osd-simple-read,.osd-simple-roll)>small{
+ font-size:var(--osd-status-note);line-height:1;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status>.osd-simple-hp{align-content:stretch;grid-template-rows:minmax(0,1fr) 4px;gap:3px 5px}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-simple-hp :is(label,.osd-nonlethal){
+ display:grid;grid-template-rows:1.10rem 1.26rem;align-items:center;align-content:center;gap:0;text-align:center;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-simple-hp :is(label,.osd-nonlethal)> :is(strong,input){align-self:center}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-simple-hp input,.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-carry-capacity input{box-sizing:border-box;height:1.24rem;line-height:1.1}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-carry-capacity label{display:contents}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-carry-capacity :is(input,strong){grid-row:2}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-stats{
+ gap:var(--osd-card-gap);background:transparent;border:0;box-shadow:none;overflow:visible;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-stats> :is(button,div){
+ align-self:stretch;min-height:33px;height:auto!important;max-height:none!important;margin:0!important;
+ border:1px solid #b8a989!important;border-radius:var(--osd-card-radius)!important;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-stats> :is(button,div)>span{font-size:var(--osd-status-label)}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-stats> :is(button,div)>strong{font-size:var(--osd-status-value);font-variant-numeric:lining-nums tabular-nums}
+@container(max-width:680px){
+ .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@container(max-width:365px){
+ .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

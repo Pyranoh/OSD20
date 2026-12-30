@@ -239,3 +239,12 @@ test("Identity has the damage actions and the health card has the accessible Hea
  assert.match(hp,/data-op="rulesHeal"[^>]+aria-label="Heal \/ Rest"/);
  assert.equal((h.match(/data-op="rulesHeal"/g)??[]).length,1);
 });
+
+test("Status cards share a type scale and explicit stretching; movement units sit below their value",async()=>{
+ const css=await readFile(new URL("captains-log.css",import.meta.url),"utf8");
+ const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+ assert.match(css,/--osd-status-card-height:56px/);
+ assert.match(css,/align-self:stretch;box-sizing:border-box;height:auto!important/);
+ assert.match(css,/repeat\(5,minmax\(0,1fr\)\);gap:var\(--osd-card-gap\)/);
+ assert.match(h,/<span>Land speed<\/span><strong>{{movement}}<\/strong><small>ft\/turn<\/small>/);
+});
