@@ -1,38 +1,82 @@
-# Ocean Sovereigns D20
+<h1 align="center">Ocean Sovereigns D20</h1>
 
-A nautical fantasy game system for **Foundry VTT 14**. Build a crew, give them a ship, and decide what’s waiting on the other side of the fog.
+<p align="center">
+  <strong>A nautical fantasy RPG for Foundry VTT 14</strong>
+</p>
 
-<img width="1671" height="941" alt="Ocean Sovereigns D20 in Foundry VTT" src="https://github.com/user-attachments/assets/3af01c2e-df72-4c38-a1cf-143fea389256" />
+<p align="center">
+  <a href="https://github.com/Pyranoh/OSD20/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Pyranoh/OSD20?style=flat-square&amp;label=Release&amp;labelColor=163044&amp;color=94611c"></a>
+  <a href="https://github.com/Pyranoh/OSD20/releases"><img alt="Release asset downloads" src="https://img.shields.io/github/downloads/Pyranoh/OSD20/total?style=flat-square&amp;label=Downloads&amp;labelColor=163044&amp;color=12756e"></a>
+  <a href="https://github.com/Pyranoh/OSD20/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/Pyranoh/OSD20?style=flat-square&amp;label=Forks&amp;labelColor=163044&amp;color=316b96"></a>
+</p>
 
-## Install in Foundry
+<img src="assets/osd20-cover.webp" width="100%" alt="The Ocean Sovereigns crew aboard a pirate ship off a coast of towering cliffs">
 
-1. From Setup, open **Game Systems → Install System**.
-2. Paste this link into **Manifest URL** and click **Install**.
+<p align="center">
+  <a href="#installation"><strong>Install in Foundry</strong></a> &nbsp; · &nbsp;
+  <a href="#at-the-table">At the table</a> &nbsp; · &nbsp;
+  <a href="#a-first-night-at-sea">First adventure</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Pyranoh/OSD20/releases">Release notes</a>
+</p>
+
+## Installation
+
+1. Open Foundry VTT 14 and go to **Setup → Game Systems → Install System**.
+2. Paste the link below into **Manifest URL** and click **Install**.
 
    ```text
    https://github.com/Pyranoh/OSD20/releases/latest/download/system.json
    ```
 
-3. Open **Game Worlds**, create a world, and choose **Ocean Sovereigns D20**.
+3. Go to **Game Worlds → Create World** and choose **Ocean Sovereigns D20**.
 
-Moving an older campaign? [Make a copy first](Ocean-Sovereigns-1.6.1-Migration.md).
+Moving an older campaign? [Back up your world and check the migration guide](Ocean-Sovereigns-1.6.1-Migration.md) before you start.
+
+## At the table
+
+<table>
+<tr>
+<td width="48%" valign="top">
+<a href="https://github.com/user-attachments/assets/9ca8cf1b-ebbf-44a5-98cc-bce323280ee8"><img width="100%" src="https://github.com/user-attachments/assets/9ca8cf1b-ebbf-44a5-98cc-bce323280ee8" alt="Milo Reefward the Wayfinder’s character sheet showing attributes, defenses, and combat actions"></a>
+</td>
+<td valign="top">
+
+### Build your crew
+
+Generate a character, choose their gear, and explore the strange abilities a Power Fruit can grant. When trouble starts, open **Combat** to roll attacks and damage.
+
+### Take the helm
+
+Use the ship generator to give your crew a vessel. Generate a rival ship and a few NPCs, then decide what their captain wants badly enough to risk a fight.
+
+### Plan an encounter
+
+Pick an opponent from **Bestiary and Sea Legends**. Use the Encounter Builder to see how adding escorts might change the odds for your party.
+
+</td>
+</tr>
+</table>
 
 ## A first night at sea
 
-The crew spots a ship drifting toward the reef. Its lights are on, its deck is empty, and someone below is ringing the dinner bell.
+> A ship is drifting toward the reef. Its lights are on, its deck is empty, and someone below is ringing the dinner bell.
 
-Use the ship generator for the drifting vessel. Then open **Compendium Packs → Bestiary and Sea Legends** and roll on **Wildlife by Tide**. Is the creature hunting the missing sailors, or is it hiding from the same thing they are?
+Open **Compendium Packs → Bestiary and Sea Legends** and roll on **Wildlife by Tide**. Is the creature hunting the missing sailors, or is it hiding from the same thing they are?
 
-Drag the creature onto the scene and check its **Profile** before anyone rolls initiative. If the crew picks a fight, you can roll attacks and damage from **Combat**.
+<p align="center">
+  <img src="assets/bestiary/brassfin-kettle-eel.svg" width="26%" alt="Brassfin Kettle Eel">
+  <img src="assets/bestiary/bell-ring-behemoth.svg" width="26%" alt="Bell-Ring Behemoth">
+  <img src="assets/bestiary/glass-keel-ray.svg" width="26%" alt="Glass Keel Ray">
+</p>
 
-<img width="818" height="782" alt="Ocean Sovereigns D20 gameplay preview" src="https://github.com/user-attachments/assets/9ca8cf1b-ebbf-44a5-98cc-bce323280ee8" />
+Follow the table result to the creature’s profile. Look for a tell the crew can spot from the deck, then drag the actor onto the scene. Give the players time to decide whether to board, tow the ship clear, or follow the sound.
 
-[Read the bestiary notes](Ocean-Sovereigns-D20-1.6-Release.md) for advice on running encounters with escorts.
+The compendiums include **26 creatures and 16 sea legends**. The [bestiary notes](Ocean-Sovereigns-D20-1.6-Release.md) explain how to run a sighting and when a second opponent can tip the odds.
 
-## Found a bug?
+## Feedback and development
 
-[Open an issue](https://github.com/Pyranoh/OSD20/issues/new) with your Foundry build, system version, and the steps that led to the problem. For a broken roll, a screenshot of the chat card helps.
+[Report a bug](https://github.com/Pyranoh/OSD20/issues/new) with your Foundry build, system version, and the steps that led to the problem. For an unexpected roll, a screenshot of the chat card helps.
 
-## Project notes
+To run the automated tests from the repository root with Node.js 24, use `node --test *.test.mjs`.
 
-AI tools helped with code, debugging, writing, content adaptation, and artwork. See the [MIT license](LICENSE) for terms.
+AI tools helped with coding, debugging, writing, content adaptation, and artwork. See the [MIT license](LICENSE) for terms.
