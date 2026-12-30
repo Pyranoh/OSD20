@@ -669,3 +669,26 @@
 .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log .osd-log-meta dl .osd-profile-row dd{color:#152f37;text-align:right;font-weight:760;font-variant-numeric:tabular-nums}
 .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log .osd-log-meta dl .osd-profile-row dd.osd-profile-missing{color:#52605c;font-weight:550;font-style:italic}
 .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log .osd-log-meta details .entries label{color:#29444b}
+
+/* Keep both sides of the light Logbook panel in the same ink and type. */
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log{
+ --osd-log-ink:#29444b;
+ --osd-log-text-size:.81rem;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log :is(.osd-prose,.osd-empty,summary,h3,label,dt,dd){
+ color:var(--osd-log-ink)!important;
+ font-family:var(--osd-sans,"Segoe UI",system-ui,sans-serif);
+ text-shadow:none!important;
+ -webkit-text-stroke:0 transparent!important;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log :is(.osd-prose,.osd-empty),
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log .osd-log-meta dl .osd-profile-row :is(dt,dd,dd.osd-profile-missing){
+ font-family:var(--osd-sans,"Segoe UI",system-ui,sans-serif);
+ font-size:var(--osd-log-text-size);
+ font-weight:550;
+ line-height:1.35;
+ letter-spacing:normal;
+}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log .osd-log-meta dl .osd-profile-row dt{font-variant-numeric:tabular-nums}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log .osd-log-meta dl .osd-profile-row dd{text-align:right;font-variant-numeric:tabular-nums}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-log .osd-log-meta dl .osd-profile-row dd.osd-profile-missing{font-style:italic}

@@ -285,3 +285,10 @@ test("Logbook preserves saved profile values, includes unset fields and keeps nu
  const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");
  assert.match(h,/{{#each readout}}<div class="osd-profile-row"><dt>{{label}}<\/dt><dd{{#if missing}}/);
 });
+
+test("Logbook labels and values share the biography type scale and do not inherit shadows",async()=>{
+ const css=await readFile(new URL("captains-log.css",import.meta.url),"utf8");
+ assert.match(css,/--osd-log-ink:#29444b/);
+ assert.match(css,/:is\(\.osd-prose,\.osd-empty,summary,h3,label,dt,dd\)\{[\s\S]*?text-shadow:none!important/);
+ assert.match(css,/\.osd-profile-row :is\(dt,dd,dd\.osd-profile-missing\)\{[\s\S]*?font-size:var\(--osd-log-text-size\)/);
+});
