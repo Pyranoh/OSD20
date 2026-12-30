@@ -270,3 +270,8 @@ test("HP captions, HP values and healing use separate layout slots",async()=>{
  assert.match(css,/--osd-card-label-row:14px;--osd-card-value-row:20px/);
  assert.match(css,/osd-hp-fields>label>input[\s\S]*?height:18px!important;max-height:18px!important/);
 });
+
+test("Only the status cards use the reduced value type size",async()=>{
+ const css=await readFile(new URL("captains-log.css",import.meta.url),"utf8");
+ assert.match(css,/\.osd-simple-status\{\s*--osd-card-label-row:14px;[^\n]*\n\s*--osd-status-value:\.90rem;/);
+});

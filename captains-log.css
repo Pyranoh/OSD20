@@ -619,6 +619,7 @@
 /* A shared label/value grid keeps HP controls clear of the captions. */
 .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status{
  --osd-card-label-row:14px;--osd-card-value-row:20px;--osd-card-footer-row:8px;
+ --osd-status-value:.90rem;
  --osd-card-row-gap:3px;--osd-card-top-pad:5px;align-items:stretch;
 }
 .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status> :is(.osd-simple-read,.osd-simple-roll,.osd-simple-hp){
