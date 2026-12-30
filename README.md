@@ -34,7 +34,9 @@ Moving an older campaign? [Back up your world and check the migration guide](Oce
 
 ## Crew Deck
 
-In the source build, open **Scenes → Ocean Sovereigns Crew Deck** as GM. The first click creates a scene. Activate it when everyone is ready to board.
+![Crew Deck preview with a shared ship and five character slots](docs/crew-deck.webp)
+
+Open **Scenes → Ocean Sovereigns Crew Deck** as GM. The first click creates a scene. Activate it when everyone is ready to board.
 
 - **Manage Berths** assigns up to five players. Each player can drop an owned character onto their berth or use **Choose Character**.
 - **Ship Generator** creates a vessel. The GM can drag it into the ship slot or use **Choose Vessel**.
