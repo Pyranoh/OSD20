@@ -112,11 +112,11 @@
       </div>
       <div class="osd-simple-level"><span>Level</span><strong>{{doc.system.level}}</strong>{{#if hasXP}}<small>{{doc.system.xp}} XP</small>{{/if}}</div>
     </header>
-    <section class="osd-simple-status" aria-label="Health and turn">
+    <section class="osd-simple-status" aria-label="Health, turn and carrying capacity">
       <div class="osd-simple-hp">
         <label><span>HP</span><input aria-label="Current health" type="number" name="system.hp" data-dtype="Number" value="{{doc.system.hp}}"></label>
         <label><span>Max HP</span><input aria-label="Maximum health" type="number" name="system.hpMax" data-dtype="Number" value="{{doc.system.hpMax}}"></label>
-        <div class="osd-nonlethal"><span>Nonlethal damage</span><strong aria-label="Accumulated nonlethal damage">{{nonlethal}}</strong></div>
+        <div class="osd-nonlethal"><span title="Nonlethal damage">Nonlethal</span><strong aria-label="Accumulated nonlethal damage">{{nonlethal}}</strong></div>
         <progress aria-label="Health remaining" max="{{healthBarMax}}" value="{{healthBarValue}}"></progress>
       </div>
       {{#if editable}}
@@ -135,6 +135,13 @@
       {{/if}}
       <div class="osd-simple-read"><span>Damage reduction</span><strong>{{doc.system.dr}}</strong></div>
       <div class="osd-simple-read"><span>Land speed</span><strong>{{movement}} <small>ft/turn</small></strong></div>
+      <div class="osd-simple-read osd-carry-capacity" title="Carrying capacity">
+        {{#if capacityField}}
+          {{#if editable}}
+            <label><span>Carry limit</span><input aria-label="Carrying capacity" name="{{capacityField.name}}" {{#if capacityField.number}}type="number" data-dtype="Number"{{else}}type="text"{{/if}} value="{{capacityField.value}}"></label>
+          {{else}}<span>Carry limit</span><strong aria-label="Carrying capacity">{{capacityField.value}}</strong>{{/if}}
+        {{else}}<span>Carry limit</span><strong aria-label="Carrying capacity not recorded">–</strong>{{/if}}
+      </div>
     </section>
     {{#if stats.length}}
     <section class="osd-simple-stats" aria-label="Attribute rolls">

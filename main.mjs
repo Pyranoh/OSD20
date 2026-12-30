@@ -503,6 +503,7 @@ function folioContext(document, data, sheetFields, checks) {
     return [row];
   });
   const identityFields=pick("race","class","career","level","xp","originRace","subrace");
+  const capacityField=pick("capacity")[0];
   const biographyRows=pick("biography","description");
   const biographyText=data.biography || data.description || "";
   const legacyAbilityFields=pick("fruit","devilFruit");
@@ -523,7 +524,7 @@ function folioContext(document, data, sheetFields, checks) {
     extraFields:sheetFields.filter(row=>!claimed.has(row.section.slice(7))),
     identityTags:[data.race,data.class,data.career].filter(Boolean).map(x=>legacyLabels[x]??x),
     quickCombatChecks:checks.filter(row=>!savingThrows.has(row.key)&&!["def","initiative"].includes(row.key)),hasFootprint:data.space!=null&&data.reach!=null,
-    resistanceReadout:[...resistanceTypes.filter(key=>nums(data.resistances?.[key])!==0).map(key=>({label:title(key),value:nums(data.resistances?.[key])})),...actorCustomResistances(document).map(row=>({...row,custom:true}))],
+    capacityField,resistanceReadout:[...resistanceTypes.filter(key=>nums(data.resistances?.[key])!==0).map(key=>({label:title(key),value:nums(data.resistances?.[key])})),...actorCustomResistances(document).map(row=>({...row,custom:true}))],
     hasXP:data.xp!=null,defenseCheck:checks.some(row=>row.key==="def"),
     healthBarMax:Math.max(1,nums(data.hpMax)),healthBarValue:Math.max(0,Math.min(nums(data.hp),nums(data.hpMax)))
   };

@@ -213,3 +213,12 @@ test("Equipment uses three typed add buttons without the old dropdown",async()=>
  assert.deepEqual([...group.matchAll(/data-item-type="([^"]+)"/g)].map(row=>row[1]),["weapon","armor","equipment"]);
  assert.doesNotMatch(h,/addItem label="Equipment Type"/);
 });
+
+test("Carrying capacity is the last top status card with one existing field binding",async()=>{
+ const h=await readFile(new URL("body.hbs",import.meta.url),"utf8");
+ const status=h.match(/<section class="osd-simple-status"[\s\S]+?<\/section>/)?.[0]??"";
+ assert.match(status,/Land speed[\s\S]*class="osd-simple-read osd-carry-capacity"[\s\S]*name="{{capacityField.name}}"/);
+ assert.equal((h.match(/name="{{capacityField.name}}"/g)??[]).length,1);
+ const js=await readFile(new URL("main.mjs",import.meta.url),"utf8");
+ assert.match(js,/capacityField=pick\("capacity"\)/);
+});

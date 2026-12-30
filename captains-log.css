@@ -493,3 +493,26 @@
 
 .ocean-sovereigns-d20 .osd-tideglass .osd-equipment-add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:7px;box-sizing:border-box;width:100%;margin:7px 0 0;padding:0}
 .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-equipment-add button{display:inline-flex;justify-content:center;align-items:center;gap:5px;width:100%;min-width:0;min-height:34px;margin:0;padding:4px 3px;border-radius:6px;line-height:1.15;overflow-wrap:anywhere}
+
+/* Tideglass status cards: preserve the rightmost carry-limit slot at every width. */
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status{grid-template-columns:minmax(0,1.8fr) repeat(5,minmax(0,1fr));gap:5px;border:0;border-radius:0;background:transparent;overflow:visible}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status> :is(.osd-simple-hp,.osd-simple-read,.osd-simple-roll){min-height:44px;padding:4px 3px;border:1px solid #527882!important;border-radius:10px!important;box-shadow:inset 0 1px 0 #c5f8ee14}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status>.osd-simple-hp{grid-column:auto;border-color:#81a6a7!important;align-content:center;gap:2px 6px;padding:4px 7px;background:linear-gradient(115deg,#183d47,#102e3a)!important}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status :is(.osd-simple-read,.osd-simple-roll){gap:0;line-height:1.04}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-simple-roll strong,.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-simple-read strong{font-size:.98rem}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status span{font-size:.62rem;line-height:1.06}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status small{font-size:.57rem;line-height:1.06}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status .osd-simple-hp input{max-width:5.5em;height:20px;border-radius:5px!important}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-status-progress,.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-hp progress{height:4px}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-carry-capacity{border-color:#a28b64!important;background:#183c46!important}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-carry-capacity label{display:grid;justify-items:center;gap:1px;width:100%;min-width:0}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-carry-capacity input{min-width:0;max-width:7em;width:100%;height:19px;margin:0;padding:0 2px;text-align:center;border-radius:5px;background:#102d38;color:#fcf4dc;font-weight:750;font-size:.90rem;font-variant-numeric:tabular-nums;appearance:textfield}
+.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-carry-capacity input::-webkit-inner-spin-button,.ocean-sovereigns-d20 .logbook .osd-tideglass .osd-carry-capacity input::-webkit-outer-spin-button{appearance:none;margin:0}
+@container(max-width:680px){
+  .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status>.osd-simple-hp{grid-column:1/-1}
+}
+@container(max-width:365px){
+  .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .ocean-sovereigns-d20 .logbook .osd-tideglass .osd-simple-status>.osd-carry-capacity{grid-column:3}
+}
