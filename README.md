@@ -10,6 +10,11 @@ It’s built for nautical fantasy, but you can adapt it to other d20 campaigns. 
 
 
 
+
+## AI-assisted development
+
+This project uses generative AI as a development aid. AI tools have assisted with coding, debugging, documentation, content adaptation, and artwork creation. AI-assisted outputs may contain errors or inconsistencies; please report any issues through the repository issue tracker. This disclosure does not alter the applicable license or the attribution of the original contributors.
+
 ## Repository activity
 
 [![Stars](https://img.shields.io/github/stars/Pyranoh/OSD20?style=flat-square&label=Stars)](https://github.com/Pyranoh/OSD20/stargazers)
