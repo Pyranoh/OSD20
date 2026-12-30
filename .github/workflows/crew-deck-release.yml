@@ -1,0 +1,26 @@
+name: Publish Ocean Sovereigns D20 1.7.0
+on:
+  push:
+    branches: [publish/crew-deck-170]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v1.7.0
+          persist-credentials: false
+      - name: Build and verify the Foundry package
+        run: |
+          git archive --format=zip -o ocean-sovereigns-d20.zip HEAD
+          unzip -tq ocean-sovereigns-d20.zip
+          unzip -p ocean-sovereigns-d20.zip system.json | cmp - system.json
+          test -f crew-deck.mjs && test -f crew-deck.css
+          jq -e '.version=="1.7.0" and (.packs|length)==19' system.json
+      - name: Publish the verified tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.7.0 --verify-tag --latest --title "Ocean Sovereigns D20 v1.7.0 — Crew Deck" --notes-file docs/release-1.7.0.md system.json ocean-sovereigns-d20.zip
