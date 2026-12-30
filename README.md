@@ -19,6 +19,17 @@
   <a href="https://github.com/Pyranoh/OSD20/releases">Release notes</a>
 </p>
 
+## Encounter Builder update
+
+**Preview: OSD20 1.7.5-test.3.** This is the test branch. The installation link below still installs the latest stable release.
+
+- **Adjust the lineup without starting over.** Duplicate an opponent with **+**, remove one with **−**, or add a different role and level. The builder recalculates the encounter and runs **600 simulations** of your exact lineup after each change. You can manually field up to **16 opponents**.
+- **Control enemy levels.** Search within two levels of your party's median, choose an exact level, or open the search to all levels from **1 to 20**.
+- **Pick from 1,400 ready-to-use NPCs.** The **Faction NPCs** compendium includes **70 archetypes** across seven groups, with one stat block per level. **Wild Waters** adds ten original animals and sea monsters.
+- **Review before creating anything.** Compare crew win rate, knockouts, and unresolved fights. Only **Create Enemy NPCs** adds actors to the world.
+
+Open **Actors → Build Encounter** as GM. [See the playtest notes and simulation limits](docs/encounter-roster-playtest.md).
+
 ## Installation
 
 1. Open Foundry VTT 14 and go to **Setup → Game Systems → Install System**.
@@ -66,7 +77,7 @@ Use the ship generator to give your crew a vessel. Generate a rival ship and a f
 
 ### Plan an encounter
 
-Pick an opponent from **Bestiary and Sea Legends**. Use the Encounter Builder to see how adding escorts might change the odds for your party.
+Generate a lineup against your current crew, then add or remove opponents in the preview to see how the odds change.
 
 </td>
 </tr>
@@ -99,9 +110,3 @@ AI tools helped with coding, debugging, writing, content adaptation, and artwork
 ### Ancestry labels
 
 The character creator, sheet and compendium use the same OSD20 names, including Tidekin, Ribbonfin and Cloudwing. Characters created with older versions retain their existing rules and bonuses; no world migration is required for these labels.
-
-### Encounter opponent library (test build)
-
-The **Faction NPCs** compendium contains 70 archetypes across seven groups, with exactly one NPC per archetype at each level from 1 to 20 (1,400 total). Open **Wild Waters** for ten original animals and sea monsters. Browse by faction, then by archetype; or choose **Opponent Role** in Encounter Builder. **Enemy Level** defaults to within two levels of the crew median, and supports an exact level or the entire roster. The planner screens every eligible level analytically, then dice-tests shortlisted lineups and independently reruns its recommendation. It only creates actors when you press **Create**.
-
-The standard advancement schedule ends at level 20 (rulebook p. 17); the XP note beyond the table is not treated as an additional published NPC progression schedule. Wildlife uses ordinary NPC statistics and existing weapon and armor math with natural-attack labels. Terrain, special behaviors, and reload timing are not automated. See [the build notes](docs/encounter-roster-playtest.md).
