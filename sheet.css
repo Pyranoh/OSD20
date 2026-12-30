@@ -524,4 +524,10 @@
 .ocean-sovereigns-d20 .logbook button.gl-icon-action i{pointer-events:none}
 .ocean-sovereigns-d20 .logbook button.gl-icon-action:focus-visible{
   outline:2px solid #ffe2a0!important;outline-offset:2px;
-}
+}/* v1.6.9: prevent Foundry input height from overlapping summary captions. */
+.ocean-sovereigns-d20 .gl-character-summary .gl-vital-grid label{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:5px;height:auto;min-height:62px;padding:6px;box-sizing:border-box;overflow:visible}
+.ocean-sovereigns-d20 .gl-character-summary .gl-vital-grid label span{display:block;position:static;flex:none;min-height:14px;line-height:14px;font-size:11px;font-weight:800;white-space:normal;overflow-wrap:normal;color:#e4f8ff;text-align:center}
+.ocean-sovereigns-d20 .gl-character-summary .gl-vital-grid label.gl-health span{color:#f0d195}
+.ocean-sovereigns-d20 .gl-character-summary :is(.gl-vital-grid,.gl-attributes-grid) input[type=number]{display:block;position:static;flex:none;height:30px!important;min-height:30px!important;max-height:30px!important;line-height:28px!important;margin:0!important;box-sizing:border-box}
+.ocean-sovereigns-d20 .gl-character-summary .gl-attributes-grid>div{height:auto;min-height:70px;overflow:visible}
+@container gl-sheet (max-width:620px){.ocean-sovereigns-d20 .gl-vital-grid,.ocean-sovereigns-d20 .gl-attributes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -11,7 +11,7 @@
       "name": "Ocean Sovereigns D20 · Foundry VTT v14 rewrite"
     }
   ],
-  "version": "1.6.8",
+  "version": "1.6.9",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -351,5 +351,5 @@
   ],
   "url": "https://github.com/Pyranoh/OSD20",
   "manifest": "https://github.com/Pyranoh/OSD20/releases/latest/download/system.json",
-  "download": "https://github.com/Pyranoh/OSD20/releases/download/v1.6.8/ocean-sovereigns-d20.zip"
+  "download": "https://github.com/Pyranoh/OSD20/releases/download/v1.6.9/ocean-sovereigns-d20.zip"
 }
