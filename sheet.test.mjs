@@ -141,3 +141,60 @@ test("Character vitals are outside the tab panels and before the character tabs"
   assert.doesNotMatch(hbs.slice(section),/data-gl-tab="overview"/);
   assert.match(hbs,/data-gl-panel="abilities"/);
 });
+
+
+test("Race dropdown is restricted to character identity, not numeric racial modifiers",()=>{
+  const source={race:"Human",bonuses:{atk:{race:0,other:[0]},def:{race:-1,other:[0]}}};
+  const groups=mod.fields(source);
+  const flatten=rows=>rows.flatMap(row=>row.group?flatten(row.children):[row]);
+  const all=flatten(groups);
+  const race=all.find(f=>f.name==="system.race");
+  const atk=all.find(f=>f.name==="system.bonuses.atk.race");
+  const def=all.find(f=>f.name==="system.bonuses.def.race");
+  assert.ok(race.choices?.some(c=>c.key==="Human"));
+  for (const f of [atk,def]) {
+    assert.equal(f.number,true);
+    assert.equal(f.choices,null);
+    assert.equal(f.label,"Racial Modifier");
+    assert.equal(typeof f.value,"number");
+  }
+  assert.equal(atk.value,0);
+  assert.equal(def.value,-1);
+});
+
+test("System buttons provide distinct icons, accessible tooltips and leave numerical dice labels visible",()=>{
+  const oldDocument=globalThis.document;
+  globalThis.document={createElement:()=>({
+    className:"",attributes:{},setAttribute(key,value){this.attributes[key]=value;}
+  })};
+  const createButton=(op,caption="Attack",pressed="false")=>({
+    dataset:{op},textContent:caption,title:"",attributes:{"aria-pressed":pressed},
+    classList:{names:new Set(),add(name){this.names.add(name);}},
+    getAttribute(name){return this.attributes[name]??null;},
+    hasAttribute(name){return Object.hasOwn(this.attributes,name);},
+    setAttribute(name,value){this.attributes[name]=value;if(name==="title")this.title=value;},
+    replaceChildren(...children){this.children=children;this.textContent="";}
+  });
+  const buttons=["attack","throw","damage","equip","delete","create","initiative","unarmed","training"].map(op=>createButton(op,op==="training"?"d20 +3":"Attack"));
+  const root={querySelectorAll:()=>buttons};
+  try{
+    mod.decorateSheetButtons(root);
+    for(const button of buttons.slice(0,8)){
+      assert.equal(button.children.length,1);
+      assert.match(button.children[0].className,/fa-/);
+      assert.ok(button.title.length);
+      assert.equal(button.getAttribute("aria-label"),button.title);
+      assert.equal(button.dataset.tooltip,button.title);
+    }
+    assert.notEqual(buttons[0].children[0].className,buttons[1].children[0].className);
+    assert.equal(buttons.at(-1).textContent,"d20 +3");
+    assert.match(buttons.at(-1).title,/Skill/);
+  } finally {globalThis.document=oldDocument;}
+});
+
+test("Window header retains its own controls instead of inheriting the old parchment buttons",async()=>{
+  const css=await readFile(new URL("sheet.css",import.meta.url),"utf8");
+  assert.match(css,/\.ocean-sovereigns-d20 \.window-content button \{/);
+  assert.doesNotMatch(css,/\.ocean-sovereigns-d20 button \{/);
+  assert.match(css,/\.window-header button/);
+});
