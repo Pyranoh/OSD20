@@ -99,3 +99,9 @@ AI tools helped with coding, debugging, writing, content adaptation, and artwork
 ### Ancestry labels
 
 The character creator, sheet and compendium use the same OSD20 names, including Tidekin, Ribbonfin and Cloudwing. Characters created with older versions retain their existing rules and bonuses; no world migration is required for these labels.
+
+### Encounter opponent library (test build)
+
+The **Faction NPCs** compendium contains 70 archetypes across seven groups, with exactly one NPC per archetype at each level from 1 to 20 (1,400 total). Open **Wild Waters** for ten original animals and sea monsters. Browse by faction, then by archetype; or choose **Opponent Role** in Encounter Builder. The planner screens every eligible level analytically, then dice-tests shortlisted lineups and independently reruns its recommendation. It only creates actors when you press **Create**.
+
+The standard advancement schedule ends at level 20 (rulebook p. 17); the XP note beyond the table is not treated as an additional published NPC progression schedule. Wildlife uses ordinary NPC statistics and existing weapon and armor math with natural-attack labels. Terrain, special behaviors, and reload timing are not automated. See [the build notes](docs/encounter-roster-playtest.md).

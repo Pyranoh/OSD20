@@ -1,7 +1,7 @@
 <section class="gl-encounter osd-generator-shell">
   <header class="osd-generator-hero"><div><span class="osd-generator-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i> TIDEGLASS / SESSION TOOLS</span><h2>{{#if single}}Faction NPC Template{{else}}Encounter Builder{{/if}}</h2></div><span class="osd-generator-badge">GM</span></header>
-  {{#if single}}<p>Build one faction NPC using the ordinary Ocean Sovereigns D20 character rules. Faction changes the preset and equipment, not its power budget.</p>
-  {{else}}<p>Choose your crew and target difficulty. This estimate uses Ocean Sovereigns D20 combat rules. It is <strong>not an official challenge rating or XP budget</strong>.</p>{{/if}}
+  {{#if single}}<p>Build one faction NPC using the ordinary Ocean Sovereigns D20 character rules. Choose a role at any level from 1 to {{maxNpcLevel}}. The Faction NPCs compendium includes one ready-made entry for every combination.</p>
+  {{else}}<p>Choose your crew and target difficulty. This estimate uses Ocean Sovereigns D20 combat rules. It is <strong>not an official challenge rating or XP budget</strong>. The planner checks levels 1 to {{maxNpcLevel}} for the selected faction. Wild Waters contains animals and original sea monsters.</p>{{/if}}
   {{#each errors}}<p role="alert" class="gl-encounter-error">{{this}}</p>{{/each}}
   <div class="gl-encounter-scroll">
    <div class="gl-encounter-inputs">
@@ -10,8 +10,9 @@
      <label>Faction<select name="faction">{{#each factions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
      {{#if single}}
       <label>Role<select name="role">{{#each roles}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-      <label>Level<input name="level" type="number" min="1" max="99" value="{{data.level}}"></label>
+      <label>Level<input name="level" type="number" min="1" max="{{maxNpcLevel}}" value="{{data.level}}"></label>
      {{else}}
+      <label>Opponent Role<select name="roleFocus">{{#each roleFilters}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       <label>Difficulty<select name="difficulty">{{#each difficulties}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       <label>Simulation Targeting<select name="targeting">{{#each targetModes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       <label>Maximum Enemies<input name="maxEnemies" type="number" min="1" max="8" value="{{data.maxEnemies}}"></label>

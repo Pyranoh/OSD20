@@ -1,7 +1,7 @@
 import {displayTerm} from "./terminology.mjs";
 import {ENC_DIFFICULTIES} from "./encounter-engine.mjs";
 import {recommendSimulatedEncounter} from "./encounter-sim.mjs";
-import {factionProfiles,npcRoles,buildFactionNpc} from "./faction-npcs.mjs";
+import {factionProfiles,npcRoles,buildFactionNpc,buildRosterNpc,ENCOUNTER_MAX_LEVEL} from "./faction-npcs.mjs";
 import {partySnapshot,normalizeManual} from "./encounter-party.mjs";
 
 const fields=[
@@ -21,6 +21,8 @@ const cleanName=s=>String(s??"").trim().slice(0,120);
 export function layoutEncounter(result){
  const m=result.metrics??{};
  const values=[
+  ["NPC Profiles Screened",metric(result.screenedProfiles)],
+  ["Lineups Dice-Tested",metric(result.testedRosters)],
   ["Crew / Enemies",m.partySize!=null?metric(m.partySize)+" / "+metric(m.enemySize):null],
   ["Crew HP / Enemy HP",m.partyHp!=null?metric(m.partyHp)+" / "+metric(m.enemyHp):null],
   ["Crew / Enemy Expected Damage per Round",m.partyDpr!=null?metric(m.partyDpr)+" / "+metric(m.enemyDpr):null],
@@ -59,7 +61,7 @@ export function registerEncounters({weaponAttack,weaponDamageBonus}={}){
   constructor({mode="encounter",name="",level=2,faction="marines"}={}){
    super();
    this.single=mode==="single";
-   this.data={name:String(name??""),level:+level||2,faction:Object.hasOwn(factionProfiles,faction)?faction:"marines",role:"guard",difficulty:"standard",maxEnemies:8,rested:false,targeting:"focus",seed:0};
+   this.data={name:String(name??""),level:+level||2,faction:Object.hasOwn(factionProfiles,faction)?faction:"marines",role:"guard",roleFocus:"",difficulty:"standard",maxEnemies:8,rested:false,targeting:"focus",seed:0};
    this.selected=[];this.manual=[];this.result=null;this.signature=null;this.error="";this.busy=false;
   }
   get title(){return this.single?"Ocean Sovereigns D20 · Faction NPC Template":"Ocean Sovereigns D20 · Encounter Builder";}
@@ -67,7 +69,7 @@ export function registerEncounters({weaponAttack,weaponDamageBonus}={}){
   capture(){
    if(!(this.element instanceof HTMLFormElement))return;
    const form=new FormData(this.element);
-   for(const k of ["name","faction","role","level","difficulty","maxEnemies","targeting"]){
+   for(const k of ["name","faction","role","roleFocus","level","difficulty","maxEnemies","targeting"]){
     if(form.has(k))this.data[k]=form.get(k);
    }
    if(!this.single){
@@ -83,7 +85,7 @@ export function registerEncounters({weaponAttack,weaponDamageBonus}={}){
    const d=this.data;
    if(!Object.hasOwn(factionProfiles,d.faction))throw Error("Choose a known faction.");
    if(this.single){
-     if(!Object.hasOwn(npcRoles,d.role)||!Number.isInteger(+d.level)||+d.level<1||+d.level>99)throw Error("Choose a valid role and a level from 1 to 99.");
+     if(!Object.hasOwn(npcRoles,d.role)||!Number.isInteger(+d.level)||+d.level<1||+d.level>ENCOUNTER_MAX_LEVEL)throw Error("Choose a valid role and a level from 1 to "+ENCOUNTER_MAX_LEVEL+".");
      return {name:cleanName(d.name),level:+d.level,role:d.role,faction:d.faction,seed:d.seed};
    }
    if(!ENC_DIFFICULTIES.some(x=>x.id===d.difficulty))throw Error("Choose a difficulty.");
@@ -97,7 +99,7 @@ export function registerEncounters({weaponAttack,weaponDamageBonus}={}){
    if(!active.length)throw Error("Select at least one PC with positive HP or enter a manual player profile.");
    if(active.length>12)throw Error("The estimate supports up to 12 active player characters.");
    const warnings=all.flatMap(p=>p.hp<=0?[`${p.name}: excluded at 0 HP.`]:(p.warnings??[]).map(w=>p.name+": "+w));
-   return {name:cleanName(d.name),party:active,difficulty:d.difficulty,faction:d.faction,seed:d.seed,maxEnemies:cap,targeting:d.targeting,warnings};
+   return {name:cleanName(d.name),party:active,difficulty:d.difficulty,faction:d.faction,seed:d.seed,roleFocus:d.roleFocus,maxEnemies:cap,targeting:d.targeting,warnings};
   }
   async generate(){
    if(this.busy||!canCreate())return;
@@ -105,7 +107,7 @@ export function registerEncounters({weaponAttack,weaponDamageBonus}={}){
    try{
     const snapshot=this.snapshot();
     if(this.single){
-     const source=buildFactionNpc(snapshot);
+     const source=snapshot.name||snapshot.seed?buildFactionNpc(snapshot):buildRosterNpc(snapshot.faction,snapshot.role,snapshot.level);
      this.result={enemies:[{source,role:snapshot.role,level:snapshot.level}],warnings:[],metrics:{}};
     }else{
      this.result=await recommendSimulatedEncounter({...snapshot,trials:600,candidateCount:22,trace:false});
@@ -153,7 +155,7 @@ export function registerEncounters({weaponAttack,weaponDamageBonus}={}){
    const manual=this.manual.map((row,i)=>({i,ordinal:i+1,fields:fields.map(([key,label,type,min,max,step])=>({key,label,type,min,max,step,name:"manual_"+i+"_"+key,value:row[key],numeric:type==="number"})),
     damages:damageTypes.map(k=>({id:k,label:asLabel(k),selected:row.damageType===k}))}));
    return {...context,single:this.single,data:d,pcs,manual,errors:this.error?[this.error]:[],
-    factions:options(factionProfiles,d.faction),roles:options(npcRoles,d.role),targetModes:options({focus:"Focus vulnerable targets",random:"Random target selection"},d.targeting),
+    factions:options(factionProfiles,d.faction),roles:options(npcRoles,d.role),roleFilters:options({"":"Any role",...npcRoles},d.roleFocus),maxNpcLevel:ENCOUNTER_MAX_LEVEL,targetModes:options({focus:"Focus vulnerable targets",random:"Random target selection"},d.targeting),
     difficulties:ENC_DIFFICULTIES.map(x=>({...x,selected:x.id===d.difficulty})),
     result:this.result?layoutEncounter(this.result):null};
   }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Kelpglass Sneak">
+ <defs><radialGradient id="t"><stop stop-color="#28545d"/><stop offset="1" stop-color="#0b2533"/></radialGradient></defs>
+ <rect width="160" height="160" rx="18" fill="url(#t)"/>
+ <circle cx="80" cy="80" r="66" fill="none" stroke="#698a89" opacity=".6"/>
+ <path d="M25 121q26-9 56 1t55-4M23 130q26-7 52 1t55-3M31 35h15m67 92h15" stroke="#6d9c9b" fill="none" opacity=".48"/>
+ <path d="M47 64C43 28 99 23 111 51c9 20-8 39-27 39S46 83 47 64Z" fill="#17323a" stroke="#d8b8e3" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M58 78C29 85 60 130 23 119M67 82c-20 21 5 50-16 56M78 83c-10 15 15 38 6 55M89 83c9 21 34 31 16 53M99 77c12 7 34 38 38 14" fill="none" stroke="#d8b8e3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M60 59h9m21 0h9M57 47l8 3m24-6 10 5" fill="none" stroke="#ffe0a2" stroke-width="2.1" stroke-linecap="round"/>
+ </svg>

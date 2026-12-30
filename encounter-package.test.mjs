@@ -6,15 +6,15 @@ import {layoutEncounter} from "./encounter-ui.mjs";
 test("Faction pack has stable embedded weapons and preserves every template key",()=>{
  const pack=catalogPacks.find(p=>p.name==="faction-npcs");
  const docs=packDocuments(pack.name,pack.rows,"1.4.0");
- assert.equal(docs.length,24);
- assert.equal(new Set(docs.map(x=>x._id)).size,24);
+ assert.equal(docs.length,70);
+ assert.equal(new Set(docs.map(x=>x._id)).size,70);
  for(const d of docs){
   assert.equal(d.type,"npc");
   assert.ok(d.items.some(i=>i.type==="weapon"&&/^[a-zA-Z0-9]{16}$/.test(i._id)));
   assert.equal(new Set(d.items.map(x=>x._id)).size,d.items.length);
  }
  assert.equal(packManifest().find(p=>p.name==="weapons").path,"packs/references-163/weapons");
- assert.equal(packManifest().find(p=>p.name==="faction-npcs").path,"packs/power-vegetables-164/faction-npcs");
+ assert.equal(packManifest().find(p=>p.name==="faction-npcs").path,"packs/encounter-roster-01/faction-npcs");
 });
 test("Simulation UI distinguishes a requested tier, observed tier, and unresolved results",()=>{
  const v=layoutEncounter({selectedDifficulty:"hard",estimatedDifficulty:"inconclusive",enemies:[],metrics:{},

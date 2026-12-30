@@ -8,7 +8,7 @@
       "url": "https://github.com/Pyranoh/OSD20"
     }
   ],
-  "version": "1.7.4",
+  "version": "1.7.5-test.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -256,7 +256,7 @@
       "name": "faction-npcs",
       "label": "Faction NPCs",
       "type": "Actor",
-      "path": "packs/power-vegetables-164/faction-npcs",
+      "path": "packs/encounter-roster-01/faction-npcs",
       "system": "ocean-sovereigns-d20",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -348,7 +348,5 @@
       "url": "systems/ocean-sovereigns-d20/assets/osd20-cover.webp"
     }
   ],
-  "url": "https://github.com/Pyranoh/OSD20",
-  "manifest": "https://github.com/Pyranoh/OSD20/releases/latest/download/system.json",
-  "download": "https://github.com/Pyranoh/OSD20/releases/download/v1.7.4/ocean-sovereigns-d20.zip"
+  "url": "https://github.com/Pyranoh/OSD20"
 }

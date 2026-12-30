@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Breakwater Shellback">
+ <defs><radialGradient id="t"><stop stop-color="#28545d"/><stop offset="1" stop-color="#0b2533"/></radialGradient></defs>
+ <rect width="160" height="160" rx="18" fill="url(#t)"/>
+ <circle cx="80" cy="80" r="66" fill="none" stroke="#698a89" opacity=".6"/>
+ <path d="M25 121q26-9 56 1t55-4M23 130q26-7 52 1t55-3M31 35h15m67 92h15" stroke="#6d9c9b" fill="none" opacity=".48"/>
+ <path d="M41 83 52 57 105 53 119 74 111 96 53 100Z" fill="#17323a" stroke="#e7ad89" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M52 91 23 110m38-16-16 28m55-28 15 28m-5-35 27 19M49 73 22 58l-9-24 18 2 9 14 2-23 13 12 3 19m54 17 20-10 14-27-15 2-12 13-1-20-10 9-4 18" fill="none" stroke="#e7ad89" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M62 65l15-3m11 1 11-2M63 81l25-8 16 4" fill="none" stroke="#ffe0a2" stroke-width="2.1" stroke-linecap="round"/>
+ </svg>

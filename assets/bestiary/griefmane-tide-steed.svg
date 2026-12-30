@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Griefmane Tide Steed">
+ <defs><radialGradient id="t"><stop stop-color="#28545d"/><stop offset="1" stop-color="#0b2533"/></radialGradient></defs>
+ <rect width="160" height="160" rx="18" fill="url(#t)"/>
+ <circle cx="80" cy="80" r="66" fill="none" stroke="#698a89" opacity=".6"/>
+ <path d="M25 121q26-9 56 1t55-4M23 130q26-7 52 1t55-3M31 35h15m67 92h15" stroke="#6d9c9b" fill="none" opacity=".48"/>
+ <path d="M30 120l16-40 29-20 13-28 7 14 16-9 1 21 28 22-12 18-22-6-13-16-8 45Z" fill="#17323a" stroke="#bbafd9" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M88 46q-40 9-43 34l-19 20m51-35q-8 14-24 20l-17 26m41-39q-6 27-27 38" fill="none" stroke="#bbafd9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M111 67l8 4m3 13 7 3M43 129l29 0m18 0h28" fill="none" stroke="#ffe0a2" stroke-width="2.1" stroke-linecap="round"/>
+ </svg>

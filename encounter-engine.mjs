@@ -1,4 +1,4 @@
-import {buildFactionNpc,npcRoles,factionProfiles} from "./faction-npcs.mjs";
+import {buildRosterNpc,npcRoles,factionProfiles,ENCOUNTER_MAX_LEVEL} from "./faction-npcs.mjs";
 
 /**
  * This is a relative tuning aid, not an official challenge-rating system.
@@ -253,40 +253,36 @@ export function encounterNpcProfile(source) {
 }
 const canonical=(id,value)=>own(value,id)?id:Object.keys(value).find(k=>normalizeLabel(value[k].label)===normalizeLabel(id));
 const hash=value=>{let h=2166136261;for(const c of String(value)) h=Math.imul(h^c.codePointAt(0),16777619)>>>0;return h;};
-function rolePatterns(count,seed) {
-  const styles=[
-    ["skirmisher","guard","marksman"],
-    ["guard","marksman","skirmisher"],
-    ["marksman","skirmisher","guard"]
-  ];
-  const rotate=hash(seed)%styles.length;
-  const shapes=[];
-  for(let a=0;a<styles.length;a++){
-    const style=styles[(rotate+a)%styles.length];
-    const roles=Array.from({length:count},(_,i)=>style[i%style.length]);
-    shapes.push(roles);
-  }
-  if(count===1) shapes.push(["captain"]);
-  if(count>=2) shapes.push(Array.from({length:count},(_,i)=>i===0?"captain":styles[rotate][(i-1)%3]));
-  return shapes;
+function rolePatterns(count,seed,roles,focus) {
+  if(focus)return [Array(count).fill(focus)];
+  const shift=hash(seed)%roles.length;
+  const rotated=roles.slice(shift).concat(roles.slice(0,shift));
+  return rotated.flatMap((role,i)=>[
+    [role,...Array.from({length:count-1},(_,j)=>rotated[(i+j*3+1)%roles.length])],
+    // Solo and repeated-role probes preserve pure packs as well as mixed groups.
+    ...(count>1 ? [Array(count).fill(role)] : [])
+  ]);
 }
 function optionsFor(party,maxEnemies) {
   const levels=party.map(p=>p.level).sort((a,b)=>a-b);
   const median=levels[Math.floor((levels.length-1)/2)];
   const offsets=[-8,-5,-3,-2,-1,0,1,2,3,5,8,12];
-  const anchors=[...new Set([1,median,levels[0],levels.at(-1),...offsets.map(x=>bound(median+x,1,99))])].sort((a,b)=>a-b);
+  const anchors=[...new Set([1,median,levels[0],levels.at(-1),...offsets.map(x=>median+x)].map(x=>bound(x,1,ENCOUNTER_MAX_LEVEL)))].sort((a,b)=>a-b);
   // Keep the search finite for large parties without excluding the supplied cap.
   const stride=Math.floor(maxEnemies/14)||1;
   const counts=[...new Set([1,...Array.from({length:Math.floor(maxEnemies/stride)},(_,i)=>(i+1)*stride),maxEnemies])];
   return {anchors,counts};
 }
 const relativeTierCost=(score,target)=>Math.abs(Math.log((score+0.025)/(target+0.025)));
-export function recommendEncounter({party,difficulty="standard",faction="marines",seed=0,maxEnemies,alternativeCount=0}={}) {
+export function recommendEncounter({party,difficulty="standard",faction="marines",seed=0,maxEnemies,alternativeCount=0,roleFocus=""}={}) {
   const {verified,living}=availableParty(party);
   const selectedDifficulty=ENC_DIFFICULTIES.find(d=>d.id===normalizeLabel(difficulty));
   if(!selectedDifficulty) throw RangeError("Unknown difficulty. Choose Trivial, Easy, Standard, Hard or Deadly.");
   const factionId=canonical(faction,factionProfiles);
   if(!factionId) throw RangeError("Choose a supported faction.");
+  const focus=roleFocus?canonical(roleFocus,npcRoles):"";
+  if(roleFocus&&!focus)throw RangeError("Choose a supported opponent role.");
+  const rolesAvailable=focus?[focus]:Object.keys(npcRoles);
   const extra=inputNumber(alternativeCount,"Alternative count",{min:0,max:36,integer:true});
   const cap=inputNumber(maxEnemies??Math.min(16,Math.max(4,living.length+4)),"Maximum enemies",{min:1,max:maxEnemySize,integer:true});
   const {anchors,counts}=optionsFor(living,cap);
@@ -295,27 +291,33 @@ export function recommendEncounter({party,difficulty="standard",faction="marines
   function getCandidate(role,level) {
     const key=role+":"+level;
     if(!cache.has(key)){
-      const source=buildFactionNpc({faction:factionId,role,level,seed:String(seed).slice(0,150)+":"+key});
+      const source=buildRosterNpc(factionId,role,level);
       const profile=encounterNpcProfile(source);
-      cache.set(key, {source,profile:combatant(profile,0,"Opponent"),role,roleLabel:npcRoles[role].label,level});
+      cache.set(key, {profile:combatant(profile,0,"Opponent"),role,roleLabel:npcRoles[role].label,level});
     }
     return cache.get(key);
   }
   const signatureSet=new Set();
-  for(const count of counts)for(const roles of rolePatterns(count,seed))for(const base of anchors)for(const spread of (count>1 ? [0,1,2,3] : [0])) {
-    const members=roles.map((role,i)=>{
-      const mix=spread===1?(i===0?0:-2):spread===2?(i%2===0?0:-3):spread===3?(i===0?1:-1):0;
-      return [role,bound(base+(role==="captain"?count===1?1:2:role==="skirmisher"?-1:0)-(i>living.length?1:0)+mix,1,99)];
-    });
+  function screen(members) {
     const signature=JSON.stringify(members.map(x=>x.join(":")).sort());
-    if(signatureSet.has(signature))continue;
+    if(signatureSet.has(signature))return;
     signatureSet.add(signature);
     const entries=members.map(([r,n])=>getCandidate(r,n));
-    // Extremely frail but legally generated zero-HP characters cannot fight.
-    if(entries.some(e=>e.profile.hp<=0))continue;
+    if(entries.some(e=>e.profile.hp<=0))return;
     const metrics=estimateNormalized(living,entries.map(e=>e.profile),match);
     const cost=relativeTierCost(metrics.score,selectedDifficulty.target);
     candidates.push({entries,metrics,cost,signature});
+  }
+  // Score every exact role/level profile against the current party before
+  // exploring mixed lineups near the party's range.
+  for(const role of rolesAvailable)for(let level=1;level<=ENCOUNTER_MAX_LEVEL;level++)
+    screen([[role,level]]);
+  for(const count of counts.filter(n=>n>1))for(const roles of rolePatterns(count,seed,rolesAvailable,focus))for(const base of anchors)for(const spread of [0,1,2,3]) {
+    const members=roles.map((role,i)=>{
+      const mix=spread===1?(i===0?0:-2):spread===2?(i%2===0?0:-3):spread===3?(i===0?1:-1):0;
+      return [role,bound(base+(role==="captain"?2:role==="skirmisher"?-1:0)-(i>living.length?1:0)+mix,1,ENCOUNTER_MAX_LEVEL)];
+    });
+    screen(members);
   }
   if(!candidates.length)throw Error("No usable opponent roster could be created.");
   // Prefer clashes that both sides can end. A one-way fight the party can
@@ -330,7 +332,7 @@ export function recommendEncounter({party,difficulty="standard",faction="marines
     const {entries,metrics}=candidate;
     const occurrences=new Map();
     const enemies=entries.map((entry,i)=>{
-      const source=structuredClone(entry.source);
+      const source=buildRosterNpc(factionId,entry.role,entry.level);
       const count=(occurrences.get(source.name)??0)+1;
       occurrences.set(source.name,count);
       if(count>1) source.name+=" "+count;
@@ -357,6 +359,13 @@ export function recommendEncounter({party,difficulty="standard",faction="marines
     const shortest=all.filter(x=>x.metrics.enemySize<=living.length+1&&x.metrics.enemyRoundsToDefeat!=null)
       .sort((a,b)=>(a.metrics.enemyRoundsToDefeat+2*a.cost)-(b.metrics.enemyRoundsToDefeat+2*b.cost));
     for(const x of viable.slice(1,Math.max(2,Math.floor(extra/5)))) take(x);
+    const covered=new Set();
+    for(const x of [...viable].sort(close)) {
+      if(x.entries.every(e=>covered.has(e.role)))continue;
+      take(x);
+      for(const entry of x.entries)covered.add(entry.role);
+      if(covered.size===rolesAvailable.length)break;
+    }
     for(const x of shortest.slice(0,Math.max(2,Math.floor(extra/8)))) take(x);
     // Across playtests the probability of losing someone changes much sooner
     // than novice parties' win rate. Densely sample the lower estimated
@@ -383,5 +392,5 @@ export function recommendEncounter({party,difficulty="standard",faction="marines
   if(metrics.peakEnemyBurst>=0.25) warnings.push("One opponent has at least a 25% chance of dropping one party member in a modeled round at the supplied average damage per hit.");
   if(metrics.oneRoundFocus>=0.75) warnings.push("If enemies can all concentrate fire, one party member may be overwhelmed even if the group estimate looks manageable.");
   if(estimatedDifficulty!==selectedDifficulty.id) warnings.push("The closest supported roster is "+estimatedDifficulty+", not "+selectedDifficulty.id+". Review levels, gear and the enemy cap before using it.");
-  return {faction:factionId,factionLabel:chosenProfile.label,selectedDifficulty:selectedDifficulty.id,estimatedDifficulty,metrics,enemies,warnings,...(extra?{alternatives}:{})};
+  return {screenedProfiles:cache.size,screenedLineups:candidates.length,faction:factionId,factionLabel:chosenProfile.label,selectedDifficulty:selectedDifficulty.id,estimatedDifficulty,metrics,enemies,warnings,...(extra?{alternatives}:{})};
 }

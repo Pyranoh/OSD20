@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Spindlefin Spitter">
+ <defs><radialGradient id="t"><stop stop-color="#28545d"/><stop offset="1" stop-color="#0b2533"/></radialGradient></defs>
+ <rect width="160" height="160" rx="18" fill="url(#t)"/>
+ <circle cx="80" cy="80" r="66" fill="none" stroke="#698a89" opacity=".6"/>
+ <path d="M25 121q26-9 56 1t55-4M23 130q26-7 52 1t55-3M31 35h15m67 92h15" stroke="#6d9c9b" fill="none" opacity=".48"/>
+ <path d="M34 79Q70 46 112 57l17 14-18 17q-48 21-77-4l-18 10V63Z" fill="#17323a" stroke="#9cdbe0" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M58 60 71 42l18 13m-33 42 17 19 19-25m39-17c8-5 17-11 24-19" fill="none" stroke="#9cdbe0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M97 66l8 1M71 69l-6 18m14-18-6 19m15-19-7 18" fill="none" stroke="#ffe0a2" stroke-width="2.1" stroke-linecap="round"/>
+ </svg>

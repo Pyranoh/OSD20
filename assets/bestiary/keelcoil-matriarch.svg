@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Keelcoil Matriarch">
+ <defs><radialGradient id="t"><stop stop-color="#28545d"/><stop offset="1" stop-color="#0b2533"/></radialGradient></defs>
+ <rect width="160" height="160" rx="18" fill="url(#t)"/>
+ <circle cx="80" cy="80" r="66" fill="none" stroke="#698a89" opacity=".6"/>
+ <path d="M25 121q26-9 56 1t55-4M23 130q26-7 52 1t55-3M31 35h15m67 92h15" stroke="#6d9c9b" fill="none" opacity=".48"/>
+ <path d="M30 112Q19 89 47 78q34-14 40 12 6 26 33 16T105 69Q79 55 95 39l15-10 22 8 8 19-20 3-13-5q0 11 15 18t24 24q-6 36-49 32-32-3-31-27-17-12-36 11Z" fill="#17323a" stroke="#a5d6b1" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M99 39l-15-9m32 5 10-17m-9 36 13-4m-54 44 14 4M96 112l1 11" fill="none" stroke="#a5d6b1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M121 42h7m-87 55 8-7m81 20 7-5" fill="none" stroke="#ffe0a2" stroke-width="2.1" stroke-linecap="round"/>
+ </svg>

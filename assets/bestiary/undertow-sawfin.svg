@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Undertow Sawfin">
+ <defs><radialGradient id="t"><stop stop-color="#28545d"/><stop offset="1" stop-color="#0b2533"/></radialGradient></defs>
+ <rect width="160" height="160" rx="18" fill="url(#t)"/>
+ <circle cx="80" cy="80" r="66" fill="none" stroke="#698a89" opacity=".6"/>
+ <path d="M25 121q26-9 56 1t55-4M23 130q26-7 52 1t55-3M31 35h15m67 92h15" stroke="#6d9c9b" fill="none" opacity=".48"/>
+ <path d="M24 85q27-29 53-18l32 8h33v9h-33q-19 36-50 20l-31-10-12 16V67Z" fill="#17323a" stroke="#9fcedd" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M61 70 66 44l19 24m-26 35 22 18 11-24m24-13 2 8m5-9 3 8m5-9 3 7m4-8 3 6m-20-11 2-7m6 7 2-7m5 7 2-7" fill="none" stroke="#9fcedd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M89 81h9M55 92l15 5" fill="none" stroke="#ffe0a2" stroke-width="2.1" stroke-linecap="round"/>
+ </svg>

@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {buildFactionNpc,npcRoles,factionProfiles,factionNpcRows,profileForNpc} from "./faction-npcs.mjs";
-test("stable six-faction/four-role preset matrix produces native NPC sources",()=>{
- assert.equal(Object.keys(factionProfiles).length,6);
- assert.equal(Object.keys(npcRoles).length,4);
- assert.equal(factionNpcRows.length,24);
- assert.equal(new Set(factionNpcRows.map(([key])=>key)).size,24);
+test("stable seven-faction/ten-role preset matrix produces native NPC sources",()=>{
+ assert.equal(Object.keys(factionProfiles).length,7);
+ assert.equal(Object.keys(npcRoles).length,10);
+ assert.equal(factionNpcRows.length,70);
+ assert.equal(new Set(factionNpcRows.map(([key])=>key)).size,70);
  for(const [key,npc] of factionNpcRows){
   const [faction,role]=key.split(":");
   assert.equal(npc.type,"npc");
@@ -26,7 +26,7 @@ test("encounter and wizard NPCs scale by normal levels without a fake challenge 
   assert.equal(npc.system.level,level);
   assert(npc.system.hpMax>=level);
   assert(!("cr" in npc.system));
-  assert.equal(npc.system.race,"Human");
+  assert.equal(npc.system.race,npcRoles[role].race??"Human");
   assert(npc.items.filter(x=>x.type==="weapon").every(x=>x.system.reqStr<=npc.system.attributes.str.value));
  }
  const lower=buildFactionNpc({level:1}),higher=buildFactionNpc({level:8});

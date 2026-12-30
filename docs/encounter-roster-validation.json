@@ -1,0 +1,53 @@
+{
+  "levels": [
+    1,
+    20
+  ],
+  "factions": 7,
+  "rolesPerFaction": 10,
+  "profiles": 1400,
+  "fights": 280000,
+  "rolledAttacks": 33064508,
+  "unresolvedTrials": 171711,
+  "groups": {
+    "marines": {
+      "profiles": 200,
+      "fights": 40000,
+      "unresolvedTrials": 24408
+    },
+    "cipher-pol": {
+      "profiles": 200,
+      "fights": 40000,
+      "unresolvedTrials": 24513
+    },
+    "pirate-crews": {
+      "profiles": 200,
+      "fights": 40000,
+      "unresolvedTrials": 24589
+    },
+    "revolutionary-army": {
+      "profiles": 200,
+      "fights": 40000,
+      "unresolvedTrials": 24655
+    },
+    "warlord-retinues": {
+      "profiles": 200,
+      "fights": 40000,
+      "unresolvedTrials": 24468
+    },
+    "emperor-crews": {
+      "profiles": 200,
+      "fights": 40000,
+      "unresolvedTrials": 24566
+    },
+    "wild-waters": {
+      "profiles": 200,
+      "fights": 40000,
+      "unresolvedTrials": 24512
+    }
+  },
+  "baseline": "One level-matched Watch Guard using its authentic NPC-derived combat profile as a fixed benchmark; a deterministic integration test, not a balance rating.",
+  "simulated": "Attack and defense dice, weapon formulas, criticals, initiative and HP/DR. No positioning, terrain, abilities or reload timing.",
+  "embeddedItems": 32820,
+  "folders": 77
+}

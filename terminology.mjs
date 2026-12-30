@@ -75,5 +75,5 @@ export function displayFields(value,visible=false){
  if(typeof value==="string")return visible?displayRichText(value):value;
  if(Array.isArray(value))return value.map(v=>displayFields(v,visible));
  if(!value||typeof value!=="object")return value;
- return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,displayFields(v,visible||fields.has(k))]));
+ return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,k==="factionNpc"?v:displayFields(v,visible||fields.has(k))]));
 }

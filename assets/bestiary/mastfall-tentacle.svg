@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Mastfall Tentacle">
+ <defs><radialGradient id="t"><stop stop-color="#28545d"/><stop offset="1" stop-color="#0b2533"/></radialGradient></defs>
+ <rect width="160" height="160" rx="18" fill="url(#t)"/>
+ <circle cx="80" cy="80" r="66" fill="none" stroke="#698a89" opacity=".6"/>
+ <path d="M25 121q26-9 56 1t55-4M23 130q26-7 52 1t55-3M31 35h15m67 92h15" stroke="#6d9c9b" fill="none" opacity=".48"/>
+ <path d="M42 117q1-25 29-35 32-11 33-38 0-17-15-18-22-3-26 22-10-8-4-23 11-22 41-15 37 9 30 47-5 31-37 47l-17 25Z" fill="#17323a" stroke="#dca6ca" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M92 93 48 41m6 2 30 41m-10-7-32 6m18-22 30-7M21 127q15-9 29 0m40-1 35 1" fill="none" stroke="#dca6ca" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M102 76l7-1m-15 14 7-2m10-21 7-4m-1-10 7-2" fill="none" stroke="#ffe0a2" stroke-width="2.1" stroke-linecap="round"/>
+ </svg>

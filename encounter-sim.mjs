@@ -240,12 +240,12 @@ function tuningCost(s,goal,candidate) {
  */
 export function recommendSimulatedEncounter({
  party,difficulty="standard",faction="marines",seed=0,maxEnemies,trials=600,
- candidateCount=22,maxRounds=24,targeting="focus",criticalHits=true,trace=false
+ candidateCount=22,roleFocus="",maxRounds=24,targeting="focus",criticalHits=true,trace=false
 }={}) {
  const n=assertRange(trials,"Trials",minTrials,maxTrials,true);
  const wanted=assertRange(candidateCount,"Candidate count",1,36,true);
  const maxCandidates=Math.min(wanted,party?.length>16?12:36);
- const anchor=recommendEncounter({party,difficulty,faction,seed,maxEnemies,alternativeCount:maxCandidates-1});
+ const anchor=recommendEncounter({party,difficulty,faction,seed,maxEnemies,roleFocus,alternativeCount:maxCandidates-1});
  const {alternatives=[],...base}=anchor;
  const all=[{enemies:base.enemies,metrics:base.metrics},...alternatives];
  const goal=SIMULATION_TARGETS[base.selectedDifficulty];
